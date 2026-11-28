@@ -1,0 +1,56 @@
+import json
+from functools import lru_cache
+from typing import Any, Union
+from pydantic import field_validator
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    """Application settings loaded from environment variables or .env file."""
+
+    APP_ENV: str = "development"
+    API_PREFIX: str = "/api/v1"
+    PROJECT_NAME: str = "Food Intelligence Platform"
+    VERSION: str = "0.1.0"
+
+    # Databases
+    MONGODB_URI: str | None = None
+    MONGODB_DATABASE: str = "food_intelligence"
+    POSTGRES_DATABASE_URL: str | None = None
+
+    # Supabase
+    SUPABASE_URL: str | None = None
+    SUPABASE_ANON_KEY: str | None = None
+
+    # External APIs
+    OPEN_FOOD_FACTS_USER_AGENT: str = "FoodIntelligence/1.0 (contact@example.com)"
+    AI_API_KEY: str | None = None
+
+    # Security & CORS
+    CORS_ORIGINS: list[str] = ["http://localhost:5173", "http://localhost:3000"]
+
+    @field_validator("CORS_ORIGINS", mode="before")
+    @classmethod
+    def assemble_cors_origins(cls, v: Union[str, list[str]]) -> list[str]:
+        if isinstance(v, str):
+            if v.startswith("[") and v.endswith("]"):
+                try:
+                    return json.loads(v)
+                except Exception:
+                    pass
+            return [i.strip() for i in v.split(",") if i.strip()]
+        elif isinstance(v, list):
+            return v
+        return []
+
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        env_file_encoding="utf-8",
+        case_sensitive=True,
+        extra="ignore",
+    )
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()
