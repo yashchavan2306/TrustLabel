@@ -97,4 +97,4 @@ def test_alembic_has_single_head_revision():
     script = ScriptDirectory.from_config(alembic_cfg)
 
     heads = script.get_heads()
-    assert heads == ["0002_add_product_assessments"]
+    assert heads == ["0003_seed_allergen_reference"]

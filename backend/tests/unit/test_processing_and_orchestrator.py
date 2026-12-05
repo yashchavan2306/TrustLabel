@@ -111,4 +111,5 @@ def test_product_assessments_table_and_alembic_head():
     alembic_cfg = Config(str(backend_dir / "alembic.ini"))
     alembic_cfg.set_main_option("script_location", str(backend_dir / "alembic"))
     script = ScriptDirectory.from_config(alembic_cfg)
-    assert script.get_heads() == ["0002_add_product_assessments"]
+    assert len(script.get_heads()) == 1
+    assert any(rev.revision == "0002_add_product_assessments" for rev in script.walk_revisions())
