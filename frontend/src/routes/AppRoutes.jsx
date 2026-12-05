@@ -1,5 +1,6 @@
 import { Route, Routes } from 'react-router-dom'
 import { AppLayout } from '@/components/layout/AppLayout'
+import { AdminReviewPage } from '@/pages/AdminReviewPage'
 import { AlternativesPage } from '@/pages/AlternativesPage'
 import { ComparePage } from '@/pages/ComparePage'
 import { DashboardPage } from '@/pages/DashboardPage'
@@ -37,6 +38,10 @@ export function AppRoutes() {
           <Route path="/history" element={<HistoryPage />} />
           <Route path="/profile" element={<ProfilePage />} />
           <Route path="/submit" element={<SubmitProductPage />} />
+        </Route>
+
+        <Route element={<ProtectedRoute requireAdmin />}>
+          <Route path="/admin" element={<AdminReviewPage />} />
         </Route>
 
         <Route path="*" element={<NotFoundPage />} />

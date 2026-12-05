@@ -10,7 +10,7 @@ import {
   CardTitle,
 } from '@/components/ui/card'
 import { useAuth } from '@/hooks/useAuth'
-import { MOCK_DEMO_ACCOUNT } from '@/mocks/authFixtures'
+import { MOCK_ADMIN_ACCOUNT, MOCK_DEMO_ACCOUNT } from '@/mocks/authFixtures'
 
 export function LoginPage() {
   const { isAuthenticated, isMockAuth, signIn } = useAuth()
@@ -55,13 +55,13 @@ export function LoginPage() {
     }
   }
 
-  const handleDemoSignIn = async () => {
+  const handleDemoSignIn = async (account = MOCK_DEMO_ACCOUNT) => {
     setErrorMessage(null)
     setSubmitting(true)
     try {
       await signIn({
-        email: MOCK_DEMO_ACCOUNT.email,
-        password: MOCK_DEMO_ACCOUNT.password,
+        email: account.email,
+        password: account.password,
       })
       navigate(redirectTo, { replace: true })
     } catch (err) {
@@ -148,16 +148,28 @@ export function LoginPage() {
                 <span className="font-mono text-foreground">{MOCK_DEMO_ACCOUNT.email}</span> /{' '}
                 <span className="font-mono text-foreground">{MOCK_DEMO_ACCOUNT.password}</span>
               </p>
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                disabled={submitting}
-                onClick={handleDemoSignIn}
-                className="min-h-[44px] w-full"
-              >
-                Sign in as Demo User
-              </Button>
+              <div className="grid gap-2 sm:grid-cols-2">
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  disabled={submitting}
+                  onClick={() => handleDemoSignIn(MOCK_DEMO_ACCOUNT)}
+                  className="min-h-[44px] w-full"
+                >
+                  Sign in as Demo User
+                </Button>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  disabled={submitting}
+                  onClick={() => handleDemoSignIn(MOCK_ADMIN_ACCOUNT)}
+                  className="min-h-[44px] w-full"
+                >
+                  Sign in as Mock Admin
+                </Button>
+              </div>
             </div>
           )}
 

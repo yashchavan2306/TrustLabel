@@ -14,7 +14,7 @@ const NAV_ITEMS = [
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
-  const { isAuthenticated, user, signOut } = useAuth()
+  const { isAuthenticated, isAdmin, user, signOut } = useAuth()
 
   const linkClass = ({ isActive }) =>
     `inline-flex min-h-[44px] items-center rounded-md px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${
@@ -54,6 +54,11 @@ export function Header() {
           <NavLink to="/profile" className={linkClass}>
             Profile
           </NavLink>
+          {isAdmin && (
+            <NavLink to="/admin" className={linkClass}>
+              Admin
+            </NavLink>
+          )}
           {isAuthenticated ? (
             <button
               type="button"
@@ -93,6 +98,7 @@ export function Header() {
               ...NAV_ITEMS,
               { to: '/history', label: 'History' },
               { to: '/profile', label: 'Profile' },
+              ...(isAdmin ? [{ to: '/admin', label: 'Admin' }] : []),
             ].map((item) => (
               <NavLink
                 key={item.to}

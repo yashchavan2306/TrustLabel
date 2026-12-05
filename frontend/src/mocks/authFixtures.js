@@ -5,18 +5,20 @@ export const MOCK_DEMO_ACCOUNT = {
   password: 'Password123!',
   displayName: 'Alex Smith',
   authUserId: 'supabase-auth-user-id-string',
+  role: 'user',
+}
+
+export const MOCK_ADMIN_ACCOUNT = {
+  email: 'admin@example.com',
+  password: 'AdminPass123!',
+  displayName: 'Reviewer Admin',
+  authUserId: 'admin-user-uuid',
+  role: 'admin',
 }
 
 const registeredMockAccounts = new Map([
-  [
-    MOCK_DEMO_ACCOUNT.email,
-    {
-      email: MOCK_DEMO_ACCOUNT.email,
-      password: MOCK_DEMO_ACCOUNT.password,
-      displayName: MOCK_DEMO_ACCOUNT.displayName,
-      authUserId: MOCK_DEMO_ACCOUNT.authUserId,
-    },
-  ],
+  [MOCK_DEMO_ACCOUNT.email, { ...MOCK_DEMO_ACCOUNT }],
+  [MOCK_ADMIN_ACCOUNT.email, { ...MOCK_ADMIN_ACCOUNT }],
 ])
 
 function buildMockSession(account) {
@@ -26,8 +28,12 @@ function buildMockSession(account) {
     user: {
       id: account.authUserId,
       email: account.email,
+      app_metadata: {
+        role: account.role || 'user',
+      },
       user_metadata: {
         display_name: account.displayName || '',
+        role: account.role || 'user',
       },
     },
   }

@@ -111,7 +111,7 @@ export function ProductAnalysisPage() {
           <CardContent className="space-y-4">
             <div className="flex flex-wrap gap-3">
               <Button asChild size="lg" className="min-h-[44px]">
-                <Link to="/submit">
+                <Link to={`/submit?barcode=${encodeURIComponent(barcode || '')}`}>
                   <FilePlus2 className="h-4 w-4" aria-hidden="true" />
                   Submit Missing Product
                 </Link>

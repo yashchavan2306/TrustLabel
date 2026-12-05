@@ -136,6 +136,6 @@ describe('ProductAnalysisPage', () => {
       await screen.findByText('Product Analysis Not Found'),
     ).toBeInTheDocument()
     const submitLink = screen.getByRole('link', { name: /Submit Missing Product/i })
-    expect(submitLink).toHaveAttribute('href', '/submit')
+    expect(submitLink).toHaveAttribute('href', '/submit?barcode=036000291452')
   })
 })

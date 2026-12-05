@@ -165,19 +165,25 @@ export function AuthProvider({ children }) {
     return { ok: true }
   }, [])
 
+  const user = session?.user ?? null
+  const isAdmin = Boolean(
+    user?.app_metadata?.role === 'admin' || user?.user_metadata?.role === 'admin',
+  )
+
   const value = useMemo(
     () => ({
       session,
-      user: session?.user ?? null,
+      user,
       loading,
       isAuthenticated: Boolean(session?.access_token),
+      isAdmin,
       isMockAuth: isMockAuthActive(),
       signIn,
       signUp,
       signOut,
       resetPassword,
     }),
-    [session, loading, signIn, signUp, signOut, resetPassword],
+    [session, user, loading, isAdmin, signIn, signUp, signOut, resetPassword],
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
