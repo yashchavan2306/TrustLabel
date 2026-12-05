@@ -1,6 +1,7 @@
 from fastapi import APIRouter
-from app.api.v1.endpoints import health, products
+from app.api.v1.endpoints import health, products, scanner
 
 api_router = APIRouter()
 api_router.include_router(health.router, tags=["health"])
 api_router.include_router(products.router, tags=["products"])
+api_router.include_router(scanner.router, tags=["scanner"])
