@@ -177,6 +177,9 @@ class ProductService:
                 name=doc.source.name,
                 fetched_at=doc.source.fetched_at,
                 last_modified=doc.source.last_modified,
+                verification_status=doc.source.verification_status,
+                reviewer_id=doc.source.reviewer_id,
+                submission_id=doc.source.submission_id,
             ),
             data_quality=DataQualityInfo(
                 status=doc.data_quality.status,

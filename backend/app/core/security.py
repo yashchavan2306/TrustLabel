@@ -27,6 +27,7 @@ class AuthenticatedClaims(BaseModel):
     auth_user_id: str
     email: str | None = None
     role: str | None = None
+    is_admin: bool = False
 
 
 class SupabaseJWTVerifier:
@@ -155,7 +156,15 @@ class SupabaseJWTVerifier:
 
         email = payload.get("email") if isinstance(payload.get("email"), str) else None
         role = payload.get("role") if isinstance(payload.get("role"), str) else None
-        return AuthenticatedClaims(auth_user_id=sub.strip(), email=email, role=role)
+        app_metadata = payload.get("app_metadata")
+        app_role = app_metadata.get("role") if isinstance(app_metadata, dict) else None
+        is_admin = (role == "admin") or (app_role == "admin")
+        return AuthenticatedClaims(
+            auth_user_id=sub.strip(),
+            email=email,
+            role=role,
+            is_admin=is_admin,
+        )
 
     @staticmethod
     def _select_key(jwk_set: PyJWKSet, kid: str | None):
@@ -217,3 +226,15 @@ async def get_optional_claims(
     if token is None:
         return None
     return await verifier.verify_token(token)
+
+
+async def require_admin_claims(
+    claims: AuthenticatedClaims = Depends(get_required_claims),
+) -> AuthenticatedClaims:
+    if not claims.is_admin:
+        raise AppException(
+            code="forbidden",
+            message="Administrator privileges are required.",
+            status_code=403,
+        )
+    return claims

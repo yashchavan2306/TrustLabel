@@ -49,9 +49,12 @@ class ProductDetail(BaseModel):
 
 
 class ProductSourceInfo(BaseModel):
-    name: Literal["open_food_facts"] = "open_food_facts"
+    name: Literal["open_food_facts", "user_submission"] = "open_food_facts"
     fetched_at: datetime
     last_modified: datetime | None = None
+    verification_status: Literal["source_record", "verified_submission"] = "source_record"
+    reviewer_id: str | None = None
+    submission_id: str | None = None
 
 
 class DataQualityInfo(BaseModel):
@@ -90,11 +93,13 @@ class NormalizationConflict(BaseModel):
 
 
 class ProductProvenance(BaseModel):
-    name: Literal["open_food_facts"] = "open_food_facts"
+    name: Literal["open_food_facts", "user_submission"] = "open_food_facts"
     product_code: str
     fetched_at: datetime
     last_modified: datetime | None = None
     verification_status: Literal["source_record", "verified_submission"] = "source_record"
+    reviewer_id: str | None = None
+    submission_id: str | None = None
 
 
 class InternalDataQuality(BaseModel):

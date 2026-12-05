@@ -887,14 +887,19 @@ Optional OCR extraction to aid manual transcription (never treated as verified s
   "submission_id": "sub-123e4567-e89b-12d3-a456-426614174000",
   "extracted_text": "INGREDIENTS: Whole wheat flour, water, yeast, salt, malt extract.",
   "confidence": 0.89,
+  "field_confidences": {
+    "ingredients_text": 0.75
+  },
   "parsed_fields": {
     "ingredients_text": "Whole wheat flour, water, yeast, salt, malt extract"
-  }
+  },
+  "is_suggestion": true
 }
 ```
 
 #### Error Codes:
 - `401`: `unauthorized`
+- `403`: `forbidden`
 - `404`: `not_found`
 - `422`: `validation_error`
 
@@ -909,7 +914,7 @@ All admin endpoints require an authenticated user with administrative privileges
 - **Path:** `/api/v1/admin/submissions`
 - **Auth:** Required (`Bearer` + Admin role)
 - **Query Parameters:**
-  - `status` (string, optional: `"pending_review"`, `"approved"`, `"rejected"`)
+  - `status` (string, optional: `"pending_review"`, `"approved"`, `"rejected"`, `"correction_requested"`)
   - `page` (integer, optional, default: 1)
   - `page_size` (integer, optional, default: 20)
 
