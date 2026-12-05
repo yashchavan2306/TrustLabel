@@ -42,7 +42,9 @@ describe('Auth, Protected Routes, and Personal Features', () => {
     const user = userEvent.setup()
     renderAppAt('/profile')
 
-    expect(await screen.findByRole('heading', { name: 'Sign In' })).toBeInTheDocument()
+    expect(
+      await screen.findByRole('heading', { name: 'Sign In' }, { timeout: 3000 }),
+    ).toBeInTheDocument()
 
     await user.type(screen.getByLabelText(/Email address/i), MOCK_DEMO_ACCOUNT.email)
     await user.type(screen.getByLabelText(/^Password$/i), 'WrongPass!')

@@ -1,4 +1,9 @@
 import { mockFetchProductAnalysisByBarcode } from '@/mocks/analysisFixtures'
+import {
+  mockCompareProducts,
+  mockGetProductAlternatives,
+  mockSearchProducts,
+} from '@/mocks/discoveryFixtures'
 import { mockFetchProductByBarcode } from '@/mocks/productFixtures'
 import { apiClient } from '@/services/api'
 
@@ -29,5 +34,44 @@ export async function getProductAnalysisByBarcode(barcode) {
     return mockFetchProductAnalysisByBarcode(barcode)
   }
   const { data } = await apiClient.get(`/products/${encodeURIComponent(barcode)}/analysis`)
+  return data
+}
+
+/**
+ * Search the product catalog by query string with pagination.
+ */
+export async function searchProducts({ q, page = 1, pageSize = 4 } = {}) {
+  if (isUsingProductMocks()) {
+    return mockSearchProducts({ q, page, pageSize })
+  }
+  const { data } = await apiClient.get('/products/search', {
+    params: { q, page, page_size: pageSize },
+  })
+  return data
+}
+
+/**
+ * Compare 2-4 products on a single measurement basis.
+ * @param {string[]} barcodes
+ */
+export async function compareProducts(barcodes) {
+  if (isUsingProductMocks()) {
+    return mockCompareProducts(barcodes)
+  }
+  const { data } = await apiClient.post('/products/compare', { barcodes })
+  return data
+}
+
+/**
+ * Retrieve comparable alternatives for a product barcode.
+ * @param {string} barcode
+ */
+export async function getProductAlternatives(barcode) {
+  if (isUsingProductMocks()) {
+    return mockGetProductAlternatives(barcode)
+  }
+  const { data } = await apiClient.get(
+    `/products/${encodeURIComponent(barcode)}/alternatives`,
+  )
   return data
 }
