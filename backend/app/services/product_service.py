@@ -6,6 +6,7 @@ from datetime import datetime, timedelta, timezone
 from app.core.config import Settings
 from app.core.exceptions import AppException
 from app.repositories.product_repository import ProductRepository
+from app.schemas.comparison import ProductSearchItem, ProductSearchResponse
 from app.schemas.product import (
     DataQualityInfo,
     NormalizedProductDocument,
@@ -128,6 +129,39 @@ class ProductService:
         await self._repo.clear_negative_cache(barcode)
 
         return self._to_response(normalized_doc, status="found", freshness_warning=None)
+
+    async def search_products(
+        self,
+        query: str,
+        page: int = 1,
+        page_size: int = 20,
+    ) -> ProductSearchResponse:
+        cleaned = query.strip()
+        if not cleaned:
+            raise AppException(
+                code="validation_error",
+                message="Search query 'q' must not be blank.",
+                status_code=422,
+            )
+        docs, total = await self._repo.search_products(
+            query=cleaned,
+            page=page,
+            page_size=page_size,
+        )
+        return ProductSearchResponse(
+            items=[
+                ProductSearchItem(
+                    barcode=doc.product.barcode,
+                    name=doc.product.name,
+                    brand=doc.product.brand,
+                    image_url=doc.product.image_url,
+                )
+                for doc in docs
+            ],
+            page=page,
+            page_size=page_size,
+            total=total,
+        )
 
     @staticmethod
     def _to_response(

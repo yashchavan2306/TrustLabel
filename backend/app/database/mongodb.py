@@ -34,6 +34,11 @@ async def ensure_mongodb_indexes(db: AsyncDatabase[dict[str, Any]]) -> None:
     """
     products = db["products"]
     await products.create_index([("source.fetched_at", 1)], name="idx_products_fetched_at")
+    await products.create_index([("product.categories", 1)], name="idx_products_categories")
+    await products.create_index(
+        [("product.name", "text"), ("product.brand", "text"), ("product.categories", "text")],
+        name="idx_products_text_search",
+    )
 
     product_sources = db["product_sources"]
     await product_sources.create_index(

@@ -68,9 +68,17 @@ async def test_ensure_mongodb_indexes_creates_expected_indexes():
 
     await mongodb.ensure_mongodb_indexes(mock_db)  # type: ignore[arg-type]
 
-    products_coll.create_index.assert_awaited_once_with(
+    products_coll.create_index.assert_any_await(
         [("source.fetched_at", 1)],
         name="idx_products_fetched_at",
+    )
+    products_coll.create_index.assert_any_await(
+        [("product.categories", 1)],
+        name="idx_products_categories",
+    )
+    products_coll.create_index.assert_any_await(
+        [("product.name", "text"), ("product.brand", "text"), ("product.categories", "text")],
+        name="idx_products_text_search",
     )
     assert sources_coll.create_index.await_count == 2
     sources_coll.create_index.assert_any_await(

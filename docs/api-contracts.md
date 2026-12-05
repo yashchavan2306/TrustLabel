@@ -475,6 +475,31 @@ Compare multiple products side by side on a normalized basis.
   "differences": [
     "Product 8901234567890 has 9.5g higher sugars per 100g than Product 8901234567891.",
     "Product 8901234567890 has 230.0mg higher sodium per 100g than Product 8901234567891."
+  ],
+  "allergen_findings": [
+    {
+      "barcode": "8901234567890",
+      "name": "Whole Grain Breakfast Flakes",
+      "unknown": false,
+      "declared": ["en:gluten"],
+      "traces": [],
+      "findings": [
+        {
+          "allergen": "gluten",
+          "state": "contains",
+          "evidence": ["Declared in allergen tags: en:gluten"]
+        }
+      ]
+    }
+  ],
+  "ingredient_summary": [
+    {
+      "barcode": "8901234567890",
+      "name": "Whole Grain Breakfast Flakes",
+      "parser_confidence": 0.92,
+      "matched_count": 4,
+      "unmatched_terms": []
+    }
   ]
 }
 ```

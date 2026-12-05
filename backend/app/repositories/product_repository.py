@@ -110,3 +110,64 @@ class ProductRepository:
             await self._db["product_not_found_cache"].delete_one({"barcode": barcode})
         except PyMongoError as exc:
             logger.warning("MongoDB negative cache clear failed for %s: %s", barcode, type(exc).__name__)
+
+    async def search_products(
+        self,
+        query: str,
+        page: int = 1,
+        page_size: int = 20,
+    ) -> tuple[list[NormalizedProductDocument], int]:
+        if self._db is None:
+            return [], 0
+        text_filter = {"$text": {"$search": query}}
+        try:
+            total = int(await self._db["products"].count_documents(text_filter))
+            cursor = (
+                self._db["products"]
+                .find(text_filter, {"score": {"$meta": "textScore"}})
+                .sort([("score", {"$meta": "textScore"})])
+                .skip((page - 1) * page_size)
+                .limit(page_size)
+            )
+            raw_docs = await cursor.to_list(length=page_size)
+        except PyMongoError as exc:
+            logger.warning("MongoDB search_products failed: %s", type(exc).__name__)
+            return [], 0
+
+        results: list[NormalizedProductDocument] = []
+        for doc in raw_docs:
+            doc.pop("score", None)
+            parsed = NormalizedProductDocument.model_validate(doc)
+            parsed.source.fetched_at = _ensure_utc(parsed.source.fetched_at)
+            if parsed.source.last_modified is not None:
+                parsed.source.last_modified = _ensure_utc(parsed.source.last_modified)
+            results.append(parsed)
+        return results, total
+
+    async def find_products_by_categories(
+        self,
+        categories: list[str],
+        exclude_barcode: str,
+        limit: int = 50,
+    ) -> list[NormalizedProductDocument]:
+        if self._db is None or not categories:
+            return []
+        query_filter = {
+            "_id": {"$ne": exclude_barcode},
+            "product.categories": {"$in": categories},
+        }
+        try:
+            cursor = self._db["products"].find(query_filter).limit(limit)
+            raw_docs = await cursor.to_list(length=limit)
+        except PyMongoError as exc:
+            logger.warning("MongoDB find_products_by_categories failed: %s", type(exc).__name__)
+            return []
+
+        results: list[NormalizedProductDocument] = []
+        for doc in raw_docs:
+            parsed = NormalizedProductDocument.model_validate(doc)
+            parsed.source.fetched_at = _ensure_utc(parsed.source.fetched_at)
+            if parsed.source.last_modified is not None:
+                parsed.source.last_modified = _ensure_utc(parsed.source.last_modified)
+            results.append(parsed)
+        return results
