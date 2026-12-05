@@ -22,8 +22,14 @@ class Settings(BaseSettings):
     SUPABASE_URL: str | None = None
     SUPABASE_ANON_KEY: str | None = None
 
-    # External APIs
+    # External APIs & Cache
+    OPEN_FOOD_FACTS_BASE_URL: str = "https://world.openfoodfacts.org"
     OPEN_FOOD_FACTS_USER_AGENT: str = "FoodIntelligence/1.0 (contact@example.com)"
+    OPEN_FOOD_FACTS_TIMEOUT_SECONDS: float = 8.0
+    OPEN_FOOD_FACTS_MAX_RETRIES: int = 2
+    OPEN_FOOD_FACTS_RETRY_BACKOFF_SECONDS: float = 0.25
+    PRODUCT_CACHE_TTL_SECONDS: int = 86400
+    NEGATIVE_CACHE_TTL_SECONDS: int = 3600
     AI_API_KEY: str | None = None
 
     # Security & CORS
