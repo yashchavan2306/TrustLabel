@@ -7,7 +7,7 @@ from httpx import AsyncClient
 
 from app.api.v1.endpoints.products import get_product_repository, get_product_service
 from app.core.config import Settings, get_settings
-from app.core.error_tracking import ErrorTracker, scrub_sensitive_data
+from app.core.error_tracking import ErrorTracker
 from app.core.rate_limit import reset_rate_limiter
 from app.main import app
 from app.schemas.product import ProductNutrition

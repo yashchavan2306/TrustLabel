@@ -1,6 +1,6 @@
 import json
 from functools import lru_cache
-from typing import Any, Union
+from typing import Union
 from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 

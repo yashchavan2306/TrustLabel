@@ -1,0 +1,44 @@
+services:
+  - type: web
+    name: food-intelligence-backend
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: API_PREFIX
+        value: /api/v1
+      - key: MONGODB_URI
+        sync: false
+      - key: MONGODB_DATABASE
+        value: food_intelligence
+      - key: POSTGRES_DATABASE_URL
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: SUPABASE_STORAGE_BUCKET
+        value: submissions
+      - key: SUPABASE_JWT_AUDIENCE
+        value: authenticated
+      - key: OPEN_FOOD_FACTS_BASE_URL
+        value: https://world.openfoodfacts.org
+      - key: OPEN_FOOD_FACTS_USER_AGENT
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: RATE_LIMIT_ENABLED
+        value: "true"
+      - key: REDIS_URL
+        sync: false
+      - key: AI_API_KEY
+        sync: false
+      - key: ERROR_TRACKING_ENABLED
+        value: "false"
+      - key: ERROR_TRACKING_DSN
+        sync: false
