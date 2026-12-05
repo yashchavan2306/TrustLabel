@@ -11,6 +11,7 @@ import { AssessmentStatusCard } from '@/components/analysis/AssessmentStatusCard
 import { DataQualityPanel } from '@/components/analysis/DataQualityPanel'
 import { IngredientFindingsSection } from '@/components/analysis/IngredientFindingsSection'
 import { NutritionFindingsSection } from '@/components/analysis/NutritionFindingsSection'
+import { PersonalCompatibilitySection } from '@/components/analysis/PersonalCompatibilitySection'
 import { ProcessingClassificationCard } from '@/components/analysis/ProcessingClassificationCard'
 import { LimitationsNotice } from '@/components/common/LimitationsNotice'
 import { SourceFreshnessBanner } from '@/components/product/SourceFreshnessBanner'
@@ -199,6 +200,8 @@ export function ProductAnalysisPage() {
               ruleVersion={analysis.rule_versions?.processing}
             />
           </div>
+
+          <PersonalCompatibilitySection personalization={analysis.personalization} />
 
           <LimitationsNotice />
         </>

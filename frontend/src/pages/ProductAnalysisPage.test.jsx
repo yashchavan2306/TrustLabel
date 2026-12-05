@@ -3,6 +3,8 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { AuthProvider } from '@/context/AuthContext'
+import { resetMockAuthForTests } from '@/mocks/authFixtures'
 import { ProductAnalysisPage } from '@/pages/ProductAnalysisPage'
 
 function renderAnalysisRoute(barcode) {
@@ -16,17 +18,20 @@ function renderAnalysisRoute(barcode) {
 
   return render(
     <QueryClientProvider client={queryClient}>
-      <MemoryRouter initialEntries={[`/product/${barcode}/analysis`]}>
-        <Routes>
-          <Route path="/product/:barcode/analysis" element={<ProductAnalysisPage />} />
-        </Routes>
-      </MemoryRouter>
+      <AuthProvider>
+        <MemoryRouter initialEntries={[`/product/${barcode}/analysis`]}>
+          <Routes>
+            <Route path="/product/:barcode/analysis" element={<ProductAnalysisPage />} />
+          </Routes>
+        </MemoryRouter>
+      </AuthProvider>
     </QueryClientProvider>,
   )
 }
 
 describe('ProductAnalysisPage', () => {
   beforeEach(() => {
+    resetMockAuthForTests()
     vi.stubEnv('VITE_USE_MOCKS', 'true')
   })
 

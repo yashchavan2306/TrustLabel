@@ -1,4 +1,5 @@
 import { MOCK_ERROR_BARCODES } from '@/mocks/productFixtures'
+import { buildMockPersonalization } from '@/mocks/userFixtures'
 import { validateBarcodeClient } from '@/utils/barcode'
 
 /**
@@ -394,5 +395,7 @@ export async function mockFetchProductAnalysisByBarcode(barcode) {
     }
   }
 
-  return structuredClone(analysis)
+  const cloned = structuredClone(analysis)
+  cloned.personalization = buildMockPersonalization(cloned)
+  return cloned
 }
