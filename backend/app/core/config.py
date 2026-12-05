@@ -35,7 +35,24 @@ class Settings(BaseSettings):
     OPEN_FOOD_FACTS_RETRY_BACKOFF_SECONDS: float = 0.25
     PRODUCT_CACHE_TTL_SECONDS: int = 86400
     NEGATIVE_CACHE_TTL_SECONDS: int = 3600
+
+    # AI Explanation (optional)
     AI_API_KEY: str | None = None
+    AI_API_BASE_URL: str = "https://api.openai.com/v1"
+    AI_MODEL: str = "gpt-4o-mini"
+    AI_TIMEOUT_SECONDS: float = 10.0
+    EXPLANATION_CACHE_TTL_SECONDS: int = 86400
+
+    # Rate limiting & error tracking
+    RATE_LIMIT_ENABLED: bool = True
+    RATE_LIMIT_SCAN_PER_MIN: int = 30
+    RATE_LIMIT_SEARCH_PER_MIN: int = 60
+    RATE_LIMIT_OCR_PER_MIN: int = 10
+    RATE_LIMIT_UPLOAD_PER_MIN: int = 15
+    RATE_LIMIT_AI_PER_MIN: int = 15
+    REDIS_URL: str | None = None
+    ERROR_TRACKING_ENABLED: bool = False
+    ERROR_TRACKING_DSN: str | None = None
 
     # Security & CORS
     CORS_ORIGINS: list[str] = ["http://localhost:5173", "http://localhost:3000"]
