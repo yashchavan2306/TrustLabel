@@ -1,15 +1,23 @@
 from collections.abc import AsyncGenerator
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Query
 
 from app.core.config import Settings, get_settings
 from app.core.security import AuthenticatedClaims, get_optional_claims
 from app.database.mongodb import get_mongo_db
 from app.database.postgres import get_session_factory
+from app.intelligence.alternatives_service import find_alternatives
+from app.intelligence.comparison_service import compare_products
 from app.repositories.assessment_repository import AssessmentRepository
 from app.repositories.product_repository import ProductRepository
 from app.repositories.user_repository import UserRepository
 from app.schemas.analysis import ProductAnalysisResponse
+from app.schemas.comparison import (
+    CompareProductsRequest,
+    CompareProductsResponse,
+    ProductAlternativesResponse,
+    ProductSearchResponse,
+)
 from app.schemas.product import ProductLookupResponse
 from app.services.analysis_service import AnalysisService
 from app.services.openfoodfacts_service import OpenFoodFactsClient
@@ -18,8 +26,14 @@ from app.services.product_service import ProductService
 router = APIRouter()
 
 
-def get_product_service(settings: Settings = Depends(get_settings)) -> ProductService:
-    repo = ProductRepository(get_mongo_db())
+def get_product_repository() -> ProductRepository:
+    return ProductRepository(get_mongo_db())
+
+
+def get_product_service(
+    settings: Settings = Depends(get_settings),
+    repo: ProductRepository = Depends(get_product_repository),
+) -> ProductService:
     off_client = OpenFoodFactsClient(settings=settings)
     return ProductService(repository=repo, off_client=off_client, settings=settings)
 
@@ -45,6 +59,28 @@ def get_analysis_service(
     )
 
 
+@router.get("/products/search", response_model=ProductSearchResponse)
+async def search_products(
+    q: str = Query(..., min_length=1, max_length=200),
+    page: int = Query(default=1, ge=1),
+    page_size: int = Query(default=20, ge=1, le=100),
+    service: ProductService = Depends(get_product_service),
+) -> ProductSearchResponse:
+    return await service.search_products(query=q, page=page, page_size=page_size)
+
+
+@router.post("/products/compare", response_model=CompareProductsResponse)
+async def compare_products_endpoint(
+    payload: CompareProductsRequest,
+    service: ProductService = Depends(get_product_service),
+) -> CompareProductsResponse:
+    products = [
+        (await service.get_product(barcode)).product
+        for barcode in payload.barcodes
+    ]
+    return compare_products(products)
+
+
 @router.get("/products/{barcode}", response_model=ProductLookupResponse)
 async def get_product(
     barcode: str,
@@ -60,3 +96,33 @@ async def get_product_analysis(
     service: AnalysisService = Depends(get_analysis_service),
 ) -> ProductAnalysisResponse:
     return await service.get_product_analysis(barcode, claims=claims)
+
+
+@router.get("/products/{barcode}/alternatives", response_model=ProductAlternativesResponse)
+async def get_product_alternatives(
+    barcode: str,
+    claims: AuthenticatedClaims | None = Depends(get_optional_claims),
+    service: ProductService = Depends(get_product_service),
+    product_repo: ProductRepository = Depends(get_product_repository),
+    user_repo: UserRepository | None = Depends(get_optional_user_repository),
+) -> ProductAlternativesResponse:
+    target = (await service.get_product(barcode)).product
+    candidate_docs = await product_repo.find_products_by_categories(
+        categories=target.categories,
+        exclude_barcode=target.barcode,
+    )
+    candidates = [doc.product for doc in candidate_docs]
+
+    allergies = []
+    preferences = []
+    if claims is not None and user_repo is not None:
+        user, _ = await user_repo.get_or_create_user(claims.auth_user_id, claims.email)
+        allergies = await user_repo.list_allergies(user.id)
+        preferences = await user_repo.list_preferences(user.id)
+
+    return find_alternatives(
+        target=target,
+        candidates=candidates,
+        user_allergies=allergies,
+        user_preferences=preferences,
+    )
