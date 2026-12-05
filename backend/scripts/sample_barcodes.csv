@@ -1,0 +1,7 @@
+# PLACEHOLDER sample barcodes for testing coverage_experiment.py.
+# Replace these rows with 100-200 real Indian packaged food barcodes before recording results in docs/coverage-results.md.
+barcode,brand,category
+8901491101837,PLACEHOLDER_SNACKS_BRAND,PLACEHOLDER_Salty_Snacks
+8901058851236,PLACEHOLDER_NOODLES_BRAND,PLACEHOLDER_Instant_Noodles
+8901063010017,PLACEHOLDER_BISCUITS_BRAND,PLACEHOLDER_Biscuits
+3017620422003,PLACEHOLDER_SPREAD_BRAND,PLACEHOLDER_Sweet_Spreads
