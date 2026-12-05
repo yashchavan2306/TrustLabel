@@ -1,11 +1,26 @@
-import { RouteStubPage } from '@/components/common/RouteStubPage'
+import { ManualBarcodeForm } from '@/components/scanner/ManualBarcodeForm'
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card'
 
 export function ScannerPage() {
   return (
-    <RouteStubPage
-      routeLabel="Scanner"
-      title="Barcode Scanner & Manual Entry"
-      description="Scan a retail barcode with your device camera or enter it manually. Full scanner UI will be wired in the next task."
-    />
+    <div className="mx-auto max-w-2xl space-y-6">
+      <Card>
+        <CardHeader>
+          <CardTitle>Look Up Product by Barcode</CardTitle>
+          <CardDescription>
+            Enter a retail barcode manually below. Camera scanning will be added in the next task.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <ManualBarcodeForm />
+        </CardContent>
+      </Card>
+    </div>
   )
 }

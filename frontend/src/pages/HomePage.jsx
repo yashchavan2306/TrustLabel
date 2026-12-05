@@ -11,6 +11,7 @@ import {
   ShieldAlert,
 } from 'lucide-react'
 import { LimitationsNotice } from '@/components/common/LimitationsNotice'
+import { ManualBarcodeForm } from '@/components/scanner/ManualBarcodeForm'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import {
@@ -55,6 +56,10 @@ export function HomePage() {
           measurement-basis nutrition values, declared and conflicting allergens, data
           freshness, and comparable same-category alternatives.
         </p>
+        <div className="mt-6 max-w-2xl">
+          <ManualBarcodeForm />
+        </div>
+
         <div className="mt-6 flex flex-wrap gap-3">
           <Button asChild size="lg" className="min-h-[44px]">
             <Link to="/scanner">
