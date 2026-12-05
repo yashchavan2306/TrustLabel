@@ -1,19 +1,56 @@
+from unittest.mock import AsyncMock, patch
+
 import pytest
 from httpx import AsyncClient
 
 
 @pytest.mark.asyncio
-async def test_health_check_returns_200(async_client: AsyncClient):
-    response = await async_client.get("/api/v1/health")
-    assert response.status_code == 200
+async def test_health_check_returns_200_with_unavailable_dbs(async_client: AsyncClient):
+    with (
+        patch("app.api.v1.endpoints.health.check_mongodb_health", new=AsyncMock(return_value="unavailable")),
+        patch("app.api.v1.endpoints.health.check_postgres_health", new=AsyncMock(return_value="unavailable")),
+    ):
+        response = await async_client.get("/api/v1/health")
 
+    assert response.status_code == 200
     data = response.json()
     assert data["status"] == "ok"
     assert data["app_env"] == "development"
     assert data["version"] == "0.1.0"
-    assert "databases" in data
-    assert data["databases"]["mongodb"] == "unavailable"
-    assert data["databases"]["postgres"] == "unavailable"
+    assert data["databases"] == {
+        "mongodb": "unavailable",
+        "postgres": "unavailable",
+    }
+
+
+@pytest.mark.asyncio
+async def test_health_check_returns_200_when_both_dbs_ok(async_client: AsyncClient):
+    with (
+        patch("app.api.v1.endpoints.health.check_mongodb_health", new=AsyncMock(return_value="ok")),
+        patch("app.api.v1.endpoints.health.check_postgres_health", new=AsyncMock(return_value="ok")),
+    ):
+        response = await async_client.get("/api/v1/health")
+
+    assert response.status_code == 200
+    assert response.json()["databases"] == {
+        "mongodb": "ok",
+        "postgres": "ok",
+    }
+
+
+@pytest.mark.asyncio
+async def test_health_check_reports_partial_db_availability(async_client: AsyncClient):
+    with (
+        patch("app.api.v1.endpoints.health.check_mongodb_health", new=AsyncMock(return_value="ok")),
+        patch("app.api.v1.endpoints.health.check_postgres_health", new=AsyncMock(return_value="unavailable")),
+    ):
+        response = await async_client.get("/api/v1/health")
+
+    assert response.status_code == 200
+    assert response.json()["databases"] == {
+        "mongodb": "ok",
+        "postgres": "unavailable",
+    }
 
 
 @pytest.mark.asyncio
@@ -36,4 +73,3 @@ async def test_product_not_found_code_mapping(async_client: AsyncClient):
 
     data = response.json()
     assert data["error"]["code"] == "product_not_found"
-
