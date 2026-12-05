@@ -60,6 +60,11 @@ describe('ProductAnalysisPage', () => {
       screen.getByText('Spices & Condiments (Chili, Turmeric)'),
     ).toBeInTheDocument()
 
+    expect(
+      await screen.findByRole('region', { name: /Plain-language explanation/i }),
+    ).toBeInTheDocument()
+    expect(screen.getByText(/may be imperfect/i)).toBeInTheDocument()
+
     const notAvailableEntries = screen.getAllByText('Not available')
     expect(notAvailableEntries.length).toBeGreaterThanOrEqual(2)
     expect(screen.getByText('Ultra-processed indicators')).toBeInTheDocument()
@@ -124,6 +129,9 @@ describe('ProductAnalysisPage', () => {
     expect(screen.getByRole('note')).toHaveTextContent(
       /not medical advice/i,
     )
+    expect(
+      screen.queryByRole('region', { name: /Plain-language explanation/i }),
+    ).not.toBeInTheDocument()
 
     const mainText = document.body.textContent || ''
     expect(mainText).not.toMatch(/\b(healthy|harmful)\b/i)

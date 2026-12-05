@@ -1,4 +1,7 @@
-import { mockFetchProductAnalysisByBarcode } from '@/mocks/analysisFixtures'
+import {
+  mockFetchProductAnalysisByBarcode,
+  mockFetchProductExplanationByBarcode,
+} from '@/mocks/analysisFixtures'
 import {
   mockCompareProducts,
   mockGetProductAlternatives,
@@ -34,6 +37,20 @@ export async function getProductAnalysisByBarcode(barcode) {
     return mockFetchProductAnalysisByBarcode(barcode)
   }
   const { data } = await apiClient.get(`/products/${encodeURIComponent(barcode)}/analysis`)
+  return data
+}
+
+/**
+ * Retrieve optional plain-language explanation for product analysis findings.
+ * @param {string} barcode
+ */
+export async function getProductExplanationByBarcode(barcode) {
+  if (isUsingProductMocks()) {
+    return mockFetchProductExplanationByBarcode(barcode)
+  }
+  const { data } = await apiClient.get(
+    `/products/${encodeURIComponent(barcode)}/explanation`,
+  )
   return data
 }
 

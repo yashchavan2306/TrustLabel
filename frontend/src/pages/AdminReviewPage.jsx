@@ -185,7 +185,7 @@ export function AdminReviewPage() {
               </CardHeader>
               <CardContent className="space-y-5">
                 <div className="grid gap-4 md:grid-cols-2">
-                  <div className="space-y-3 rounded-lg border border-border bg-muted/20 p-3">
+                  <div className="min-w-0 space-y-3 rounded-lg border border-border bg-muted/20 p-3">
                     <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                       Evidence (Images & OCR)
                     </p>
@@ -230,7 +230,7 @@ export function AdminReviewPage() {
                     </div>
                   </div>
 
-                  <div className="space-y-3 rounded-lg border border-border bg-muted/20 p-3">
+                  <div className="min-w-0 space-y-3 rounded-lg border border-border bg-muted/20 p-3">
                     <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                       Submitted Product Fields
                     </p>

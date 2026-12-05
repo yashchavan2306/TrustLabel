@@ -6,6 +6,7 @@ import {
   RefreshCw,
   SearchX,
 } from 'lucide-react'
+import { AiExplanationPanel } from '@/components/analysis/AiExplanationPanel'
 import { AllergenFindingsSection } from '@/components/analysis/AllergenFindingsSection'
 import { AssessmentStatusCard } from '@/components/analysis/AssessmentStatusCard'
 import { DataQualityPanel } from '@/components/analysis/DataQualityPanel'
@@ -25,7 +26,10 @@ import {
   CardTitle,
 } from '@/components/ui/card'
 import { useProduct } from '@/hooks/useProduct'
-import { useProductAnalysis } from '@/hooks/useProductAnalysis'
+import {
+  useProductAnalysis,
+  useProductExplanation,
+} from '@/hooks/useProductAnalysis'
 import { NOT_AVAILABLE_TEXT } from '@/utils/formatters'
 
 function AnalysisLoadingSkeleton() {
@@ -52,6 +56,8 @@ export function ProductAnalysisPage() {
     isFetching,
   } = useProductAnalysis(barcode)
   const { data: productRecord } = useProduct(barcode)
+  const { data: explanationData, isError: isExplanationError } =
+    useProductExplanation(barcode)
 
   const errorCode = error?.error?.code
   const errorMessage = error?.error?.message
@@ -176,6 +182,8 @@ export function ProductAnalysisPage() {
             assessment={analysis.assessment}
             ruleVersions={analysis.rule_versions}
           />
+
+          {!isExplanationError && <AiExplanationPanel explanation={explanationData} />}
 
           <DataQualityPanel dataQuality={analysis.data_quality} />
 

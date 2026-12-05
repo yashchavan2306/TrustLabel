@@ -399,3 +399,107 @@ export async function mockFetchProductAnalysisByBarcode(barcode) {
   cloned.personalization = buildMockPersonalization(cloned)
   return cloned
 }
+
+export const MOCK_EXPLANATIONS_BY_BARCODE = {
+  '8901234567890': {
+    barcode: '8901234567890',
+    explanation:
+      'Whole Grain Breakfast Flakes exceeds configured thresholds for sugars (14.0 g per 100 g). Gluten is declared on the label, with precautionary traces of milk and nuts.',
+    source: 'ai',
+    cached: false,
+    data_gaps_noted: [],
+    rule_versions: {
+      nutrition: '1.0',
+      ingredients: '1.0',
+      allergens: '1.0',
+      processing: '1.0',
+    },
+    disclaimer:
+      'This summary is derived from available product label data only. It is not medical advice and does not guarantee product safety or absence of allergens.',
+  },
+  '8901491101837': {
+    barcode: '8901491101837',
+    explanation:
+      'Masala Potato Chips exceeds thresholds for total fat (34.0 g per 100 g) and salt (1.6 g per 100 g). Sugars, saturated fat, fibre, sodium, and complete allergen declarations are missing.',
+    source: 'deterministic',
+    cached: true,
+    data_gaps_noted: ['nutrition.sugars_g', 'nutrition.saturated_fat_g', 'allergens'],
+    rule_versions: {
+      nutrition: '1.0',
+      ingredients: '1.0',
+      allergens: '1.0',
+      processing: '1.0',
+    },
+    disclaimer:
+      'This summary is derived from available product label data only. It is not medical advice and does not guarantee product safety or absence of allergens.',
+  },
+  '5000112637922': {
+    barcode: '5000112637922',
+    explanation:
+      'Assorted Spiced Bakery Biscuits exceeds thresholds for sugars and saturated fat, and reports multiple allergen states including conflicting dairy evidence.',
+    source: 'ai',
+    cached: false,
+    data_gaps_noted: ['nutrition.fibre_g'],
+    rule_versions: {
+      nutrition: '1.0',
+      ingredients: '1.0',
+      allergens: '1.0',
+      processing: '1.0',
+    },
+    disclaimer:
+      'This summary is derived from available product label data only. It is not medical advice and does not guarantee product safety or absence of allergens.',
+  },
+  '96385074': {
+    barcode: '96385074',
+    explanation: null,
+    source: 'deterministic',
+    cached: false,
+    data_gaps_noted: ['ingredients_text', 'nutrition.basis', 'allergens'],
+    rule_versions: {
+      nutrition: '1.0',
+      ingredients: '1.0',
+      allergens: '1.0',
+      processing: '1.0',
+    },
+    disclaimer:
+      'This summary is derived from available product label data only. It is not medical advice and does not guarantee product safety or absence of allergens.',
+  },
+}
+
+/**
+ * Mock lookup simulating GET /api/v1/products/{barcode}/explanation.
+ * @param {string} barcode
+ */
+export async function mockFetchProductExplanationByBarcode(barcode) {
+  await new Promise((resolve) => setTimeout(resolve, 120))
+
+  const validation = validateBarcodeClient(barcode)
+  if (!validation.valid) {
+    throw {
+      status: 422,
+      error: {
+        code: 'invalid_barcode',
+        message: validation.error || 'Invalid barcode.',
+        details: null,
+      },
+    }
+  }
+
+  if (MOCK_ERROR_BARCODES[validation.barcode]) {
+    throw MOCK_ERROR_BARCODES[validation.barcode]
+  }
+
+  const record = MOCK_EXPLANATIONS_BY_BARCODE[validation.barcode]
+  if (!record) {
+    throw {
+      status: 404,
+      error: {
+        code: 'product_not_found',
+        message: `Product explanation for '${validation.barcode}' was not found.`,
+        details: null,
+      },
+    }
+  }
+
+  return structuredClone(record)
+}

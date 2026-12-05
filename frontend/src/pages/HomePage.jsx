@@ -130,7 +130,7 @@ export function HomePage() {
                 onClick={() => refetch()}
                 disabled={isFetching}
                 aria-label="Refresh backend health status"
-                className="min-h-[36px]"
+                className="min-h-[44px] min-w-[44px]"
               >
                 <RefreshCw
                   className={`h-4 w-4 ${isFetching ? 'animate-spin' : ''}`}

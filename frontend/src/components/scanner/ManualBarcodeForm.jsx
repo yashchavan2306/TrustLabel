@@ -76,7 +76,7 @@ export function ManualBarcodeForm({ initialValue = '' }) {
                   setValidationError(null)
                   navigate(`/product/${demo.barcode}`)
                 }}
-                className="min-h-[36px] rounded-md border border-border bg-card px-2.5 py-1 text-xs font-medium text-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                className="min-h-[44px] rounded-md border border-border bg-card px-2.5 py-1 text-xs font-medium text-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
                 <span className="font-mono">{demo.barcode}</span> · {demo.label}
               </button>

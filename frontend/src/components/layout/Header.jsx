@@ -82,6 +82,7 @@ export function Header() {
           className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-border text-foreground md:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
           aria-expanded={menuOpen}
+          aria-controls="mobile-nav-menu"
           onClick={() => setMenuOpen((prev) => !prev)}
         >
           {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -90,6 +91,7 @@ export function Header() {
 
       {menuOpen && (
         <nav
+          id="mobile-nav-menu"
           aria-label="Mobile navigation"
           className="border-t border-border bg-background px-4 py-3 md:hidden"
         >
