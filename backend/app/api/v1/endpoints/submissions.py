@@ -5,6 +5,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.v1.endpoints.users import get_current_user_and_profile
 from app.core.config import Settings, get_settings
+from app.core.rate_limit import rate_limit
 from app.core.security import AuthenticatedClaims, require_admin_claims
 from app.database.mongodb import get_mongo_db
 from app.database.postgres import get_db_session
@@ -106,6 +107,7 @@ async def upload_submission_image(
     submission_id: uuid.UUID,
     file: UploadFile = File(...),
     image_type: SubmissionImageType = Form(...),
+    _rl: None = Depends(rate_limit("upload", lambda s: s.RATE_LIMIT_UPLOAD_PER_MIN)),
     current: tuple[User, UserProfile] = Depends(get_current_user_and_profile),
     service: SubmissionService = Depends(get_submission_service),
 ) -> SubmissionImageResponse:
@@ -124,6 +126,7 @@ async def upload_submission_image(
 async def run_submission_ocr(
     submission_id: uuid.UUID,
     payload: RunOCRRequest,
+    _rl: None = Depends(rate_limit("ocr", lambda s: s.RATE_LIMIT_OCR_PER_MIN)),
     current: tuple[User, UserProfile] = Depends(get_current_user_and_profile),
     service: SubmissionService = Depends(get_submission_service),
 ) -> SubmissionOCRResponse:

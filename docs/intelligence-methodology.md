@@ -73,3 +73,44 @@ Candidates from the local product catalog must satisfy **all** eligibility gates
      3. Nutrient completeness count (descending)
      4. Barcode lexicographical order (tie-breaker)
    - Each alternative carries a factual `reason` citing the exact shared category, measured nutrient differences, and any user-constraint checks performed.
+
+---
+
+## 7. AI Explanation Layer (`explanation_service.py`)
+
+- **Strict Grounding:** The optional LLM receives **only** structured deterministic findings and verified product metadata—never raw unvalidated claims.
+- **Guardrails:** Responses are post-checked to reject forbidden verdicts (`"safe"`, `"healthy"`, `"unhealthy"`, `"harmful"`, `"allergen-free"`, `"free from"`, medical claims) and verify that existing data gaps are mentioned. Violations automatically fall back to a deterministic plain-language summary.
+- **Optional Operation:** When `AI_API_KEY` is unset, deterministic summaries run with full functionality.
+- **Cache Isolation:** General explanations are cached by `(barcode, rule_versions)`. Personalized explanations are keyed strictly by `(user_id, barcode, rule_versions, allergy_signature)` and never shared across users.
+
+---
+
+## 8. Known Limitations
+
+1. **Crowd-Sourced Label Lag:** Open Food Facts records may lag behind recent manufacturer reformulations or regional Indian packaging variants.
+2. **Placeholder Nutrition Thresholds:** Default thresholds in `nutrition_rules.py` are currently marked `PLACEHOLDER: verify` and must be verified against authoritative FSSAI / WHO references before public launch.
+3. **Starter Knowledge Base Coverage:** Unrecognized ingredient terms are surfaced in `unmatched_terms` rather than guessed; parser confidence drops on malformed/unbalanced labels.
+4. **OCR Limitations:** OCR extraction (`ocr_service.py`) is error-prone on curved packaging, small print, and decimal points; extracted text is strictly an unverified suggestion requiring human review.
+5. **Non-Diagnostic Scope:** This platform summarizes label data for informational clarity; it is not medical advice and never guarantees a product is safe for an individual.
+
+---
+
+## 9. Open Food Facts Attribution & License Compliance
+
+> *Note: The summary below reflects current Open Food Facts Terms of Use and licensing structure as an operational checklist for the project owner. It is not legal advice.*
+
+Open Food Facts separates **database/structured facts** from **product images** under two distinct licenses:
+
+1. **Database License — ODbL (Open Database License) & DbCL:**
+   - Covers structured text, nutrition facts, ingredient lists, categories, and tags.
+   - **What you must comply with:**
+     - Display clear attribution: *"Contains data from Open Food Facts, available under the Open Database License (ODbL)"* with links to `https://world.openfoodfacts.org/` and the ODbL license.
+     - Observe **Share-Alike** rules if you create, transform, or publicly redistribute a combined/adapted database derived from Open Food Facts (avoid mixing proprietary databases into an ODbL-derived public database export; user submissions in this platform are kept separate with explicit `source: user_submission` provenance).
+2. **Image License — CC-BY-SA (Creative Commons Attribution-ShareAlike):**
+   - Covers product photos and packaging images.
+   - **What you must comply with:**
+     - Attribute photos proximately to where images appear (e.g., *"Photos: CC-BY-SA Open Food Facts contributors"* with a link to the Open Food Facts product page and CC-BY-SA license).
+     - Any modified/derivative images distributed by the platform must remain under CC-BY-SA. Do not redistribute images commercially or outside license terms without project-owner review.
+3. **API Usage Compliance:**
+   - Always send the descriptive `User-Agent` header (`OPEN_FOOD_FACTS_USER_AGENT`), use cache-first lookups (`PRODUCT_CACHE_TTL_SECONDS`) to respect community infrastructure rate limits, and never bulk-scrape the live API.
+

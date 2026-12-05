@@ -391,6 +391,40 @@ Retrieve standalone deterministic intelligence findings for a barcode.
 
 ---
 
+### 3.3b Get Plain-Language Product Explanation
+Generate a grounded plain-language explanation strictly from deterministic analysis findings (works with `AI_API_KEY` unset via deterministic fallback).
+
+- **Method:** `GET`
+- **Path:** `/api/v1/products/{barcode}/explanation`
+- **Auth:** Optional (`Bearer <access_token>`). Personalized explanations are keyed per user and never shared.
+- **Request:** None (Path parameter: `barcode`)
+
+#### Response (200 OK)
+```json
+{
+  "barcode": "8901234567890",
+  "explanation": "Whole Grain Breakfast Flakes is above configured thresholds for: sugars_g (14.0 g per 100g). Declared/detected allergens: gluten.",
+  "source": "deterministic",
+  "cached": false,
+  "data_gaps_noted": [],
+  "rule_versions": {
+    "nutrition": "1.0",
+    "ingredients": "1.0",
+    "allergens": "1.0",
+    "processing": "1.0"
+  },
+  "disclaimer": "This summary is derived from available product label data only. It is not medical advice and does not guarantee that a product is free of allergens."
+}
+```
+
+#### Error Codes:
+- `422`: `invalid_barcode`
+- `404`: `product_not_found`
+- `429`: `rate_limited`
+- `502`: `source_unavailable`
+
+---
+
 ### 3.4 Search Products
 Search the local product catalogue by name or brand.
 

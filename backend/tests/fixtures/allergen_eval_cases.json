@@ -1,0 +1,110 @@
+[
+  {
+    "case_id": "milk_confirmed_match",
+    "description": "Declared en:milk agrees with Skimmed milk powder in ingredients",
+    "ingredients_text": "Sugar, Skimmed milk powder, Cocoa",
+    "declared": ["en:milk"],
+    "traces": [],
+    "unknown_declaration": false,
+    "expected": {"milk": "contains", "peanuts": "not_declared"}
+  },
+  {
+    "case_id": "whey_without_declaration_completed",
+    "description": "Whey powder in ingredients but allergen tags marked completed without milk -> conflicting",
+    "ingredients_text": "Sugar, Vegetable fat, Whey powder, Salt",
+    "declared": [],
+    "traces": [],
+    "unknown_declaration": false,
+    "expected": {"milk": "conflicting"}
+  },
+  {
+    "case_id": "whey_with_missing_declaration",
+    "description": "Whey solids in ingredients with missing allergen declaration -> conflicting",
+    "ingredients_text": "Wheat flour, Whey solids, Salt",
+    "declared": [],
+    "traces": [],
+    "unknown_declaration": true,
+    "expected": {"milk": "conflicting", "gluten": "conflicting"}
+  },
+  {
+    "case_id": "declared_milk_no_milk_ingredient_cocoa_butter_trap",
+    "description": "Declared en:milk while ingredients list only Sugar, Cocoa butter, Palm oil -> conflicting (Cocoa butter is NOT dairy)",
+    "ingredients_text": "Sugar, Cocoa butter, Palm oil",
+    "declared": ["en:milk"],
+    "traces": [],
+    "unknown_declaration": false,
+    "expected": {"milk": "conflicting"}
+  },
+  {
+    "case_id": "coconut_cream_not_milk",
+    "description": "Coconut cream must not falsely match dairy milk",
+    "ingredients_text": "Coconut cream, Water, Guar gum",
+    "declared": [],
+    "traces": [],
+    "unknown_declaration": false,
+    "expected": {"milk": "not_declared"}
+  },
+  {
+    "case_id": "peanut_butter_not_milk",
+    "description": "Roasted peanuts and peanut butter must match peanuts, NOT milk",
+    "ingredients_text": "Roasted peanuts, Salt",
+    "declared": ["en:peanuts"],
+    "traces": [],
+    "unknown_declaration": false,
+    "expected": {"peanuts": "contains", "milk": "not_declared"}
+  },
+  {
+    "case_id": "traces_only_peanuts",
+    "description": "Precautionary traces_tags only -> may_contain",
+    "ingredients_text": "Whole grain oats, Sugar",
+    "declared": [],
+    "traces": ["en:peanuts"],
+    "unknown_declaration": false,
+    "expected": {"peanuts": "may_contain", "milk": "not_declared"}
+  },
+  {
+    "case_id": "no_data_at_all_must_be_unknown",
+    "description": "Missing ingredients and missing declaration -> unknown (NEVER not_declared)",
+    "ingredients_text": null,
+    "declared": [],
+    "traces": [],
+    "unknown_declaration": true,
+    "expected": {"milk": "unknown", "peanuts": "unknown", "gluten": "unknown", "soybeans": "unknown"}
+  },
+  {
+    "case_id": "ingredients_missing_but_declared_milk",
+    "description": "Declared en:milk with missing ingredients text -> contains",
+    "ingredients_text": null,
+    "declared": ["en:milk"],
+    "traces": [],
+    "unknown_declaration": false,
+    "expected": {"milk": "contains", "peanuts": "unknown"}
+  },
+  {
+    "case_id": "soy_lecithin_confirmed",
+    "description": "Emulsifier: Lecithins (Soy) + en:soybeans -> contains",
+    "ingredients_text": "Sugar, Emulsifier: Lecithins (Soy)",
+    "declared": ["en:soybeans"],
+    "traces": [],
+    "unknown_declaration": false,
+    "expected": {"soybeans": "contains"}
+  },
+  {
+    "case_id": "gluten_wheat_and_malt",
+    "description": "Whole grain wheat and barley malt extract + en:gluten -> contains",
+    "ingredients_text": "Whole grain wheat (85%), Sugar, Salt, Barley malt extract",
+    "declared": ["en:gluten"],
+    "traces": ["en:nuts"],
+    "unknown_declaration": false,
+    "expected": {"gluten": "contains", "nuts": "may_contain", "peanuts": "not_declared"}
+  },
+  {
+    "case_id": "sesame_tahini_undeclared",
+    "description": "Tahini in ingredients without sesame declaration -> conflicting",
+    "ingredients_text": "Chickpeas, Tahini, Olive oil, Salt",
+    "declared": [],
+    "traces": [],
+    "unknown_declaration": false,
+    "expected": {"sesame": "conflicting"}
+  }
+]

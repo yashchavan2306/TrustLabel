@@ -5,6 +5,9 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from app.core.config import get_settings
+from app.core.error_tracking import ErrorTracker
+
 logger = logging.getLogger(__name__)
 
 
@@ -93,7 +96,16 @@ def register_exception_handlers(app: FastAPI) -> None:
 
     @app.exception_handler(Exception)
     async def unhandled_exception_handler(request: Request, exc: Exception) -> JSONResponse:
-        logger.error(f"Unhandled exception at {request.url.path}: {exc}", exc_info=True)
+        logger.error(f"Unhandled exception at {request.url.path}: {type(exc).__name__}")
+        tracker = ErrorTracker(get_settings())
+        tracker.capture_exception(
+            exc,
+            context={
+                "path": request.url.path,
+                "method": request.method,
+                "headers": dict(request.headers),
+            },
+        )
         return build_error_response(
             code="server_error",
             message="An internal server error occurred.",
