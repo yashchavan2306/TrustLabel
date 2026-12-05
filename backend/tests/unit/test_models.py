@@ -39,6 +39,11 @@ def test_expected_tables_registered_in_metadata():
         "user_allergies",
         "dietary_preferences",
         "scan_history",
+        "product_assessments",
+        "product_submissions",
+        "submission_images",
+        "verification_records",
+        "product_feedback",
     }
     assert expected.issubset(set(Base.metadata.tables.keys()))
 
@@ -97,4 +102,4 @@ def test_alembic_has_single_head_revision():
     script = ScriptDirectory.from_config(alembic_cfg)
 
     heads = script.get_heads()
-    assert heads == ["0003_seed_allergen_reference"]
+    assert heads == ["0004_add_submissions_and_feedback"]

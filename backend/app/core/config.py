@@ -21,8 +21,11 @@ class Settings(BaseSettings):
     # Supabase
     SUPABASE_URL: str | None = None
     SUPABASE_ANON_KEY: str | None = None
+    SUPABASE_SERVICE_ROLE_KEY: str | None = None
+    SUPABASE_STORAGE_BUCKET: str = "submissions"
     SUPABASE_JWT_AUDIENCE: str = "authenticated"
     SUPABASE_JWKS_CACHE_TTL_SECONDS: int = 3600
+    MAX_UPLOAD_IMAGE_BYTES: int = 5 * 1024 * 1024
 
     # External APIs & Cache
     OPEN_FOOD_FACTS_BASE_URL: str = "https://world.openfoodfacts.org"
