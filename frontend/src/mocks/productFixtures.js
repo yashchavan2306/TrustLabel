@@ -204,6 +204,86 @@ export const MOCK_PRODUCTS_BY_BARCODE = {
       missing_fields: ['ingredients_text', 'nutrition.basis', 'allergens'],
     },
   },
+
+  '5000112637922': {
+    status: 'found',
+    freshness_warning: null,
+    product: {
+      barcode: '5000112637922',
+      name: 'Assorted Spiced Bakery Biscuits',
+      brand: 'Town Baker',
+      categories: ['Biscuits and cakes', 'Spiced biscuits'],
+      image_url: null,
+      ingredients: {
+        source_text:
+          'Refined wheat flour, palm oil, invert sugar syrup, milk solids, spice blend, raising agent (INS 500ii)',
+        normalized: [
+          {
+            name: 'Refined wheat flour',
+            match_status: 'reference_match',
+            function: null,
+            ins_code: null,
+          },
+          {
+            name: 'Palm oil',
+            match_status: 'reference_match',
+            function: 'Fat / Oil',
+            ins_code: null,
+          },
+          {
+            name: 'Invert sugar syrup',
+            match_status: 'reference_match',
+            function: 'Sweetener',
+            ins_code: null,
+          },
+          {
+            name: 'Milk solids',
+            match_status: 'reference_match',
+            function: null,
+            ins_code: null,
+          },
+          {
+            name: 'Spice blend',
+            match_status: 'unmatched',
+            function: null,
+            ins_code: null,
+          },
+          {
+            name: 'Sodium bicarbonate',
+            match_status: 'reference_match',
+            function: 'Raising agent',
+            ins_code: '500ii',
+          },
+        ],
+      },
+      nutrition: {
+        basis: '100g',
+        energy_kcal: 470.0,
+        carbohydrates_g: 68.0,
+        sugars_g: 24.5,
+        fat_g: 18.0,
+        saturated_fat_g: 8.5,
+        protein_g: 6.2,
+        fibre_g: null,
+        sodium_mg: 420.0,
+        salt_g: 1.05,
+      },
+      allergens: {
+        declared: ['en:gluten', 'en:milk'],
+        traces: ['en:nuts'],
+        unknown: false,
+      },
+    },
+    source: {
+      name: 'open_food_facts',
+      fetched_at: '2026-12-03T11:30:00Z',
+      last_modified: null,
+    },
+    data_quality: {
+      status: 'partial',
+      missing_fields: ['image_url', 'nutrition.fibre_g'],
+    },
+  },
 }
 
 export const MOCK_ERROR_BARCODES = {
@@ -229,6 +309,7 @@ export const MOCK_BARCODE_DEMOS = [
   { barcode: '8901234567890', label: 'Full product' },
   { barcode: '8901491101837', label: 'Partial (many nulls)' },
   { barcode: '96385074', label: 'Stale + poor quality' },
+  { barcode: '5000112637922', label: 'All allergen states' },
   { barcode: '036000291452', label: 'Not found (404)' },
   { barcode: '10012345678902', label: 'Source error (502)' },
 ]

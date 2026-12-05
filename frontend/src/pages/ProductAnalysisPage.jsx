@@ -1,13 +1,208 @@
-import { useParams } from 'react-router-dom'
-import { RouteStubPage } from '@/components/common/RouteStubPage'
+import { Link, useParams } from 'react-router-dom'
+import {
+  AlertTriangle,
+  ArrowLeft,
+  FilePlus2,
+  RefreshCw,
+  SearchX,
+} from 'lucide-react'
+import { AllergenFindingsSection } from '@/components/analysis/AllergenFindingsSection'
+import { AssessmentStatusCard } from '@/components/analysis/AssessmentStatusCard'
+import { DataQualityPanel } from '@/components/analysis/DataQualityPanel'
+import { IngredientFindingsSection } from '@/components/analysis/IngredientFindingsSection'
+import { NutritionFindingsSection } from '@/components/analysis/NutritionFindingsSection'
+import { ProcessingClassificationCard } from '@/components/analysis/ProcessingClassificationCard'
+import { LimitationsNotice } from '@/components/common/LimitationsNotice'
+import { SourceFreshnessBanner } from '@/components/product/SourceFreshnessBanner'
+import { ManualBarcodeForm } from '@/components/scanner/ManualBarcodeForm'
+import { Button } from '@/components/ui/button'
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card'
+import { useProduct } from '@/hooks/useProduct'
+import { useProductAnalysis } from '@/hooks/useProductAnalysis'
+import { NOT_AVAILABLE_TEXT } from '@/utils/formatters'
+
+function AnalysisLoadingSkeleton() {
+  return (
+    <div className="space-y-4" aria-label="Loading product analysis">
+      <div className="h-14 animate-pulse rounded-lg bg-muted" />
+      <div className="h-36 animate-pulse rounded-xl bg-muted" />
+      <div className="grid gap-4 lg:grid-cols-2">
+        <div className="h-64 animate-pulse rounded-xl bg-muted" />
+        <div className="h-64 animate-pulse rounded-xl bg-muted" />
+      </div>
+    </div>
+  )
+}
 
 export function ProductAnalysisPage() {
   const { barcode } = useParams()
+  const {
+    data: analysis,
+    isLoading,
+    isError,
+    error,
+    refetch,
+    isFetching,
+  } = useProductAnalysis(barcode)
+  const { data: productRecord } = useProduct(barcode)
+
+  const errorCode = error?.error?.code
+  const errorMessage = error?.error?.message
+
   return (
-    <RouteStubPage
-      routeLabel={`Analysis · ${barcode}`}
-      title="Product Intelligence Analysis"
-      description={`Deterministic nutrition, ingredient, allergen, processing, and data-quality analysis for barcode ${barcode}.`}
-    />
+    <div className="space-y-6" aria-live="polite">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <p className="font-mono text-xs text-muted-foreground">Barcode {barcode}</p>
+          <h1 className="text-2xl font-bold tracking-tight text-foreground">
+            {productRecord?.product?.name || 'Product Intelligence Analysis'}
+          </h1>
+          {productRecord?.product && (
+            <p className="text-sm text-muted-foreground">
+              Brand: {productRecord.product.brand || NOT_AVAILABLE_TEXT}
+            </p>
+          )}
+        </div>
+
+        <Button asChild variant="outline" className="min-h-[44px]">
+          <Link to={`/product/${barcode}`}>
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            Back to Product Label
+          </Link>
+        </Button>
+      </div>
+
+      {isLoading && <AnalysisLoadingSkeleton />}
+
+      {!isLoading && isError && errorCode === 'invalid_barcode' && (
+        <Card className="mx-auto max-w-2xl border-red-300">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2 text-red-900">
+              <AlertTriangle className="h-5 w-5 text-red-700" aria-hidden="true" />
+              Invalid Barcode
+            </CardTitle>
+            <CardDescription>{errorMessage}</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <ManualBarcodeForm initialValue={barcode || ''} />
+          </CardContent>
+        </Card>
+      )}
+
+      {!isLoading && isError && errorCode === 'product_not_found' && (
+        <Card className="mx-auto max-w-2xl">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <SearchX className="h-5 w-5 text-muted-foreground" aria-hidden="true" />
+              Product Analysis Not Found
+            </CardTitle>
+            <CardDescription>
+              No product record was found for barcode{' '}
+              <span className="font-mono font-medium text-foreground">{barcode}</span>.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="flex flex-wrap gap-3">
+              <Button asChild size="lg" className="min-h-[44px]">
+                <Link to="/submit">
+                  <FilePlus2 className="h-4 w-4" aria-hidden="true" />
+                  Submit Missing Product
+                </Link>
+              </Button>
+              <Button asChild variant="outline" size="lg" className="min-h-[44px]">
+                <Link to="/scanner">Scan another barcode</Link>
+              </Button>
+            </div>
+            <div className="border-t border-border pt-4">
+              <ManualBarcodeForm />
+            </div>
+          </CardContent>
+        </Card>
+      )}
+
+      {!isLoading &&
+        isError &&
+        errorCode !== 'invalid_barcode' &&
+        errorCode !== 'product_not_found' && (
+          <Card className="mx-auto max-w-2xl border-red-300">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2 text-red-900">
+                <AlertTriangle className="h-5 w-5 text-red-700" aria-hidden="true" />
+                Unable to Load Analysis ({errorCode || 'error'})
+              </CardTitle>
+              <CardDescription>
+                {errorMessage || 'An unexpected error occurred while fetching product analysis.'}
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="flex flex-wrap gap-3">
+              <Button
+                type="button"
+                onClick={() => refetch()}
+                disabled={isFetching}
+                className="min-h-[44px]"
+              >
+                <RefreshCw
+                  className={`h-4 w-4 ${isFetching ? 'animate-spin' : ''}`}
+                  aria-hidden="true"
+                />
+                Retry analysis
+              </Button>
+              <Button asChild variant="outline" className="min-h-[44px]">
+                <Link to="/scanner">Enter another barcode</Link>
+              </Button>
+            </CardContent>
+          </Card>
+        )}
+
+      {!isLoading && !isError && analysis && (
+        <>
+          {productRecord && (
+            <SourceFreshnessBanner
+              status={productRecord.status}
+              freshnessWarning={productRecord.freshness_warning}
+              source={productRecord.source}
+              dataQuality={productRecord.data_quality}
+            />
+          )}
+
+          <AssessmentStatusCard
+            assessment={analysis.assessment}
+            ruleVersions={analysis.rule_versions}
+          />
+
+          <DataQualityPanel dataQuality={analysis.data_quality} />
+
+          <div className="grid gap-6 lg:grid-cols-2">
+            <NutritionFindingsSection
+              nutrition={analysis.nutrition}
+              ruleVersion={analysis.rule_versions?.nutrition}
+            />
+            <AllergenFindingsSection
+              allergens={analysis.allergens}
+              ruleVersion={analysis.rule_versions?.allergens}
+            />
+          </div>
+
+          <div className="grid gap-6 lg:grid-cols-2">
+            <IngredientFindingsSection
+              ingredients={analysis.ingredients}
+              ruleVersion={analysis.rule_versions?.ingredients}
+            />
+            <ProcessingClassificationCard
+              processing={analysis.processing}
+              ruleVersion={analysis.rule_versions?.processing}
+            />
+          </div>
+
+          <LimitationsNotice />
+        </>
+      )}
+    </div>
   )
 }
