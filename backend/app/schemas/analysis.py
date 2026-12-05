@@ -1,11 +1,12 @@
 """Contract Pydantic schemas for product intelligence analysis responses."""
 
-from typing import Any, Literal
+from typing import Literal
 
 from pydantic import BaseModel, Field
 
 from app.intelligence.allergen_service import AllergenFinding
 from app.intelligence.nutrition_service import ThresholdInfo
+from app.intelligence.personalization_service import PersonalizationResult
 from app.intelligence.processing_service import ProcessingClassification
 
 
@@ -65,4 +66,4 @@ class ProductAnalysisResponse(BaseModel):
     processing: AnalysisProcessingSection
     data_quality: AnalysisDataQualitySection
     assessment: AssessmentSummary
-    personalization: dict[str, Any] | None = None
+    personalization: PersonalizationResult | None = None
