@@ -53,7 +53,7 @@ def clear_dependency_overrides():
 
 
 @pytest.mark.asyncio
-async def test_scan_returns_200_with_product_and_null_analysis(async_client: AsyncClient):
+async def test_scan_returns_200_with_product_and_analysis(async_client: AsyncClient):
     repo = InMemoryProductRepository()
     payload = _load_fixture("off_full_product.json")
 
@@ -71,7 +71,19 @@ async def test_scan_returns_200_with_product_and_null_analysis(async_client: Asy
     assert body["product"]["name"] == "Nutella"
     assert body["source"]["name"] == "open_food_facts"
     assert body["data_quality"]["status"] == "complete"
-    assert body["analysis"] is None
+    assert body["analysis"] is not None
+    assert body["analysis"]["rule_versions"] == {
+        "nutrition": "1.0",
+        "ingredients": "1.0",
+        "allergens": "1.0",
+        "processing": "1.0",
+    }
+    assert body["analysis"]["assessment"] == {
+        "score": None,
+        "status": "not_scored",
+        "rule_version": "1.0",
+    }
+    assert body["analysis"]["personalization"] is None
 
 
 @pytest.mark.asyncio
@@ -98,7 +110,8 @@ async def test_scan_returns_stale_with_warning_on_off_failure(async_client: Asyn
     body2 = res2.json()
     assert body2["status"] == "stale"
     assert body2["freshness_warning"] is not None
-    assert body2["analysis"] is None
+    assert body2["analysis"] is not None
+    assert body2["analysis"]["assessment"]["status"] == "not_scored"
 
 
 @pytest.mark.asyncio

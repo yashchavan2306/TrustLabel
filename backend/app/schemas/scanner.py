@@ -1,9 +1,8 @@
 """Pydantic schemas for the barcode scanner endpoint."""
 
-from typing import Any
-
 from pydantic import BaseModel, Field
 
+from app.schemas.analysis import ProductAnalysisResponse
 from app.schemas.product import ProductLookupResponse
 
 
@@ -14,10 +13,6 @@ class ScanRequest(BaseModel):
 
 
 class ScanResponse(ProductLookupResponse):
-    """Contract response for POST /api/v1/scanner/scan.
+    """Contract response for POST /api/v1/scanner/scan."""
 
-    Intelligence analysis engines are implemented in the next phase; until then,
-    `analysis` stays explicitly null rather than returning fabricated results.
-    """
-
-    analysis: dict[str, Any] | None = None
+    analysis: ProductAnalysisResponse | None = None
