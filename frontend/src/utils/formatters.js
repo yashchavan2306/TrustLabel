@@ -56,3 +56,41 @@ export function formatTagLabel(tag) {
   if (!stripped) return NOT_AVAILABLE_TEXT
   return stripped.charAt(0).toUpperCase() + stripped.slice(1)
 }
+
+const PLAIN_LANGUAGE_FIELD_LABELS = {
+  name: 'Product name',
+  brand: 'Brand name',
+  image_url: 'Product front photo',
+  categories: 'Product categories',
+  ingredients_text: 'Ingredients list text from label',
+  'ingredients.source_text': 'Ingredients list text from label',
+  allergens: 'Declared allergens and trace statements',
+  'nutrition.basis': 'Nutrition measurement basis (e.g. per 100 g or 100 ml)',
+  'nutrition.energy_kcal': 'Energy (kcal)',
+  'nutrition.carbohydrates_g': 'Carbohydrates amount',
+  'nutrition.sugars_g': 'Total sugars amount',
+  'nutrition.fat_g': 'Total fat amount',
+  'nutrition.saturated_fat_g': 'Saturated fat amount',
+  'nutrition.protein_g': 'Protein amount',
+  'nutrition.fibre_g': 'Dietary fibre amount',
+  'nutrition.sodium_mg': 'Sodium amount',
+  'nutrition.salt_g': 'Salt amount',
+}
+
+/**
+ * Translate raw contract missing_fields keys into plain-language descriptions.
+ * @param {string} fieldKey
+ * @returns {string}
+ */
+export function formatMissingFieldPlainLanguage(fieldKey) {
+  if (!fieldKey) return NOT_AVAILABLE_TEXT
+  if (PLAIN_LANGUAGE_FIELD_LABELS[fieldKey]) {
+    return PLAIN_LANGUAGE_FIELD_LABELS[fieldKey]
+  }
+  const normalized = String(fieldKey)
+    .replace(/^nutrition\./, 'Nutrition: ')
+    .replace(/^ingredients\./, 'Ingredients: ')
+    .replace(/[._]/g, ' ')
+    .trim()
+  return normalized.charAt(0).toUpperCase() + normalized.slice(1)
+}
