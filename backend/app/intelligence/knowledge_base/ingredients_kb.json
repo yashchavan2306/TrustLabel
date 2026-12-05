@@ -1,0 +1,212 @@
+[
+  {
+    "canonical_name": "Whole grain wheat",
+    "aliases": ["whole wheat", "whole wheat flour", "wholegrain wheat", "atta"],
+    "ins_code": null,
+    "function": "Base grain ingredient",
+    "allergen_links": ["gluten"]
+  },
+  {
+    "canonical_name": "Wheat flour",
+    "aliases": ["refined wheat flour", "maida", "enriched wheat flour", "wheat"],
+    "ins_code": null,
+    "function": "Base grain ingredient",
+    "allergen_links": ["gluten"]
+  },
+  {
+    "canonical_name": "Barley malt extract",
+    "aliases": ["malt extract", "barley malt"],
+    "ins_code": null,
+    "function": "Flavoring / Sweetener",
+    "allergen_links": ["gluten"]
+  },
+  {
+    "canonical_name": "Oats",
+    "aliases": ["whole grain oats", "rolled oats", "oat flour"],
+    "ins_code": null,
+    "function": "Base grain ingredient",
+    "allergen_links": []
+  },
+  {
+    "canonical_name": "Sugar",
+    "aliases": ["cane sugar", "refined sugar", "sucrose"],
+    "ins_code": null,
+    "function": "Sweetener",
+    "allergen_links": []
+  },
+  {
+    "canonical_name": "Salt",
+    "aliases": ["iodized salt", "iodised salt", "table salt", "sea salt", "sodium chloride"],
+    "ins_code": null,
+    "function": "Seasoning",
+    "allergen_links": []
+  },
+  {
+    "canonical_name": "Palm oil",
+    "aliases": ["palmolein", "refined palm oil", "palm olein", "edible vegetable oil (palmolein)"],
+    "ins_code": null,
+    "function": "Fat / Oil",
+    "allergen_links": []
+  },
+  {
+    "canonical_name": "Sunflower oil",
+    "aliases": ["refined sunflower oil", "high oleic sunflower oil"],
+    "ins_code": null,
+    "function": "Fat / Oil",
+    "allergen_links": []
+  },
+  {
+    "canonical_name": "Skimmed milk powder",
+    "aliases": ["skim milk powder", "milk solids", "dried skimmed milk"],
+    "ins_code": null,
+    "function": "Dairy ingredient",
+    "allergen_links": ["milk"]
+  },
+  {
+    "canonical_name": "Whey powder",
+    "aliases": ["sweet whey powder", "whey solids", "milk whey"],
+    "ins_code": null,
+    "function": "Dairy ingredient",
+    "allergen_links": ["milk"]
+  },
+  {
+    "canonical_name": "Hazelnuts",
+    "aliases": ["hazelnut", "hazelnut paste"],
+    "ins_code": null,
+    "function": "Nut ingredient",
+    "allergen_links": ["nuts"]
+  },
+  {
+    "canonical_name": "Peanuts",
+    "aliases": ["peanut", "groundnut", "groundnuts", "roasted peanuts"],
+    "ins_code": null,
+    "function": "Legume / Nut ingredient",
+    "allergen_links": ["peanuts"]
+  },
+  {
+    "canonical_name": "Soy flour",
+    "aliases": ["soya flour", "soybean flour", "defatted soy flour", "defatted soya flour"],
+    "ins_code": null,
+    "function": "Protein / Flour ingredient",
+    "allergen_links": ["soybeans"]
+  },
+  {
+    "canonical_name": "Cocoa powder",
+    "aliases": ["fat-reduced cocoa", "fat reduced cocoa powder", "cocoa solids", "cocoa"],
+    "ins_code": null,
+    "function": "Flavoring / Base ingredient",
+    "allergen_links": []
+  },
+  {
+    "canonical_name": "Cocoa butter",
+    "aliases": ["cacao butter"],
+    "ins_code": null,
+    "function": "Fat / Oil",
+    "allergen_links": []
+  },
+  {
+    "canonical_name": "Lecithins",
+    "aliases": ["lecithin", "soy lecithin", "soya lecithin", "sunflower lecithin"],
+    "ins_code": "322",
+    "function": "Emulsifier",
+    "allergen_links": []
+  },
+  {
+    "canonical_name": "Mono- and diglycerides of fatty acids",
+    "aliases": ["mono and diglycerides of fatty acids", "mono- and di-glycerides of fatty acids"],
+    "ins_code": "471",
+    "function": "Emulsifier",
+    "allergen_links": []
+  },
+  {
+    "canonical_name": "Citric acid",
+    "aliases": ["anhydrous citric acid"],
+    "ins_code": "330",
+    "function": "Acidity regulator",
+    "allergen_links": []
+  },
+  {
+    "canonical_name": "Sodium citrates",
+    "aliases": ["trisodium citrate", "sodium citrate"],
+    "ins_code": "331",
+    "function": "Acidity regulator",
+    "allergen_links": []
+  },
+  {
+    "canonical_name": "Ascorbic acid",
+    "aliases": ["l-ascorbic acid", "vitamin c"],
+    "ins_code": "300",
+    "function": "Antioxidant",
+    "allergen_links": []
+  },
+  {
+    "canonical_name": "Sodium benzoate",
+    "aliases": ["benzoate of soda"],
+    "ins_code": "211",
+    "function": "Preservative",
+    "allergen_links": []
+  },
+  {
+    "canonical_name": "Guar gum",
+    "aliases": ["guaran"],
+    "ins_code": "412",
+    "function": "Thickener / Stabilizer",
+    "allergen_links": []
+  },
+  {
+    "canonical_name": "Xanthan gum",
+    "aliases": [],
+    "ins_code": "415",
+    "function": "Thickener / Stabilizer",
+    "allergen_links": []
+  },
+  {
+    "canonical_name": "Carrageenan",
+    "aliases": ["carrageenans"],
+    "ins_code": "407",
+    "function": "Thickener / Gelling agent",
+    "allergen_links": []
+  },
+  {
+    "canonical_name": "Sodium carbonates",
+    "aliases": ["sodium bicarbonate", "baking soda", "sodium hydrogen carbonate"],
+    "ins_code": "500",
+    "function": "Raising agent",
+    "allergen_links": []
+  },
+  {
+    "canonical_name": "Monosodium glutamate",
+    "aliases": ["msg", "sodium glutamate"],
+    "ins_code": "621",
+    "function": "Flavour enhancer",
+    "allergen_links": []
+  },
+  {
+    "canonical_name": "Acesulfame potassium",
+    "aliases": ["acesulfame k", "ace-k"],
+    "ins_code": "950",
+    "function": "Sweetener",
+    "allergen_links": []
+  },
+  {
+    "canonical_name": "Aspartame",
+    "aliases": [],
+    "ins_code": "951",
+    "function": "Sweetener",
+    "allergen_links": []
+  },
+  {
+    "canonical_name": "Tartrazine",
+    "aliases": ["fd&c yellow 5", "yellow 5"],
+    "ins_code": "102",
+    "function": "Colour",
+    "allergen_links": []
+  },
+  {
+    "canonical_name": "Plain caramel",
+    "aliases": ["caramel color", "caramel colour", "caustic caramel"],
+    "ins_code": "150a",
+    "function": "Colour",
+    "allergen_links": []
+  }
+]
