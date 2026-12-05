@@ -11,6 +11,7 @@ from app.database.postgres import (
     close_postgres,
     get_db_session,
     get_postgres_engine,
+    get_session_factory,
     init_postgres,
 )
 
@@ -24,6 +25,7 @@ __all__ = [
     "get_mongo_client",
     "get_mongo_db",
     "get_postgres_engine",
+    "get_session_factory",
     "init_mongodb",
     "init_postgres",
 ]

@@ -90,11 +90,11 @@ def test_models_enforce_unique_and_foreign_key_constraints():
         session.rollback()
 
 
-def test_alembic_has_single_initial_head_revision():
+def test_alembic_has_single_head_revision():
     backend_dir = Path(__file__).resolve().parents[2]
     alembic_cfg = Config(str(backend_dir / "alembic.ini"))
     alembic_cfg.set_main_option("script_location", str(backend_dir / "alembic"))
     script = ScriptDirectory.from_config(alembic_cfg)
 
     heads = script.get_heads()
-    assert heads == ["0001_initial_user_tables"]
+    assert heads == ["0002_add_product_assessments"]

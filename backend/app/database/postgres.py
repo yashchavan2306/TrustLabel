@@ -59,6 +59,11 @@ def get_postgres_engine() -> AsyncEngine | None:
     return _engine
 
 
+def get_session_factory() -> async_sessionmaker[AsyncSession] | None:
+    """Return the active async session factory, if configured."""
+    return _session_factory
+
+
 async def get_db_session() -> AsyncGenerator[AsyncSession, None]:
     """FastAPI dependency yielding an AsyncSession per request."""
     if _session_factory is None:
