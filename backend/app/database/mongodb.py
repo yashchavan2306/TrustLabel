@@ -46,6 +46,18 @@ async def ensure_mongodb_indexes(db: AsyncDatabase[dict[str, Any]]) -> None:
         name="idx_product_sources_fetched_at",
     )
 
+    negative_cache = db["product_not_found_cache"]
+    await negative_cache.create_index(
+        [("barcode", 1)],
+        unique=True,
+        name="uq_negative_cache_barcode",
+    )
+    await negative_cache.create_index(
+        [("expires_at", 1)],
+        expireAfterSeconds=0,
+        name="ttl_negative_cache_expires_at",
+    )
+
 
 async def init_mongodb(settings: Settings) -> AsyncMongoClient[dict[str, Any]] | None:
     """Initialize the async MongoDB client and ensure startup indexes exist."""
@@ -59,6 +71,7 @@ async def init_mongodb(settings: Settings) -> AsyncMongoClient[dict[str, Any]] |
 
     client: AsyncMongoClient[dict[str, Any]] = AsyncMongoClient(
         settings.MONGODB_URI,
+        tz_aware=True,
         serverSelectionTimeoutMS=2000,
         connectTimeoutMS=2000,
     )

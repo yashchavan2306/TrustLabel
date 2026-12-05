@@ -68,7 +68,7 @@ async def test_not_found_returns_contract_error_shape(async_client: AsyncClient)
 
 @pytest.mark.asyncio
 async def test_product_not_found_code_mapping(async_client: AsyncClient):
-    response = await async_client.get("/api/v1/products/nonexistent")
+    response = await async_client.get("/api/v1/products/3017620422003/nonexistent-subroute")
     assert response.status_code == 404
 
     data = response.json()

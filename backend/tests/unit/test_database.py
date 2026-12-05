@@ -57,10 +57,13 @@ async def test_ensure_mongodb_indexes_creates_expected_indexes():
     products_coll.create_index = AsyncMock()
     sources_coll = MagicMock()
     sources_coll.create_index = AsyncMock()
+    neg_cache_coll = MagicMock()
+    neg_cache_coll.create_index = AsyncMock()
 
     mock_db = {
         "products": products_coll,
         "product_sources": sources_coll,
+        "product_not_found_cache": neg_cache_coll,
     }
 
     await mongodb.ensure_mongodb_indexes(mock_db)  # type: ignore[arg-type]
@@ -78,6 +81,17 @@ async def test_ensure_mongodb_indexes_creates_expected_indexes():
     sources_coll.create_index.assert_any_await(
         [("fetched_at", -1)],
         name="idx_product_sources_fetched_at",
+    )
+    assert neg_cache_coll.create_index.await_count == 2
+    neg_cache_coll.create_index.assert_any_await(
+        [("barcode", 1)],
+        unique=True,
+        name="uq_negative_cache_barcode",
+    )
+    neg_cache_coll.create_index.assert_any_await(
+        [("expires_at", 1)],
+        expireAfterSeconds=0,
+        name="ttl_negative_cache_expires_at",
     )
 
 
