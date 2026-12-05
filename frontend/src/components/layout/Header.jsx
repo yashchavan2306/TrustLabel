@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
-import { Menu, ScanBarcode, X } from 'lucide-react'
+import { LogIn, LogOut, Menu, ScanBarcode, X } from 'lucide-react'
+import { useAuth } from '@/hooks/useAuth'
 
 const NAV_ITEMS = [
   { to: '/', label: 'Home' },
@@ -8,12 +9,12 @@ const NAV_ITEMS = [
   { to: '/scanner', label: 'Scanner' },
   { to: '/compare', label: 'Compare' },
   { to: '/alternatives', label: 'Alternatives' },
-  { to: '/submit', label: 'Submit Product' },
   { to: '/dashboard', label: 'Dashboard' },
 ]
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const { isAuthenticated, user, signOut } = useAuth()
 
   const linkClass = ({ isActive }) =>
     `inline-flex min-h-[44px] items-center rounded-md px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${
@@ -21,6 +22,11 @@ export function Header() {
         ? 'bg-primary text-primary-foreground'
         : 'text-foreground/80 hover:bg-muted hover:text-foreground'
     }`
+
+  const handleSignOut = async () => {
+    setMenuOpen(false)
+    await signOut()
+  }
 
   return (
     <header className="sticky top-0 z-30 border-b border-border bg-background/95 backdrop-blur">
@@ -41,13 +47,29 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-2 md:flex">
+        <div className="hidden items-center gap-1.5 md:flex">
           <NavLink to="/history" className={linkClass}>
             History
           </NavLink>
           <NavLink to="/profile" className={linkClass}>
             Profile
           </NavLink>
+          {isAuthenticated ? (
+            <button
+              type="button"
+              onClick={handleSignOut}
+              title={user?.email || 'Sign out'}
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-md border border-border px-3 py-2 text-sm font-medium text-foreground hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            >
+              <LogOut className="h-4 w-4" aria-hidden="true" />
+              Sign out
+            </button>
+          ) : (
+            <NavLink to="/login" className={linkClass}>
+              <LogIn className="mr-1.5 h-4 w-4" aria-hidden="true" />
+              Sign in
+            </NavLink>
+          )}
         </div>
 
         <button
@@ -67,18 +89,38 @@ export function Header() {
           className="border-t border-border bg-background px-4 py-3 md:hidden"
         >
           <div className="flex flex-col gap-1">
-            {[...NAV_ITEMS, { to: '/history', label: 'History' }, { to: '/profile', label: 'Profile' }].map(
-              (item) => (
-                <NavLink
-                  key={item.to}
-                  to={item.to}
-                  end={item.to === '/'}
-                  className={linkClass}
-                  onClick={() => setMenuOpen(false)}
-                >
-                  {item.label}
-                </NavLink>
-              ),
+            {[
+              ...NAV_ITEMS,
+              { to: '/history', label: 'History' },
+              { to: '/profile', label: 'Profile' },
+            ].map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.to === '/'}
+                className={linkClass}
+                onClick={() => setMenuOpen(false)}
+              >
+                {item.label}
+              </NavLink>
+            ))}
+            {isAuthenticated ? (
+              <button
+                type="button"
+                onClick={handleSignOut}
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-md px-3 py-2 text-left text-sm font-medium text-foreground hover:bg-muted"
+              >
+                <LogOut className="h-4 w-4" aria-hidden="true" />
+                Sign out
+              </button>
+            ) : (
+              <NavLink
+                to="/login"
+                className={linkClass}
+                onClick={() => setMenuOpen(false)}
+              >
+                Sign in
+              </NavLink>
             )}
           </div>
         </nav>

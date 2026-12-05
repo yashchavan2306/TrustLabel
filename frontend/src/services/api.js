@@ -3,6 +3,25 @@ import axios from 'axios'
 const API_BASE_URL =
   import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000/api/v1'
 
+let getAccessToken = () => null
+
+/**
+ * Register a synchronous accessor that supplies the current bearer access token.
+ * Tokens are attached only to Authorization headers — never logged or placed in URLs.
+ *
+ * @param {() => (string | null)} accessor
+ */
+export function registerAccessTokenGetter(accessor) {
+  getAccessToken = typeof accessor === 'function' ? accessor : () => null
+}
+
+/**
+ * Return current access token for service-layer mocks without logging it.
+ */
+export function getCurrentAccessToken() {
+  return getAccessToken()
+}
+
 /**
  * Shared Axios instance configured with the backend API base URL.
  * All server communication flows through src/services/ modules.
@@ -14,6 +33,15 @@ export const apiClient = axios.create({
     'Content-Type': 'application/json',
     Accept: 'application/json',
   },
+})
+
+apiClient.interceptors.request.use((config) => {
+  const token = getAccessToken()
+  if (token) {
+    config.headers = config.headers || {}
+    config.headers.Authorization = `Bearer ${token}`
+  }
+  return config
 })
 
 /**
