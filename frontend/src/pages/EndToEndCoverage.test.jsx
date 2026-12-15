@@ -190,5 +190,18 @@ describe('Task F8 Comprehensive Scenario & Accessibility Coverage', () => {
     const mobileNav = document.getElementById('mobile-nav-menu')
     expect(mobileNav).not.toBeNull()
     expect(mobileNav).toHaveTextContent('Scanner')
+
+    expect(
+      screen.getByRole('link', { name: 'Open Database License (ODbL)' }),
+    ).toHaveAttribute('href', 'https://opendatacommons.org/licenses/odbl/1-0/')
+    expect(
+      screen.getByRole('link', { name: 'Database Contents License (DbCL)' }),
+    ).toHaveAttribute('href', 'https://opendatacommons.org/licenses/dbcl/1-0/')
+    expect(
+      screen.getByRole('link', { name: 'CC BY-SA 3.0' }),
+    ).toHaveAttribute('href', 'https://creativecommons.org/licenses/by-sa/3.0/')
+    expect(
+      screen.getByRole('link', { name: 'Open Food Facts Terms of Use' }),
+    ).toHaveAttribute('href', 'https://world.openfoodfacts.org/terms-of-use')
   })
 })
