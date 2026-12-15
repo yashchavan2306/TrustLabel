@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
+import { isAuthAndUserMocked } from '@/config/featureMocks'
 import { AuthContext } from '@/context/authContextValue'
 import {
   mockGetSession,
@@ -12,7 +13,7 @@ import { registerAccessTokenGetter } from '@/services/api'
 import { isSupabaseConfigured, supabase } from '@/services/supabaseClient'
 
 function isMockAuthActive() {
-  return import.meta.env.VITE_USE_MOCKS === 'true' || !isSupabaseConfigured || !supabase
+  return isAuthAndUserMocked() || !isSupabaseConfigured || !supabase
 }
 
 export function AuthProvider({ children }) {

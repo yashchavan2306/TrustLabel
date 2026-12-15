@@ -61,13 +61,39 @@ export function ManualBarcodeForm({ initialValue = '' }) {
         )}
       </form>
 
-      {isUsingProductMocks() && (
+      {isUsingProductMocks() ? (
         <div className="rounded-lg border border-border bg-muted/40 p-3">
           <p className="text-xs font-medium text-muted-foreground">
             Mock mode active (`VITE_USE_MOCKS=true`) — try a sample state:
           </p>
           <div className="mt-2 flex flex-wrap gap-2">
             {MOCK_BARCODE_DEMOS.map((demo) => (
+              <button
+                key={demo.barcode}
+                type="button"
+                onClick={() => {
+                  setValue(demo.barcode)
+                  setValidationError(null)
+                  navigate(`/product/${demo.barcode}`)
+                }}
+                className="min-h-[44px] rounded-md border border-border bg-card px-2.5 py-1 text-xs font-medium text-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              >
+                <span className="font-mono">{demo.barcode}</span> · {demo.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      ) : (
+        <div className="rounded-lg border border-border bg-muted/40 p-3">
+          <p className="text-xs font-medium text-muted-foreground">
+            Live backend mode — try a real Open Food Facts barcode:
+          </p>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {[
+              { barcode: '3017620422003', label: 'Nutella (live OFF)' },
+              { barcode: '036000291452', label: 'Partial nutrition (live)' },
+              { barcode: '8901234567814', label: 'Not found (404)' },
+            ].map((demo) => (
               <button
                 key={demo.barcode}
                 type="button"

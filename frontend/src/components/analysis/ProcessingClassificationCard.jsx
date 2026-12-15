@@ -13,6 +13,7 @@ import { NOT_AVAILABLE_TEXT } from '@/utils/formatters'
 const CLASSIFICATION_LABELS = {
   unprocessed: 'Unprocessed / minimally processed indicators',
   minimally_processed: 'Minimally processed indicators',
+  processed_culinary_ingredients: 'Processed culinary ingredients',
   processed: 'Processed',
   ultra_processed: 'Ultra-processed indicators',
   insufficient_evidence: 'Insufficient evidence',

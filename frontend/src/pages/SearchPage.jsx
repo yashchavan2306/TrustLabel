@@ -18,7 +18,7 @@ import {
 } from '@/components/ui/card'
 import { useDebouncedValue } from '@/hooks/useDebouncedValue'
 import { useProductSearch } from '@/hooks/useProductDiscovery'
-import { isUsingProductMocks } from '@/services/productService'
+import { isUsingSearchMocks } from '@/services/productService'
 import { formatNullableValue } from '@/utils/formatters'
 
 const PAGE_SIZE = 4
@@ -92,7 +92,7 @@ export function SearchPage() {
             </div>
           </form>
 
-          {isUsingProductMocks() && (
+          {isUsingSearchMocks() && (
             <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
               <span>Try mock search:</span>
               {SAMPLE_QUERIES.map((sample) => (

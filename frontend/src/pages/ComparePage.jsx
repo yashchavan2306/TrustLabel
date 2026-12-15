@@ -14,7 +14,7 @@ import {
 } from '@/components/ui/card'
 import { useCompareProducts } from '@/hooks/useProductDiscovery'
 import { MOCK_DISCOVERY_PRODUCTS } from '@/mocks/discoveryFixtures'
-import { isUsingProductMocks } from '@/services/productService'
+import { isUsingCompareMocks } from '@/services/productService'
 import { validateBarcodeClient } from '@/utils/barcode'
 
 const CATALOG_LIST = Object.values(MOCK_DISCOVERY_PRODUCTS)
@@ -181,7 +181,7 @@ export function ComparePage() {
             </div>
           )}
 
-          {isUsingProductMocks() && (
+          {isUsingCompareMocks() ? (
             <div className="flex flex-wrap items-center gap-2 border-t border-border pt-3 text-xs text-muted-foreground">
               <span>Quick mock comparisons:</span>
               <button
@@ -203,6 +203,20 @@ export function ComparePage() {
                 className="min-h-[36px] rounded-md border border-border bg-muted/40 px-2.5 py-1 font-medium text-foreground hover:bg-accent"
               >
                 Incompatible basis (100g vs 100ml)
+              </button>
+            </div>
+          ) : (
+            <div className="flex flex-wrap items-center gap-2 border-t border-border pt-3 text-xs text-muted-foreground">
+              <span>Quick live API test:</span>
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectionError(null)
+                  setSelectedBarcodes(['3017620422003', '5449000000996'])
+                }}
+                className="min-h-[44px] rounded-md border border-border bg-muted/40 px-2.5 py-1 font-medium text-foreground hover:bg-accent"
+              >
+                Live category mismatch demo (3017620422003 vs 5449000000996)
               </button>
             </div>
           )}

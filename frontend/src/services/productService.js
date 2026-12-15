@@ -1,4 +1,11 @@
 import {
+  isAlternativesMocked,
+  isAnalysisMocked,
+  isCompareMocked,
+  isProductLookupMocked,
+  isSearchMocked,
+} from '@/config/featureMocks'
+import {
   mockFetchProductAnalysisByBarcode,
   mockFetchProductExplanationByBarcode,
 } from '@/mocks/analysisFixtures'
@@ -10,16 +17,16 @@ import {
 import { mockFetchProductByBarcode } from '@/mocks/productFixtures'
 import { apiClient } from '@/services/api'
 
-export const isUsingProductMocks = () => import.meta.env.VITE_USE_MOCKS === 'true'
+export const isUsingProductMocks = () => isProductLookupMocked()
+export const isUsingCompareMocks = () => isCompareMocked()
+export const isUsingSearchMocks = () => isSearchMocked()
+export const isUsingAlternativesMocks = () => isAlternativesMocked()
 
 /**
  * Retrieve normalized product details by barcode.
- * Controlled by VITE_USE_MOCKS so mock and live calls share one signature.
- *
- * @param {string} barcode
  */
 export async function getProductByBarcode(barcode) {
-  if (isUsingProductMocks()) {
+  if (isProductLookupMocked()) {
     return mockFetchProductByBarcode(barcode)
   }
   const { data } = await apiClient.get(`/products/${encodeURIComponent(barcode)}`)
@@ -28,12 +35,9 @@ export async function getProductByBarcode(barcode) {
 
 /**
  * Retrieve deterministic product intelligence analysis by barcode.
- * Controlled by VITE_USE_MOCKS so mock and live calls share one signature.
- *
- * @param {string} barcode
  */
 export async function getProductAnalysisByBarcode(barcode) {
-  if (isUsingProductMocks()) {
+  if (isAnalysisMocked()) {
     return mockFetchProductAnalysisByBarcode(barcode)
   }
   const { data } = await apiClient.get(`/products/${encodeURIComponent(barcode)}/analysis`)
@@ -42,10 +46,9 @@ export async function getProductAnalysisByBarcode(barcode) {
 
 /**
  * Retrieve optional plain-language explanation for product analysis findings.
- * @param {string} barcode
  */
 export async function getProductExplanationByBarcode(barcode) {
-  if (isUsingProductMocks()) {
+  if (isAnalysisMocked()) {
     return mockFetchProductExplanationByBarcode(barcode)
   }
   const { data } = await apiClient.get(
@@ -58,7 +61,7 @@ export async function getProductExplanationByBarcode(barcode) {
  * Search the product catalog by query string with pagination.
  */
 export async function searchProducts({ q, page = 1, pageSize = 4 } = {}) {
-  if (isUsingProductMocks()) {
+  if (isSearchMocked()) {
     return mockSearchProducts({ q, page, pageSize })
   }
   const { data } = await apiClient.get('/products/search', {
@@ -72,7 +75,7 @@ export async function searchProducts({ q, page = 1, pageSize = 4 } = {}) {
  * @param {string[]} barcodes
  */
 export async function compareProducts(barcodes) {
-  if (isUsingProductMocks()) {
+  if (isCompareMocked()) {
     return mockCompareProducts(barcodes)
   }
   const { data } = await apiClient.post('/products/compare', { barcodes })
@@ -84,7 +87,7 @@ export async function compareProducts(barcodes) {
  * @param {string} barcode
  */
 export async function getProductAlternatives(barcode) {
-  if (isUsingProductMocks()) {
+  if (isAlternativesMocked()) {
     return mockGetProductAlternatives(barcode)
   }
   const { data } = await apiClient.get(

@@ -1,3 +1,4 @@
+import { isAuthAndUserMocked } from '@/config/featureMocks'
 import {
   mockAddUserAllergy,
   mockGetScanHistory,
@@ -10,7 +11,7 @@ import {
 } from '@/mocks/userFixtures'
 import { apiClient } from '@/services/api'
 
-const isUsingMocks = () => import.meta.env.VITE_USE_MOCKS === 'true'
+const isUsingMocks = () => isAuthAndUserMocked()
 
 export async function getCurrentUserProfile() {
   if (isUsingMocks()) {

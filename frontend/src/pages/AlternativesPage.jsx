@@ -19,7 +19,7 @@ import {
 } from '@/components/ui/card'
 import { useProductAlternatives } from '@/hooks/useProductDiscovery'
 import { MOCK_DISCOVERY_PRODUCTS } from '@/mocks/discoveryFixtures'
-import { isUsingProductMocks } from '@/services/productService'
+import { isUsingAlternativesMocks } from '@/services/productService'
 import { formatNullableValue } from '@/utils/formatters'
 
 const REFERENCE_PRODUCTS = Object.values(MOCK_DISCOVERY_PRODUCTS)
@@ -113,7 +113,7 @@ export function AlternativesPage() {
             </form>
           </div>
 
-          {isUsingProductMocks() && (
+          {isUsingAlternativesMocks() && (
             <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
               <span>Sample products:</span>
               <button

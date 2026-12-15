@@ -1,3 +1,4 @@
+import { isSubmissionsMocked } from '@/config/featureMocks'
 import {
   mockCreateSubmission,
   mockDecideAdminSubmission,
@@ -8,7 +9,7 @@ import {
 } from '@/mocks/submissionFixtures'
 import { apiClient } from '@/services/api'
 
-const isUsingMocks = () => import.meta.env.VITE_USE_MOCKS === 'true'
+const isUsingMocks = () => isSubmissionsMocked()
 
 export async function createSubmission(payload) {
   if (isUsingMocks()) {
