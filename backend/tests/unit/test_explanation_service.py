@@ -2,9 +2,12 @@ import httpx
 import pytest
 
 from app.core.config import Settings
-from app.intelligence.intelligence_service import run_product_analysis
-from app.intelligence.personalization_service import PersonalizationItem, PersonalizationResult
 from app.intelligence.explanation_service import ExplanationService, is_explanation_safe
+from app.intelligence.intelligence_service import run_product_analysis
+from app.intelligence.personalization_service import (
+    PersonalizationItem,
+    PersonalizationResult,
+)
 from app.schemas.product import (
     ProductAllergens,
     ProductDetail,

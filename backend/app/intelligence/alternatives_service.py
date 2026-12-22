@@ -1,7 +1,7 @@
 """Transparent, non-ML same-category alternatives ranking respecting user constraints and unknowns."""
 
 import re
-from typing import Sequence
+from collections.abc import Sequence
 
 from app.intelligence.allergen_service import analyze_allergens
 from app.intelligence.ingredient_matcher import analyze_ingredients

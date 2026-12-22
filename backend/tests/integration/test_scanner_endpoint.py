@@ -1,5 +1,5 @@
 import json
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import httpx
@@ -102,7 +102,7 @@ async def test_scan_returns_stale_with_warning_on_off_failure(async_client: Asyn
     res1 = await async_client.post("/api/v1/scanner/scan", json={"barcode": "8901491101837"})
     assert res1.status_code == 200
 
-    repo.products["8901491101837"].source.fetched_at = datetime.now(timezone.utc) - timedelta(hours=2)
+    repo.products["8901491101837"].source.fetched_at = datetime.now(UTC) - timedelta(hours=2)
     should_fail = True
 
     res2 = await async_client.post("/api/v1/scanner/scan", json={"barcode": "8901491101837"})

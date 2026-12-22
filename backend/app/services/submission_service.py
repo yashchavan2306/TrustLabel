@@ -1,7 +1,7 @@
 """Service coordinating missing-product submissions, image uploads, OCR drafts, and admin verification."""
 
 import uuid
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 
 from app.core.config import Settings
@@ -162,7 +162,7 @@ class SubmissionService:
             "confidence": ocr_result.confidence,
             "field_confidences": ocr_result.field_confidences,
             "parsed_fields": ocr_result.parsed_fields,
-            "ran_at": datetime.now(timezone.utc).isoformat(),
+            "ran_at": datetime.now(UTC).isoformat(),
         }
         await self._repo.save_ocr_audit(sub, audit_payload)
 
@@ -240,7 +240,7 @@ class SubmissionService:
         if payload.decision == "approved" and self._product_repo is not None:
             existing = await self._product_repo.get_product(sub.barcode)
             if existing is None or existing.source.name != "open_food_facts":
-                now = datetime.now(timezone.utc)
+                now = datetime.now(UTC)
                 detail = _build_approved_product_detail(sub, payload.normalized_product_data)
                 approved_doc = NormalizedProductDocument(
                     id=sub.barcode,
@@ -267,7 +267,7 @@ class SubmissionService:
             id=sub.id,
             status=sub.submission_status,  # type: ignore[arg-type]
             reviewed_by=reviewer_id,
-            reviewed_at=sub.reviewed_at or datetime.now(timezone.utc),
+            reviewed_at=sub.reviewed_at or datetime.now(UTC),
             notes=payload.notes,
         )
 

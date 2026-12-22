@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import httpx
 import pytest
@@ -69,7 +69,7 @@ def _make_doc(
         ),
         source=ProductProvenance(
             product_code=barcode,
-            fetched_at=datetime.now(timezone.utc),
+            fetched_at=datetime.now(UTC),
         ),
         data_quality=InternalDataQuality(status="partial", missing_fields=[]),
     )

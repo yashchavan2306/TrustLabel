@@ -1,7 +1,7 @@
 """PostgreSQL async repository for missing product submissions, images, and verification audit trail."""
 
 import uuid
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 
 from sqlalchemy import func, select
@@ -143,7 +143,7 @@ class SubmissionRepository:
         decision: str,
         notes: str | None,
     ) -> VerificationRecord:
-        now = datetime.now(timezone.utc)
+        now = datetime.now(UTC)
         submission.submission_status = decision
         submission.reviewed_by = reviewer_id
         submission.reviewed_at = now

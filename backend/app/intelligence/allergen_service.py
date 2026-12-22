@@ -299,7 +299,7 @@ def analyze_allergens(
             state = "may_contain"
         elif declarations_known and ingredients_known:
             evidence.append(
-                f"Not declared in allergen tags or traces and not found in ingredients text."
+                "Not declared in allergen tags or traces and not found in ingredients text."
             )
             state = "not_declared"
         else:

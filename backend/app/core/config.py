@@ -1,6 +1,6 @@
 import json
 from functools import lru_cache
-from typing import Union
+
 from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -59,13 +59,13 @@ class Settings(BaseSettings):
 
     @field_validator("CORS_ORIGINS", mode="before")
     @classmethod
-    def assemble_cors_origins(cls, v: Union[str, list[str]]) -> list[str]:
+    def assemble_cors_origins(cls, v: str | list[str]) -> list[str]:
         if isinstance(v, str):
             if v.startswith("[") and v.endswith("]"):
                 try:
                     return json.loads(v)
-                except Exception:
-                    pass
+                except json.JSONDecodeError:
+                    return [i.strip() for i in v.split(",") if i.strip()]
             return [i.strip() for i in v.split(",") if i.strip()]
         elif isinstance(v, list):
             return v

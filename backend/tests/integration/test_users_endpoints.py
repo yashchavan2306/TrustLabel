@@ -1,5 +1,5 @@
 import uuid
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 from httpx import AsyncClient
@@ -41,7 +41,7 @@ class InMemoryUserRepository:
         self.history: list[ScanHistory] = []
 
     async def get_or_create_user(self, auth_user_id: str, email: str | None = None):
-        now = datetime.now(timezone.utc)
+        now = datetime.now(UTC)
         user = self.users_by_auth.get(auth_user_id)
         if user is None:
             user = User(id=uuid.uuid4(), auth_user_id=auth_user_id, email=email, created_at=now, updated_at=now)
@@ -63,7 +63,7 @@ class InMemoryUserRepository:
     async def update_profile(self, user: User, profile: UserProfile, display_name, dietary_goal):
         profile.display_name = display_name
         profile.dietary_goal = dietary_goal
-        profile.updated_at = datetime.now(timezone.utc)
+        profile.updated_at = datetime.now(UTC)
         return await self.get_profile_response(user, profile)
 
     async def list_allergies(self, user_id: uuid.UUID) -> list[UserAllergyResponse]:
@@ -79,7 +79,7 @@ class InMemoryUserRepository:
             id=aid,
             allergen_id=allergen_id,
             canonical_name=self.allergen_ref[allergen_id],
-            created_at=datetime.now(timezone.utc),
+            created_at=datetime.now(UTC),
         )
         self.allergies[aid] = (user_id, item)
         return item
@@ -113,7 +113,7 @@ class InMemoryUserRepository:
             id=uuid.uuid4(),
             user_id=user_id,
             barcode=barcode,
-            scanned_at=datetime.now(timezone.utc),
+            scanned_at=datetime.now(UTC),
             product_name_snapshot=product_name_snapshot,
         )
         self.history.append(row)
@@ -256,7 +256,7 @@ async def test_user_profile_allergies_preferences_and_cross_user_ownership(async
 async def test_user_scan_history_is_paginated_and_enriched(async_client: AsyncClient):
     user_repo = InMemoryUserRepository()
     product_repo = InMemoryProductRepository()
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     await product_repo.upsert_product(
         NormalizedProductDocument(
             id="3017620422003",

@@ -21,7 +21,7 @@ import csv
 import sys
 from collections import defaultdict
 from dataclasses import asdict, dataclass
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 # Allow direct invocation via `python scripts/coverage_experiment.py` from backend/
@@ -155,7 +155,7 @@ async def run_coverage_experiment(
     total = len(input_rows)
 
     for idx, row in enumerate(input_rows):
-        now = datetime.now(timezone.utc)
+        now = datetime.now(UTC)
         try:
             response = await service.get_product(row.barcode)
             results.append(evaluate_product_response(row, response, now))
@@ -282,7 +282,7 @@ async def _async_main(args: argparse.Namespace) -> int:
         write_results_csv(results, Path(args.output_csv))
         summary_md = render_markdown_summary(
             results=results,
-            generated_at=datetime.now(timezone.utc),
+            generated_at=datetime.now(UTC),
             user_agent=settings.OPEN_FOOD_FACTS_USER_AGENT,
         )
         output_md_path = Path(args.output_md)

@@ -1,5 +1,5 @@
 import json
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import httpx
 import jwt
@@ -21,7 +21,7 @@ def _generate_es256_keypair(kid: str = "key-1"):
 
 
 def _make_token(private_key, *, kid="key-1", sub="user-uuid-123", aud="authenticated", iss="https://proj.supabase.co/auth/v1", exp_delta_seconds=300, alg="ES256"):
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     payload = {
         "sub": sub,
         "email": "alex@example.com",

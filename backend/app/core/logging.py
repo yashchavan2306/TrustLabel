@@ -1,12 +1,15 @@
 import logging
 import sys
+
 from app.core.config import Settings
 
 
 class SensitiveDataFilter(logging.Filter):
     """Filter to ensure tokens, passwords and secrets are never emitted in logs."""
 
-    SENSITIVE_PATTERNS = {"token", "secret", "password", "key", "authorization", "bearer"}
+    SENSITIVE_PATTERNS = frozenset(
+        {"token", "secret", "password", "key", "authorization", "bearer"}
+    )
 
     def filter(self, record: logging.LogRecord) -> bool:
         if isinstance(record.msg, str):

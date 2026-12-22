@@ -1,7 +1,7 @@
 """MongoDB repository for normalized products, raw source payloads, and negative cache."""
 
 import logging
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 
 from pymongo.asynchronous.database import AsyncDatabase
@@ -14,8 +14,8 @@ logger = logging.getLogger(__name__)
 
 def _ensure_utc(dt: datetime) -> datetime:
     if dt.tzinfo is None:
-        return dt.replace(tzinfo=timezone.utc)
-    return dt.astimezone(timezone.utc)
+        return dt.replace(tzinfo=UTC)
+    return dt.astimezone(UTC)
 
 
 class ProductRepository:
@@ -96,7 +96,7 @@ class ProductRepository:
                 {
                     "barcode": barcode,
                     "expires_at": _ensure_utc(expires_at),
-                    "cached_at": datetime.now(timezone.utc),
+                    "cached_at": datetime.now(UTC),
                 },
                 upsert=True,
             )

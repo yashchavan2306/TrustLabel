@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 from alembic.config import Config
@@ -41,7 +41,7 @@ def _doc(
         ),
         source=ProductProvenance(
             product_code=barcode,
-            fetched_at=datetime(2026, 12, 5, 12, 0, 0, tzinfo=timezone.utc),
+            fetched_at=datetime(2026, 12, 5, 12, 0, 0, tzinfo=UTC),
             last_modified=None,
         ),
         data_quality=InternalDataQuality(status="partial", missing_fields=[]),

@@ -125,13 +125,7 @@ def _split_top_level(text: str, extra_and_split: bool = False) -> tuple[list[str
             stack.pop()
             current.append(ch)
             idx += 1
-        elif ch in {",", ";", "•", "·", "\n"} and not stack:
-            seg = "".join(current).strip().rstrip(".")
-            if seg:
-                segments.append(seg)
-            current = []
-            idx += 1
-        elif extra_and_split and not stack and ch == "&":
+        elif ch in {",", ";", "•", "·", "\n"} and not stack or extra_and_split and not stack and ch == "&":
             seg = "".join(current).strip().rstrip(".")
             if seg:
                 segments.append(seg)

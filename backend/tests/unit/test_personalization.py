@@ -1,5 +1,5 @@
 import uuid
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from app.intelligence.allergen_service import AllergenFinding
 from app.intelligence.personalization_service import build_personalization
@@ -11,7 +11,7 @@ def _user_allergy(allergen_id: str, canonical_name: str) -> UserAllergyResponse:
         id=uuid.uuid4(),
         allergen_id=allergen_id,
         canonical_name=canonical_name,
-        created_at=datetime.now(timezone.utc),
+        created_at=datetime.now(UTC),
     )
 
 

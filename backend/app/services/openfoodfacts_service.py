@@ -3,7 +3,7 @@
 import asyncio
 import logging
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 
 import httpx
@@ -13,29 +13,11 @@ from app.core.exceptions import AppException
 
 logger = logging.getLogger(__name__)
 
-OFF_REQUESTED_FIELDS = ",".join(
-    [
-        "code",
-        "product_name",
-        "product_name_en",
-        "brands",
-        "categories",
-        "categories_tags",
-        "image_front_url",
-        "image_url",
-        "ingredients_text",
-        "ingredients_text_en",
-        "ingredients",
-        "nutriments",
-        "nutrition_data_per",
-        "serving_size",
-        "allergens",
-        "allergens_tags",
-        "traces",
-        "traces_tags",
-        "states_tags",
-        "last_modified_t",
-    ]
+OFF_REQUESTED_FIELDS = (
+    "code,product_name,product_name_en,brands,categories,categories_tags,"
+    "image_front_url,image_url,ingredients_text,ingredients_text_en,ingredients,"
+    "nutriments,nutrition_data_per,serving_size,allergens,allergens_tags,"
+    "traces,traces_tags,states_tags,last_modified_t"
 )
 
 
@@ -180,7 +162,7 @@ class OpenFoodFactsClient:
                 return None
 
             product = payload["product"]
-            fetched_at = datetime.now(timezone.utc)
+            fetched_at = datetime.now(UTC)
             last_modified = _parse_unix_timestamp(product.get("last_modified_t"))
             product_code = str(payload.get("code") or product.get("code") or barcode)
 
@@ -203,6 +185,6 @@ def _parse_unix_timestamp(raw_ts: Any) -> datetime | None:
     if raw_ts is None or isinstance(raw_ts, bool):
         return None
     try:
-        return datetime.fromtimestamp(float(raw_ts), tz=timezone.utc)
+        return datetime.fromtimestamp(float(raw_ts), tz=UTC)
     except (TypeError, ValueError, OSError):
         return None

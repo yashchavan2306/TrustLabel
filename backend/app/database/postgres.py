@@ -6,6 +6,7 @@ from collections.abc import AsyncGenerator
 from typing import Literal
 
 from sqlalchemy import text
+from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.ext.asyncio import (
     AsyncEngine,
     AsyncSession,
@@ -89,6 +90,6 @@ async def check_postgres_health(timeout_seconds: float = 1.5) -> Literal["ok", "
     try:
         await asyncio.wait_for(_ping(), timeout=timeout_seconds)
         return "ok"
-    except Exception as exc:
+    except (TimeoutError, SQLAlchemyError, OSError) as exc:
         logger.debug("PostgreSQL health check failed: %s", type(exc).__name__)
         return "unavailable"

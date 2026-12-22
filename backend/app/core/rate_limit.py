@@ -2,7 +2,8 @@
 
 import time
 from collections import defaultdict, deque
-from typing import Callable, Protocol
+from collections.abc import Callable
+from typing import Protocol
 
 from fastapi import Depends, Request
 

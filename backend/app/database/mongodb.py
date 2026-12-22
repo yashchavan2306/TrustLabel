@@ -86,7 +86,7 @@ async def init_mongodb(settings: Settings) -> AsyncMongoClient[dict[str, Any]] |
         db = client.get_database(_mongo_db_name)
         await ensure_mongodb_indexes(db)
         logger.info("MongoDB indexes ensured on database '%s'.", _mongo_db_name)
-    except (PyMongoError, OSError, asyncio.TimeoutError) as exc:
+    except (TimeoutError, PyMongoError, OSError) as exc:
         logger.warning("MongoDB unreachable during startup index setup: %s", type(exc).__name__)
 
     return _mongo_client
@@ -123,6 +123,6 @@ async def check_mongodb_health(timeout_seconds: float = 1.5) -> Literal["ok", "u
             timeout=timeout_seconds,
         )
         return "ok"
-    except Exception as exc:
+    except (TimeoutError, PyMongoError, OSError) as exc:
         logger.debug("MongoDB health check failed: %s", type(exc).__name__)
         return "unavailable"
