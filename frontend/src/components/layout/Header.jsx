@@ -17,10 +17,10 @@ export function Header() {
   const { isAuthenticated, isAdmin, user, signOut } = useAuth()
 
   const linkClass = ({ isActive }) =>
-    `inline-flex min-h-[44px] items-center rounded-md px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${
+    `inline-flex min-h-[44px] items-center rounded-lg px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${
       isActive
-        ? 'bg-primary text-primary-foreground'
-        : 'text-foreground/80 hover:bg-muted hover:text-foreground'
+        ? 'bg-primary text-primary-foreground shadow-xs'
+        : 'text-foreground/75 hover:bg-secondary hover:text-foreground'
     }`
 
   const handleSignOut = async () => {
@@ -29,13 +29,15 @@ export function Header() {
   }
 
   return (
-    <header className="sticky top-0 z-30 border-b border-border bg-background/95 backdrop-blur">
+    <header className="sticky top-0 z-30 border-b border-border/90 bg-card/90 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-2.5 sm:px-6">
         <Link
           to="/"
-          className="flex min-h-[44px] items-center gap-2 text-base font-semibold tracking-tight text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          className="flex min-h-[44px] items-center gap-2.5 text-base font-bold tracking-tight text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
-          <ScanBarcode className="h-5 w-5 text-primary" aria-hidden="true" />
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-xs">
+            <ScanBarcode className="h-4 w-4" aria-hidden="true" />
+          </span>
           <span>Food Intelligence</span>
         </Link>
 
@@ -47,7 +49,7 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-1.5 md:flex">
+        <div className="hidden items-center gap-1.5 border-l border-border/80 pl-3 md:flex">
           <NavLink to="/history" className={linkClass}>
             History
           </NavLink>
@@ -64,7 +66,7 @@ export function Header() {
               type="button"
               onClick={handleSignOut}
               title={user?.email || 'Sign out'}
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-md border border-border px-3 py-2 text-sm font-medium text-foreground hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-border bg-background px-3 py-2 text-sm font-medium text-foreground hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
               <LogOut className="h-4 w-4" aria-hidden="true" />
               Sign out
@@ -79,7 +81,7 @@ export function Header() {
 
         <button
           type="button"
-          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-border text-foreground md:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-border bg-background text-foreground md:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
           aria-expanded={menuOpen}
           aria-controls="mobile-nav-menu"
@@ -93,7 +95,7 @@ export function Header() {
         <nav
           id="mobile-nav-menu"
           aria-label="Mobile navigation"
-          className="border-t border-border bg-background px-4 py-3 md:hidden"
+          className="border-t border-border bg-card px-4 py-3 md:hidden"
         >
           <div className="flex flex-col gap-1">
             {[
@@ -116,7 +118,7 @@ export function Header() {
               <button
                 type="button"
                 onClick={handleSignOut}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-md px-3 py-2 text-left text-sm font-medium text-foreground hover:bg-muted"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-lg px-3 py-2 text-left text-sm font-medium text-foreground hover:bg-secondary"
               >
                 <LogOut className="h-4 w-4" aria-hidden="true" />
                 Sign out

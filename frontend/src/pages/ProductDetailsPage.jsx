@@ -3,6 +3,7 @@ import { AlertTriangle, ArrowRight, FilePlus2, RefreshCw, SearchX } from 'lucide
 import { AllergensPanel } from '@/components/allergens/AllergensPanel'
 import { LimitationsNotice } from '@/components/common/LimitationsNotice'
 import { IngredientsPanel } from '@/components/ingredients/IngredientsPanel'
+import { NutrientSnapshotStrip } from '@/components/nutrition/NutrientSnapshotStrip'
 import { NutritionTable } from '@/components/nutrition/NutritionTable'
 import { ProductHeaderCard } from '@/components/product/ProductHeaderCard'
 import { SourceFreshnessBanner } from '@/components/product/SourceFreshnessBanner'
@@ -132,16 +133,30 @@ export function ProductDetailsPage() {
 
           <ProductHeaderCard product={data.product} />
 
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-card px-4 py-3">
-            <p className="text-sm text-muted-foreground">
-              Want threshold checks, processing evidence, and rule versions?
-            </p>
-            <Button asChild className="min-h-[44px]">
-              <Link to={`/product/${data.product.barcode}/analysis`}>
-                View Intelligence Analysis
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            </Button>
+          <NutrientSnapshotStrip nutrition={data.product.nutrition} />
+
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-primary/25 bg-secondary/45 px-4 py-3.5">
+            <div className="space-y-0.5">
+              <p className="text-sm font-semibold text-foreground">
+                Inspect deterministic rule dossier
+              </p>
+              <p className="text-xs text-muted-foreground">
+                Threshold checks, processing indicators, data quality gaps, and rule versions.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <Button asChild variant="outline" className="min-h-[44px]">
+                <Link to={`/alternatives?barcode=${encodeURIComponent(data.product.barcode)}`}>
+                  Alternatives
+                </Link>
+              </Button>
+              <Button asChild className="min-h-[44px]">
+                <Link to={`/product/${data.product.barcode}/analysis`}>
+                  View Intelligence Analysis
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </Button>
+            </div>
           </div>
 
           <AllergensPanel allergens={data.product.allergens} />

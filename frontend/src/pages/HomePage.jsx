@@ -4,11 +4,14 @@ import {
   AlertTriangle,
   CheckCircle2,
   Database,
+  FlaskConical,
+  ListChecks,
   RefreshCw,
   Scale,
   ScanBarcode,
   Search,
   ShieldAlert,
+  UserCheck,
 } from 'lucide-react'
 import { LimitationsNotice } from '@/components/common/LimitationsNotice'
 import { ManualBarcodeForm } from '@/components/scanner/ManualBarcodeForm'
@@ -26,7 +29,7 @@ import { useHealth } from '@/hooks/useHealth'
 function DatabaseStatusRow({ name, status }) {
   const isOk = status === 'ok'
   return (
-    <div className="flex items-center justify-between rounded-md border border-border px-3 py-2 text-sm">
+    <div className="flex items-center justify-between rounded-lg border border-border bg-background/70 px-3 py-2 text-sm">
       <span className="flex items-center gap-2 font-medium text-foreground">
         <Database className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
         {name}
@@ -38,82 +41,158 @@ function DatabaseStatusRow({ name, status }) {
   )
 }
 
+const DOSSIER_PILLARS = [
+  {
+    icon: Scale,
+    title: 'Basis-Aware Nutrition',
+    detail: 'Thresholds checked on explicit 100 g / 100 ml basis; missing numbers always read Not available.',
+  },
+  {
+    icon: ShieldAlert,
+    title: '5-State Allergen Matrix',
+    detail: 'Contains, may contain, not declared, unknown, and conflicting kept visually unmistakable.',
+  },
+  {
+    icon: ListChecks,
+    title: 'Ingredient & INS Spotlight',
+    detail: 'Highlights functional additives (INS codes) while preserving every unmatched label term.',
+  },
+  {
+    icon: UserCheck,
+    title: 'Separate Personal Check',
+    detail: 'Signed-in allergy compatibility stays clearly separated from general label findings.',
+  },
+]
+
 export function HomePage() {
   const { data, isLoading, isError, error, refetch, isFetching } = useHealth()
 
   return (
     <div className="space-y-8">
-      {/* Hero section */}
-      <section className="rounded-2xl border border-border bg-card p-6 shadow-xs sm:p-10">
-        <Badge variant="secondary" className="mb-4">
-          Open Food Facts · Transparent Label Intelligence
-        </Badge>
-        <h1 className="max-w-3xl text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-          Understand packaged food labels with transparent, evidence-based analysis.
-        </h1>
-        <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">
-          Look up any packaged product by barcode to inspect normalized ingredients,
-          measurement-basis nutrition values, declared and conflicting allergens, data
-          freshness, and comparable same-category alternatives.
-        </p>
-        <div className="mt-6 max-w-2xl">
-          <ManualBarcodeForm />
-        </div>
+      {/* Editorial scan-first split hero */}
+      <section className="overflow-hidden rounded-2xl border border-border bg-card shadow-xs">
+        <div className="grid lg:grid-cols-12">
+          <div className="space-y-6 p-6 sm:p-10 lg:col-span-7">
+            <div className="flex flex-wrap items-center gap-2">
+              <Badge variant="secondary" className="font-mono text-[11px] uppercase tracking-wider">
+                Label Dossier · Open Food Facts
+              </Badge>
+              <Badge variant="outline" className="text-[11px]">
+                No fabricated scores
+              </Badge>
+            </div>
 
-        <div className="mt-6 flex flex-wrap gap-3">
-          <Button asChild size="lg" className="min-h-[44px]">
-            <Link to="/scanner">
-              <ScanBarcode className="h-4 w-4" aria-hidden="true" />
-              Scan or Enter Barcode
-            </Link>
-          </Button>
-          <Button asChild variant="outline" size="lg" className="min-h-[44px]">
-            <Link to="/search">
-              <Search className="h-4 w-4" aria-hidden="true" />
-              Search Catalog
-            </Link>
-          </Button>
-          <Button asChild variant="outline" size="lg" className="min-h-[44px]">
-            <Link to="/compare">
-              <Scale className="h-4 w-4" aria-hidden="true" />
-              Compare Products
-            </Link>
-          </Button>
+            <div className="space-y-3">
+              <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+                Decode packaged food labels by barcode with verifiable evidence.
+              </h1>
+              <p className="max-w-xl text-base leading-relaxed text-muted-foreground">
+                Inspect nutrient thresholds per 100 g or 100 ml, functional additives, parsed
+                ingredients, 5-state allergen declarations, and data freshness in one structured
+                report.
+              </p>
+            </div>
+
+            <div className="rounded-xl border border-border bg-background/80 p-4">
+              <ManualBarcodeForm />
+            </div>
+
+            <div className="flex flex-wrap gap-3">
+              <Button asChild size="lg" className="min-h-[44px]">
+                <Link to="/scanner">
+                  <ScanBarcode className="h-4 w-4" aria-hidden="true" />
+                  Open Camera Scanner
+                </Link>
+              </Button>
+              <Button asChild variant="outline" size="lg" className="min-h-[44px]">
+                <Link to="/search">
+                  <Search className="h-4 w-4" aria-hidden="true" />
+                  Search Catalog
+                </Link>
+              </Button>
+              <Button asChild variant="outline" size="lg" className="min-h-[44px]">
+                <Link to="/compare">
+                  <Scale className="h-4 w-4" aria-hidden="true" />
+                  Compare Products
+                </Link>
+              </Button>
+            </div>
+          </div>
+
+          <aside
+            aria-label="What each product dossier checks"
+            className="flex flex-col justify-between gap-4 border-t border-border bg-secondary/50 p-6 sm:p-8 lg:col-span-5 lg:border-t-0 lg:border-l"
+          >
+            <div className="space-y-1">
+              <p className="flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-primary">
+                <FlaskConical className="h-3.5 w-3.5" aria-hidden="true" />
+                Deterministic Inspection Structure
+              </p>
+              <p className="text-sm text-muted-foreground">
+                Every scanned label opens a transparent multi-part dossier:
+              </p>
+            </div>
+
+            <div className="space-y-2.5">
+              {DOSSIER_PILLARS.map((pillar) => {
+                const Icon = pillar.icon
+                return (
+                  <div
+                    key={pillar.title}
+                    className="flex items-start gap-3 rounded-xl border border-border/80 bg-card p-3.5"
+                  >
+                    <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-secondary text-primary">
+                      <Icon className="h-4 w-4" aria-hidden="true" />
+                    </span>
+                    <div className="space-y-0.5">
+                      <h2 className="text-sm font-semibold text-foreground">{pillar.title}</h2>
+                      <p className="text-xs leading-relaxed text-muted-foreground">
+                        {pillar.detail}
+                      </p>
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
+          </aside>
         </div>
       </section>
 
-      {/* Capabilities + Backend Health */}
+      {/* Live Backend Status + Honest Limitations */}
       <section className="grid gap-6 lg:grid-cols-3">
-        <Card className="lg:col-span-2">
-          <CardHeader>
-            <CardTitle>What the platform checks</CardTitle>
-            <CardDescription>
-              Deterministic rules explain label facts without inventing missing numbers.
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="grid gap-4 sm:grid-cols-2">
-            <div className="rounded-lg border border-border p-4">
-              <h2 className="flex items-center gap-2 text-sm font-semibold text-foreground">
-                <ShieldAlert className="h-4 w-4 text-primary" aria-hidden="true" />
-                Five-state Allergen Review
-              </h2>
-              <p className="mt-1.5 text-sm text-muted-foreground">
-                Separates confirmed declarations, traces, missing declarations (unknown),
-                and label-vs-ingredient conflicts. Missing data is never shown as safe.
-              </p>
-            </div>
-            <div className="rounded-lg border border-border p-4">
-              <h2 className="flex items-center gap-2 text-sm font-semibold text-foreground">
-                <Scale className="h-4 w-4 text-primary" aria-hidden="true" />
-                Basis-aware Nutrition & Comparison
-              </h2>
-              <p className="mt-1.5 text-sm text-muted-foreground">
-                Shows explicit measurement basis (per 100 g, 100 ml, or serving), keeps
-                missing nutrients as &ldquo;Not available&rdquo;, and compares only matching categories.
-              </p>
-            </div>
-          </CardContent>
-        </Card>
+        <div className="lg:col-span-2">
+          <Card className="h-full">
+            <CardHeader>
+              <CardTitle>Transparent Label Rules</CardTitle>
+              <CardDescription>
+                What stays deliberately distinct from consumer marketing claims.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div className="rounded-xl border border-border bg-background/70 p-4">
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-primary">
+                    Null discipline
+                  </p>
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    Missing nutrients render as &ldquo;Not available&rdquo; and are never coerced to
+                    zero or silently averaged.
+                  </p>
+                </div>
+                <div className="rounded-xl border border-border bg-background/70 p-4">
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-primary">
+                    No black-box scores
+                  </p>
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    Findings report exact thresholds, rule versions, and label evidence rather than
+                    star ratings or health verdicts.
+                  </p>
+                </div>
+              </div>
+              <LimitationsNotice />
+            </CardContent>
+          </Card>
+        </div>
 
         {/* Live Backend Health Status */}
         <Card aria-live="polite">
@@ -150,46 +229,42 @@ export function HomePage() {
             )}
 
             {!isLoading && isError && (
-              <div className="space-y-3 rounded-md border border-red-300 bg-red-50 p-3 text-sm text-red-900">
-                <div className="flex items-center gap-2 font-medium">
+              <div
+                role="alert"
+                className="space-y-2 rounded-lg border border-red-300 bg-red-50 p-3 text-sm text-red-900"
+              >
+                <p className="flex items-center gap-1.5 font-semibold">
                   <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>Backend unreachable</span>
-                </div>
-                <p className="text-xs leading-relaxed">
-                  {error?.error?.message || 'Unable to connect to the FastAPI backend.'}
+                  Backend unreachable
                 </p>
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  onClick={() => refetch()}
-                  className="min-h-[40px] w-full"
-                >
-                  Retry connection
-                </Button>
+                <p className="text-xs leading-relaxed">
+                  {error?.error?.message ||
+                    'Could not connect to the FastAPI backend. Start the backend server or use mock product mode.'}
+                </p>
               </div>
             )}
 
             {!isLoading && !isError && data && (
               <div className="space-y-2.5">
-                <div className="flex items-center justify-between rounded-md border border-emerald-300/70 bg-emerald-50/70 px-3 py-2 text-sm text-emerald-950">
+                <div className="flex items-center justify-between rounded-lg border border-indigo-200 bg-indigo-50/70 px-3 py-2 text-sm text-indigo-950">
                   <span className="flex items-center gap-2 font-medium">
-                    <CheckCircle2 className="h-4 w-4 text-emerald-700" aria-hidden="true" />
-                    API Online ({data.status})
+                    <CheckCircle2 className="h-4 w-4 text-primary" aria-hidden="true" />
+                    API Status
                   </span>
-                  <span className="text-xs text-emerald-800">
-                    {data.app_env} · v{data.version}
+                  <span className="font-mono text-xs font-semibold uppercase">
+                    {data.status} (v{data.version})
                   </span>
                 </div>
                 <DatabaseStatusRow name="MongoDB" status={data.databases?.mongodb} />
                 <DatabaseStatusRow name="PostgreSQL" status={data.databases?.postgres} />
+                <p className="text-xs text-muted-foreground">
+                  Environment: <span className="font-mono">{data.app_env}</span>
+                </p>
               </div>
             )}
           </CardContent>
         </Card>
       </section>
-
-      <LimitationsNotice />
     </div>
   )
 }

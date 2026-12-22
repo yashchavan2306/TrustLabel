@@ -169,6 +169,29 @@ export function ProductAnalysisPage() {
 
       {!isLoading && !isError && analysis && (
         <>
+          <nav
+            aria-label="Analysis dossier sections"
+            className="flex flex-wrap items-center gap-1.5 rounded-xl border border-border bg-card p-2 text-xs shadow-2xs"
+          >
+            {[
+              { href: '#section-assessment', label: 'Assessment & Rules' },
+              { href: '#section-quality', label: 'Data Quality' },
+              { href: '#section-nutrition', label: 'Nutrition' },
+              { href: '#section-allergens', label: 'Allergens' },
+              { href: '#section-ingredients', label: 'Ingredients' },
+              { href: '#section-processing', label: 'Processing' },
+              { href: '#section-personal', label: 'Personal Check' },
+            ].map((anchor) => (
+              <a
+                key={anchor.href}
+                href={anchor.href}
+                className="inline-flex min-h-[44px] items-center rounded-lg px-3 py-1.5 font-medium text-foreground/80 transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
+              >
+                {anchor.label}
+              </a>
+            ))}
+          </nav>
+
           {productRecord && (
             <SourceFreshnessBanner
               status={productRecord.status}
@@ -178,38 +201,52 @@ export function ProductAnalysisPage() {
             />
           )}
 
-          <AssessmentStatusCard
-            assessment={analysis.assessment}
-            ruleVersions={analysis.rule_versions}
-          />
+          <div id="section-assessment">
+            <AssessmentStatusCard
+              assessment={analysis.assessment}
+              ruleVersions={analysis.rule_versions}
+            />
+          </div>
 
           {!isExplanationError && <AiExplanationPanel explanation={explanationData} />}
 
-          <DataQualityPanel dataQuality={analysis.data_quality} />
-
-          <div className="grid gap-6 lg:grid-cols-2">
-            <NutritionFindingsSection
-              nutrition={analysis.nutrition}
-              ruleVersion={analysis.rule_versions?.nutrition}
-            />
-            <AllergenFindingsSection
-              allergens={analysis.allergens}
-              ruleVersion={analysis.rule_versions?.allergens}
-            />
+          <div id="section-quality">
+            <DataQualityPanel dataQuality={analysis.data_quality} />
           </div>
 
           <div className="grid gap-6 lg:grid-cols-2">
-            <IngredientFindingsSection
-              ingredients={analysis.ingredients}
-              ruleVersion={analysis.rule_versions?.ingredients}
-            />
-            <ProcessingClassificationCard
-              processing={analysis.processing}
-              ruleVersion={analysis.rule_versions?.processing}
-            />
+            <div id="section-nutrition">
+              <NutritionFindingsSection
+                nutrition={analysis.nutrition}
+                ruleVersion={analysis.rule_versions?.nutrition}
+              />
+            </div>
+            <div id="section-allergens">
+              <AllergenFindingsSection
+                allergens={analysis.allergens}
+                ruleVersion={analysis.rule_versions?.allergens}
+              />
+            </div>
           </div>
 
-          <PersonalCompatibilitySection personalization={analysis.personalization} />
+          <div className="grid gap-6 lg:grid-cols-2">
+            <div id="section-ingredients">
+              <IngredientFindingsSection
+                ingredients={analysis.ingredients}
+                ruleVersion={analysis.rule_versions?.ingredients}
+              />
+            </div>
+            <div id="section-processing">
+              <ProcessingClassificationCard
+                processing={analysis.processing}
+                ruleVersion={analysis.rule_versions?.processing}
+              />
+            </div>
+          </div>
+
+          <div id="section-personal">
+            <PersonalCompatibilitySection personalization={analysis.personalization} />
+          </div>
 
           <LimitationsNotice />
         </>

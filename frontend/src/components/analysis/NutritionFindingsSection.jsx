@@ -105,7 +105,7 @@ export function NutritionFindingsSection({ nutrition, ruleVersion }) {
               return (
                 <div
                   key={`${finding.field}-${idx}`}
-                  className="space-y-3 rounded-lg border border-border bg-card p-4"
+                  className="space-y-3 rounded-xl border border-border bg-card p-4 shadow-2xs"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div>
@@ -118,7 +118,7 @@ export function NutritionFindingsSection({ nutrition, ruleVersion }) {
                           className={
                             formattedValue === NOT_AVAILABLE_TEXT
                               ? 'italic text-muted-foreground'
-                              : 'font-mono font-medium'
+                              : 'font-mono font-semibold tabular-nums'
                           }
                         >
                           {formattedValue}
@@ -130,6 +130,32 @@ export function NutritionFindingsSection({ nutrition, ruleVersion }) {
                       {statusInfo.label}
                     </Badge>
                   </div>
+
+                  {finding.value !== null &&
+                    finding.value !== undefined &&
+                    finding.threshold?.value > 0 && (
+                      <div className="space-y-1">
+                        <div className="h-2 w-full overflow-hidden rounded-full bg-muted">
+                          <div
+                            className={`h-full rounded-full ${
+                              finding.status === 'above_threshold'
+                                ? 'bg-destructive'
+                                : 'bg-primary'
+                            }`}
+                            style={{
+                              width: `${Math.min(
+                                100,
+                                Math.max(6, Math.round((Number(finding.value) / Number(finding.threshold.value)) * 50)),
+                              )}%`,
+                            }}
+                          />
+                        </div>
+                        <p className="text-[11px] text-muted-foreground">
+                          Reference threshold: {formatNullableValue(finding.threshold.value, unit)} (
+                          {basisLabel})
+                        </p>
+                      </div>
+                    )}
 
                   <p className="text-xs text-muted-foreground">
                     Threshold source:{' '}

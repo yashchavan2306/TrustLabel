@@ -59,7 +59,9 @@ describe('Task F8 Comprehensive Scenario & Accessibility Coverage', () => {
     ).toBeInTheDocument()
     expect(screen.getAllByText('Allergen information not available').length).toBeGreaterThanOrEqual(1)
     expect(screen.getAllByText('Not available').length).toBeGreaterThanOrEqual(5)
-    expect(screen.getByText('525.8 kcal')).toBeInTheDocument()
+    expect(screen.getAllByText('525.8 kcal').length).toBeGreaterThanOrEqual(2)
+    expect(screen.getByRole('region', { name: /Key nutrient snapshot/i })).toBeInTheDocument()
+    expect(screen.getByText(/Matched Additives & Functional Roles/i)).toBeInTheDocument()
   })
 
   it('renders stale product freshness warning and poor quality details cleanly', async () => {
