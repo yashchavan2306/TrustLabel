@@ -1,5 +1,5 @@
 import uuid
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 from httpx import AsyncClient
@@ -72,7 +72,7 @@ class InMemorySubmissionRepository:
             brand=brand,
             notes=notes,
             submission_status="pending_review",
-            submitted_at=datetime.now(timezone.utc),
+            submitted_at=datetime.now(UTC),
         )
         sub.images = []
         self.submissions[sub.id] = sub
@@ -95,7 +95,7 @@ class InMemorySubmissionRepository:
             image_type=image_type,
             content_type=content_type,
             size_bytes=size_bytes,
-            created_at=datetime.now(timezone.utc),
+            created_at=datetime.now(UTC),
         )
         self.images[img.id] = img
         self.submissions[submission_id].images.append(img)
@@ -121,14 +121,14 @@ class InMemorySubmissionRepository:
     async def record_admin_decision(self, submission, reviewer_id, decision, notes):
         submission.submission_status = decision
         submission.reviewed_by = reviewer_id
-        submission.reviewed_at = datetime.now(timezone.utc)
+        submission.reviewed_at = datetime.now(UTC)
         rec = VerificationRecord(
             id=uuid.uuid4(),
             submission_id=submission.id,
             reviewer_id=reviewer_id,
             decision=decision,
             notes=notes,
-            created_at=datetime.now(timezone.utc),
+            created_at=datetime.now(UTC),
         )
         self.verifications.append(rec)
         return rec
@@ -142,7 +142,7 @@ class RoleAwareFakeVerifier:
             return AuthenticatedClaims(auth_user_id="supa-user-b", email="b@example.com", is_admin=False)
         if token == "token-admin":
             return AuthenticatedClaims(auth_user_id="supa-admin", email="admin@example.com", is_admin=True)
-        raise Exception("unused")
+        raise AssertionError("unused")
 
 
 @pytest.fixture(autouse=True)
@@ -168,7 +168,7 @@ def _wire_submissions(
             source=ProductProvenance(
                 name="open_food_facts",
                 product_code=existing_off_barcode,
-                fetched_at=datetime.now(timezone.utc),
+                fetched_at=datetime.now(UTC),
                 verification_status="source_record",
             ),
             data_quality=InternalDataQuality(status="complete", missing_fields=[]),
@@ -196,8 +196,9 @@ def _wire_submissions(
     app.dependency_overrides[get_ocr_provider] = lambda: ocr
     app.dependency_overrides[get_submission_service] = _service
     # Note: keep require_admin_claims active via RoleAwareFakeVerifier, override only DB lookup for admin user
-    from app.core.security import require_admin_claims
     from fastapi import Depends
+
+    from app.core.security import require_admin_claims
 
     async def _verified_admin(claims: AuthenticatedClaims = Depends(require_admin_claims)) -> User:
         u, _ = await user_repo.get_or_create_user(claims.auth_user_id, claims.email)

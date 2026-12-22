@@ -1,6 +1,7 @@
 """Deterministic product comparability and side-by-side comparison engine."""
 
-from typing import Literal, Sequence
+from collections.abc import Sequence
+from typing import Literal
 
 from app.intelligence.allergen_service import analyze_allergens
 from app.intelligence.ingredient_matcher import analyze_ingredients

@@ -277,7 +277,7 @@ class ExplanationService:
             res.raise_for_status()
             body = res.json()
             return body["choices"][0]["message"]["content"].strip()
-        except Exception as exc:
+        except (httpx.HTTPError, json.JSONDecodeError, KeyError, IndexError, TypeError) as exc:
             logger.warning("LLM explanation unavailable (%s); falling back to deterministic.", type(exc).__name__)
             return None
         finally:

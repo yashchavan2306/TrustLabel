@@ -1,11 +1,14 @@
 import json
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
-from app.services.normalization_service import normalize_openfoodfacts_product, split_ingredient_text
+from app.services.normalization_service import (
+    normalize_openfoodfacts_product,
+    split_ingredient_text,
+)
 
 FIXTURES_DIR = Path(__file__).resolve().parents[1] / "fixtures"
-NOW = datetime(2026, 12, 5, 12, 0, 0, tzinfo=timezone.utc)
+NOW = datetime(2026, 12, 5, 12, 0, 0, tzinfo=UTC)
 
 
 def _load_fixture(name: str) -> dict:
@@ -20,7 +23,7 @@ def test_normalize_full_product_fixture():
     assert doc.schema_version == "1.0"
     assert doc.source.verification_status == "source_record"
     assert doc.source.fetched_at == NOW
-    assert doc.source.last_modified == datetime.fromtimestamp(1700000000, tz=timezone.utc)
+    assert doc.source.last_modified == datetime.fromtimestamp(1700000000, tz=UTC)
 
     p = doc.product
     assert p.name == "Nutella"

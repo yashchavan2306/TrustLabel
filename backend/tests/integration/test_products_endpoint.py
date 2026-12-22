@@ -1,6 +1,6 @@
 import asyncio
 import json
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import httpx
@@ -221,7 +221,7 @@ async def test_get_product_returns_stale_with_warning_when_off_fails(
     assert res1.json()["status"] == "found"
 
     # Age the cached record beyond TTL
-    repo.products["8901491101837"].source.fetched_at = datetime.now(timezone.utc) - timedelta(hours=2)
+    repo.products["8901491101837"].source.fetched_at = datetime.now(UTC) - timedelta(hours=2)
     should_fail = True
 
     res2 = await async_client.get("/api/v1/products/8901491101837")

@@ -1,7 +1,8 @@
 """Deterministic normalization of Open Food Facts payloads to internal product schema."""
 
+import math
 import re
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any, Literal
 
 from app.schemas.product import (
@@ -39,7 +40,7 @@ def _to_float(value: Any) -> float | None:
         num = float(value)
     except (TypeError, ValueError):
         return None
-    if num != num:  # NaN guard
+    if math.isnan(num):
         return None
     return num
 
@@ -48,7 +49,7 @@ def _parse_unix_timestamp(raw_ts: Any) -> datetime | None:
     if raw_ts is None or isinstance(raw_ts, bool):
         return None
     try:
-        return datetime.fromtimestamp(float(raw_ts), tz=timezone.utc)
+        return datetime.fromtimestamp(float(raw_ts), tz=UTC)
     except (TypeError, ValueError, OSError):
         return None
 

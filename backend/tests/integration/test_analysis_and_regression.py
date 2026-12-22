@@ -1,5 +1,5 @@
 import json
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import httpx
@@ -37,7 +37,6 @@ class InMemoryAssessmentRepository(AssessmentRepository):
                 "assessment_json": analysis.model_dump(mode="json"),
             }
         )
-        return None
 
 
 def _load_fixture(name: str) -> dict:
@@ -138,7 +137,7 @@ async def test_get_product_analysis_error_codes(async_client: AsyncClient):
 
 def test_rule_version_regression_golden_fixtures():
     """Golden fixture regression tests locking deterministic outputs per rule version 1.0."""
-    now = datetime(2026, 12, 5, 12, 0, 0, tzinfo=timezone.utc)
+    now = datetime(2026, 12, 5, 12, 0, 0, tzinfo=UTC)
 
     # 1. Full product fixture (Nutella)
     full_doc = normalize_openfoodfacts_product(

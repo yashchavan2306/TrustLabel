@@ -1,5 +1,5 @@
 import csv
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from unittest.mock import AsyncMock, MagicMock
 
@@ -34,7 +34,7 @@ def _sample_response(
     image_url: str | None = "https://example.com/img.jpg",
     days_old: int = 10,
 ) -> ProductLookupResponse:
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     return ProductLookupResponse(
         status="found",
         freshness_warning=None,
@@ -131,7 +131,7 @@ async def test_coverage_experiment_outputs_csv_and_category_percentages(tmp_path
 
     md = render_markdown_summary(
         results,
-        generated_at=datetime(2026, 12, 5, 12, 0, 0, tzinfo=timezone.utc),
+        generated_at=datetime(2026, 12, 5, 12, 0, 0, tzinfo=UTC),
         user_agent="FoodIntelligence/1.0 (contact@example.com)",
     )
     assert "| Snacks | 3 | 1 (33.3%) |" in md

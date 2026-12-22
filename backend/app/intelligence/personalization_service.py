@@ -5,7 +5,8 @@ Unknown, conflicting, or precautionary (may_contain) allergen data for an allerg
 always yields `cannot_confirm` — never a reassuring pass.
 """
 
-from typing import Literal, Sequence
+from collections.abc import Sequence
+from typing import Literal
 
 from pydantic import BaseModel, Field
 

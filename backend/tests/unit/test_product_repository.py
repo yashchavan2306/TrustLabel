@@ -1,4 +1,4 @@
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from unittest.mock import AsyncMock, MagicMock
 
 import pytest
@@ -14,7 +14,7 @@ from app.schemas.product import (
 
 
 def _sample_docs():
-    now = datetime(2026, 12, 5, 12, 0, 0, tzinfo=timezone.utc)
+    now = datetime(2026, 12, 5, 12, 0, 0, tzinfo=UTC)
     norm_doc = NormalizedProductDocument(
         id="3017620422003",
         product=ProductDetail(barcode="3017620422003", name="Nutella"),
@@ -69,7 +69,7 @@ async def test_product_repository_upserts_and_reads_normalized_and_source_docs()
     sources_coll.replace_one.assert_awaited_once()
     assert loaded is not None
     assert loaded.id == "3017620422003"
-    assert loaded.source.fetched_at.tzinfo == timezone.utc
+    assert loaded.source.fetched_at.tzinfo == UTC
 
     await repo.set_negative_cache("8901491101837", now + timedelta(minutes=5))
     assert await repo.is_negatively_cached("8901491101837", now) is True

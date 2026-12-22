@@ -68,9 +68,12 @@ def validate_and_inspect_image(
 
 def _detect_image_magic(data: bytes) -> str | None:
     # JPEG: starts with FF D8 FF and contains valid marker structure
-    if len(data) >= 4 and data[:3] == b"\xff\xd8\xff":
-        if b"\xff\xd9" in data[3:] or data[3] in (0xE0, 0xE1, 0xE2, 0xDB, 0xC0, 0xC2):
-            return "image/jpeg"
+    if (
+        len(data) >= 4
+        and data[:3] == b"\xff\xd8\xff"
+        and (b"\xff\xd9" in data[3:] or data[3] in (0xE0, 0xE1, 0xE2, 0xDB, 0xC0, 0xC2))
+    ):
+        return "image/jpeg"
 
     # PNG: 8-byte signature followed by IHDR chunk of length 13 with non-zero dimensions
     if len(data) >= 24 and data[:8] == _PNG_SIGNATURE and data[12:16] == b"IHDR":
@@ -79,9 +82,13 @@ def _detect_image_magic(data: bytes) -> str | None:
             return "image/png"
 
     # WebP: RIFF <size> WEBP followed by VP8/VP8L/VP8X chunk
-    if len(data) >= 16 and data[:4] == b"RIFF" and data[8:12] == b"WEBP":
-        if data[12:16] in (b"VP8 ", b"VP8L", b"VP8X"):
-            return "image/webp"
+    if (
+        len(data) >= 16
+        and data[:4] == b"RIFF"
+        and data[8:12] == b"WEBP"
+        and data[12:16] in (b"VP8 ", b"VP8L", b"VP8X")
+    ):
+        return "image/webp"
 
     return None
 

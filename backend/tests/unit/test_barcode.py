@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 
@@ -71,7 +71,7 @@ def test_product_lookup_schema_preserves_null_for_missing_values():
         ),
         source=ProductSourceInfo(
             name="open_food_facts",
-            fetched_at=datetime.now(timezone.utc),
+            fetched_at=datetime.now(UTC),
             last_modified=None,
         ),
         data_quality=DataQualityInfo(status="poor", missing_fields=["name", "nutrition"]),

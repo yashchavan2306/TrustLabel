@@ -1,7 +1,8 @@
 """Deterministic ingredient matching against the starter knowledge base."""
 
 import re
-from typing import Literal, Sequence
+from collections.abc import Sequence
+from typing import Literal
 
 from pydantic import BaseModel, Field
 

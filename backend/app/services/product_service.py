@@ -1,7 +1,7 @@
 """Cache-first product lookup service coordinating MongoDB and Open Food Facts."""
 
 import asyncio
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 from app.core.config import Settings
 from app.core.exceptions import AppException
@@ -20,7 +20,6 @@ from app.services.normalization_service import (
     normalize_openfoodfacts_product,
 )
 from app.services.openfoodfacts_service import OpenFoodFactsClient
-
 
 _DEFAULT_IN_FLIGHT: dict[str, asyncio.Task[ProductLookupResponse]] = {}
 
@@ -42,7 +41,7 @@ class ProductService:
 
     async def get_product(self, raw_barcode: str) -> ProductLookupResponse:
         barcode = validate_barcode(raw_barcode)
-        now = datetime.now(timezone.utc)
+        now = datetime.now(UTC)
 
         cached = await self._repo.get_product(barcode)
         if cached is not None and self._is_fresh(cached, now):
