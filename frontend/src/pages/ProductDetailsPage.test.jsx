@@ -49,9 +49,7 @@ describe('ProductDetailsPage (DESIGN.md Unified Report)', () => {
     const headerBand = container.querySelector('[data-report-header="responsive"]')
     expect(headerBand).not.toBeNull()
     expect(within(headerBand).getByText('Open Food Facts')).toBeInTheDocument()
-    expect(
-      within(headerBand).getByText(/Updated \d+ days ago|Updated today/),
-    ).toBeInTheDocument()
+    expect(within(headerBand).getByText(/Updated \d+ days ago|Updated today/)).toBeInTheDocument()
     expect(within(headerBand).getByRole('link', { name: 'Add to compare' })).toHaveAttribute(
       'href',
       '/compare?barcodes=8901234567890',
@@ -122,8 +120,9 @@ describe('ProductDetailsPage (DESIGN.md Unified Report)', () => {
     expect(screen.getByText(/Showing cached product data/i)).toBeInTheDocument()
     expect(screen.getByText(/Last fetched:/i)).toBeInTheDocument()
     expect(
-      screen.getByRole('heading', { name: 'Nutrition, measurement basis not available' }),
+      screen.getByRole('heading', { name: 'Nutrition, Basis not available' }),
     ).toBeInTheDocument()
+    expect(screen.getByText('Basis not available')).toBeInTheDocument()
     expect(screen.getByText('Limited data')).toBeInTheDocument()
     expect(screen.getByText('Insufficient evidence')).toBeInTheDocument()
   })
@@ -168,6 +167,17 @@ describe('ProductDetailsPage (DESIGN.md Unified Report)', () => {
     expect(authed.container.querySelector('[data-personal-result="no_match_found"]')).not.toBeNull()
     expect(
       within(personalAuthed).getByRole('link', { name: 'Update my allergies' }),
+    ).toHaveAttribute('href', '/profile')
+    authed.unmount()
+
+    renderReport('8901491101837')
+    expect(await screen.findByRole('heading', { name: 'Masala Potato Chips' })).toBeInTheDocument()
+    const cannotConfirmSection = screen.getByRole('region', { name: 'Personal compatibility' })
+    expect(
+      await within(cannotConfirmSection).findByRole('heading', { name: 'Cannot confirm' }),
+    ).toBeInTheDocument()
+    expect(
+      within(cannotConfirmSection).getByRole('link', { name: 'Update my allergies' }),
     ).toHaveAttribute('href', '/profile')
   })
 

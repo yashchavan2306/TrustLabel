@@ -16,7 +16,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { StatusNotice } from '@/components/ui/status-notice'
 import { useAuth } from '@/hooks/useAuth'
 import { useProduct } from '@/hooks/useProduct'
-import { useProductAnalysis } from '@/hooks/useProductAnalysis'
+import { useAnalysis } from '@/hooks/useAnalysis'
 import { formatTimestamp } from '@/utils/formatters'
 
 function ReportLoadingState() {
@@ -55,7 +55,7 @@ export function ProductDetailsPage() {
   const { barcode } = useParams()
   const { isAuthenticated } = useAuth()
   const productQuery = useProduct(barcode)
-  const analysisQuery = useProductAnalysis(barcode)
+  const analysisQuery = useAnalysis(barcode)
 
   const isLoading = productQuery.isLoading
   const isError = productQuery.isError

@@ -93,7 +93,7 @@ describe('Task F8 Comprehensive Scenario & Accessibility Coverage', () => {
     ).toBeInTheDocument()
     expect(screen.getByText('Stale cached data')).toBeInTheDocument()
     expect(screen.getByText(/Showing cached product data/i)).toBeInTheDocument()
-    expect(screen.getAllByText(/Measurement basis not available/i).length).toBeGreaterThanOrEqual(1)
+    expect(screen.getAllByText(/Basis not available/i).length).toBeGreaterThanOrEqual(1)
   })
 
   it('handles API down gracefully on HomePage, ProductDetailsPage, and optional explanation failure', async () => {
