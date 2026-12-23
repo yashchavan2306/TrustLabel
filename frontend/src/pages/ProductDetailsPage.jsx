@@ -1,166 +1,242 @@
 import { Link, useParams } from 'react-router-dom'
-import { AlertTriangle, ArrowRight, FilePlus2, RefreshCw, SearchX } from 'lucide-react'
-import { AllergensPanel } from '@/components/allergens/AllergensPanel'
-import { LimitationsNotice } from '@/components/common/LimitationsNotice'
-import { IngredientsPanel } from '@/components/ingredients/IngredientsPanel'
-import { NutrientSnapshotStrip } from '@/components/nutrition/NutrientSnapshotStrip'
-import { NutritionTable } from '@/components/nutrition/NutritionTable'
-import { ProductHeaderCard } from '@/components/product/ProductHeaderCard'
-import { SourceFreshnessBanner } from '@/components/product/SourceFreshnessBanner'
+import { AlertTriangle, FilePlus2, RefreshCw, SearchX } from 'lucide-react'
+import { ReportHeaderBand } from '@/components/product/ReportHeaderBand'
+import {
+  ReportAllergensCard,
+  ReportDataQualityCard,
+  ReportIngredientsCard,
+  ReportNutritionCard,
+  ReportPersonalCard,
+  ReportSnapshotTiles,
+} from '@/components/product/ReportSections'
 import { ManualBarcodeForm } from '@/components/scanner/ManualBarcodeForm'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Card } from '@/components/ui/card'
+import { Skeleton } from '@/components/ui/skeleton'
+import { StatusNotice } from '@/components/ui/status-notice'
+import { useAuth } from '@/hooks/useAuth'
 import { useProduct } from '@/hooks/useProduct'
+import { useProductAnalysis } from '@/hooks/useProductAnalysis'
+import { formatTimestamp } from '@/utils/formatters'
 
-function ProductLoadingSkeleton() {
+function ReportLoadingState() {
   return (
-    <div className="space-y-4" aria-label="Loading product details">
-      <div className="h-14 animate-pulse rounded-lg bg-muted" />
-      <div className="h-48 animate-pulse rounded-xl bg-muted" />
-      <div className="grid gap-4 lg:grid-cols-2">
-        <div className="h-64 animate-pulse rounded-xl bg-muted" />
-        <div className="h-64 animate-pulse rounded-xl bg-muted" />
+    <div className="w-full" aria-label="Loading product report">
+      <div className="w-full rounded-b-band bg-ink px-container-x-tablet pt-8 pb-[56px] tablet:rounded-b-none tablet:pb-[88px]">
+        <div className="mx-auto max-w-container space-y-3 desktop:px-container-x">
+          <Skeleton variant="text" className="h-4 w-32 bg-ink-2" />
+          <Skeleton variant="text" className="h-8 w-64 bg-ink-2" />
+          <Skeleton variant="text" className="h-4 w-48 bg-ink-2" />
+        </div>
+      </div>
+
+      <div className="mx-auto max-w-container px-container-x-tablet pb-8 desktop:px-container-x">
+        <div className="-mt-[28px] grid grid-cols-2 gap-3 tablet:-mt-[56px] tablet:gap-gap-tile desktop:grid-cols-4">
+          <Skeleton variant="tile" />
+          <Skeleton variant="tile" />
+          <Skeleton variant="tile" />
+          <Skeleton variant="tile" />
+        </div>
+
+        <div className="mt-6 grid grid-cols-1 gap-gap-stack desktop:grid-cols-[1.15fr_1fr] desktop:gap-8">
+          <Skeleton variant="card" className="h-72" />
+          <Skeleton variant="card" className="h-72" />
+        </div>
       </div>
     </div>
   )
 }
 
+/**
+ * Unified Product Report page at `/product/:barcode` combining product label data
+ * and rule-based analysis findings per DESIGN.md sections 7 and 8.
+ */
 export function ProductDetailsPage() {
   const { barcode } = useParams()
-  const { data, isLoading, isError, error, refetch, isFetching } = useProduct(barcode)
+  const { isAuthenticated } = useAuth()
+  const productQuery = useProduct(barcode)
+  const analysisQuery = useProductAnalysis(barcode)
 
+  const isLoading = productQuery.isLoading
+  const isError = productQuery.isError
+  const error = productQuery.error
   const errorCode = error?.error?.code
   const errorMessage = error?.error?.message
+  const productData = productQuery.data
+  const analysisData = analysisQuery.data
+
+  const handleRetry = () => {
+    productQuery.refetch()
+    analysisQuery.refetch()
+  }
 
   return (
-    <div className="space-y-6" aria-live="polite">
-      {isLoading && <ProductLoadingSkeleton />}
+    <div className="w-full" aria-live="polite">
+      {isLoading && <ReportLoadingState />}
 
       {!isLoading && isError && errorCode === 'invalid_barcode' && (
-        <Card className="mx-auto max-w-2xl border-red-300">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-red-900">
-              <AlertTriangle className="h-5 w-5 text-red-700" aria-hidden="true" />
-              Invalid Barcode
-            </CardTitle>
-            <CardDescription>{errorMessage}</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
+        <div className="mx-auto max-w-2xl px-container-x-tablet py-8 desktop:px-container-x">
+          <StatusNotice
+            variant="coral"
+            icon={AlertTriangle}
+            title="Invalid Barcode"
+            description={errorMessage}
+          />
+          <Card className="mt-6">
             <ManualBarcodeForm initialValue={barcode || ''} />
-          </CardContent>
-        </Card>
+          </Card>
+        </div>
       )}
 
       {!isLoading && isError && errorCode === 'product_not_found' && (
-        <Card className="mx-auto max-w-2xl">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <SearchX className="h-5 w-5 text-muted-foreground" aria-hidden="true" />
-              Product Not Found
-            </CardTitle>
-            <CardDescription>
-              Barcode <span className="font-mono font-medium text-foreground">{barcode}</span> was
-              not found in Open Food Facts or our local catalog.
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-5">
+        <div className="mx-auto max-w-2xl px-container-x-tablet py-8 desktop:px-container-x">
+          <Card className="gap-5">
+            <div className="flex items-start gap-3">
+              <SearchX className="mt-0.5 h-5 w-5 shrink-0 text-muted" aria-hidden="true" />
+              <div className="space-y-1">
+                <h1 className="font-heading text-report-mobile text-ink tablet:text-report-desktop">
+                  Product Not Found
+                </h1>
+                <p className="text-body text-text-2">
+                  Barcode <span className="font-mono font-medium text-ink">{barcode}</span> was not
+                  found in Open Food Facts or our local catalog.
+                </p>
+              </div>
+            </div>
+
             <div className="flex flex-wrap gap-3">
-              <Button asChild size="lg" className="min-h-[44px]">
+              <Button variant="primary" asChild>
                 <Link to={`/submit?barcode=${encodeURIComponent(barcode || '')}`}>
                   <FilePlus2 className="h-4 w-4" aria-hidden="true" />
                   Submit Missing Product
                 </Link>
               </Button>
-              <Button asChild variant="outline" size="lg" className="min-h-[44px]">
-                <Link to="/scanner">Try another barcode</Link>
+              <Button variant="secondary" asChild>
+                <Link to="/scan">Try another barcode</Link>
               </Button>
             </div>
-            <div className="border-t border-border pt-4">
+
+            <div className="border-t border-divider pt-4">
               <ManualBarcodeForm />
             </div>
-          </CardContent>
-        </Card>
+          </Card>
+        </div>
       )}
 
       {!isLoading &&
         isError &&
         errorCode !== 'invalid_barcode' &&
         errorCode !== 'product_not_found' && (
-          <Card className="mx-auto max-w-2xl border-red-300">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-red-900">
-                <AlertTriangle className="h-5 w-5 text-red-700" aria-hidden="true" />
-                Unable to Retrieve Product ({errorCode || 'error'})
-              </CardTitle>
-              <CardDescription>
-                {errorMessage || 'An unexpected error occurred while fetching product details.'}
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="flex flex-wrap gap-3">
-              <Button
-                type="button"
-                onClick={() => refetch()}
-                disabled={isFetching}
-                className="min-h-[44px]"
-              >
-                <RefreshCw
-                  className={`h-4 w-4 ${isFetching ? 'animate-spin' : ''}`}
-                  aria-hidden="true"
-                />
-                Retry lookup
-              </Button>
-              <Button asChild variant="outline" className="min-h-[44px]">
-                <Link to="/scanner">Enter another barcode</Link>
-              </Button>
-            </CardContent>
-          </Card>
+          <div className="mx-auto max-w-2xl px-container-x-tablet py-8 desktop:px-container-x">
+            <Card className="gap-4">
+              <StatusNotice
+                variant="coral"
+                icon={AlertTriangle}
+                title={`Unable to Retrieve Product (${errorCode || 'error'})`}
+                description={
+                  errorMessage || 'An unexpected error occurred while fetching product details.'
+                }
+              />
+              <div className="flex flex-wrap gap-3">
+                <Button
+                  type="button"
+                  variant="primary"
+                  onClick={handleRetry}
+                  disabled={productQuery.isFetching}
+                >
+                  <RefreshCw
+                    className={`h-4 w-4 ${productQuery.isFetching ? 'animate-spin' : ''}`}
+                    aria-hidden="true"
+                  />
+                  Retry lookup
+                </Button>
+                <Button variant="secondary" asChild>
+                  <Link to="/scan">Enter another barcode</Link>
+                </Button>
+              </div>
+            </Card>
+          </div>
         )}
 
-      {!isLoading && !isError && data && (
+      {!isLoading && !isError && productData && (
         <>
-          <SourceFreshnessBanner
-            status={data.status}
-            freshnessWarning={data.freshness_warning}
-            source={data.source}
-            dataQuality={data.data_quality}
-          />
+          <ReportHeaderBand product={productData.product} source={productData.source} />
 
-          <ProductHeaderCard product={data.product} />
+          <div className="mx-auto max-w-container px-container-x-tablet pb-8 desktop:px-container-x">
+            <ReportSnapshotTiles product={productData.product} analysis={analysisData} />
 
-          <NutrientSnapshotStrip nutrition={data.product.nutrition} />
+            {productData.status === 'stale' && (
+              <div className="mt-6">
+                <StatusNotice
+                  variant="amber"
+                  title="Stale cached data"
+                  description={
+                    productData.freshness_warning ||
+                    'Showing cached product label data because the upstream source is temporarily unavailable.'
+                  }
+                >
+                  <p className="text-caption">
+                    Last fetched: {formatTimestamp(productData.source?.fetched_at)}
+                  </p>
+                </StatusNotice>
+              </div>
+            )}
 
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-primary/25 bg-secondary/45 px-4 py-3.5">
-            <div className="space-y-0.5">
-              <p className="text-sm font-semibold text-foreground">
-                Inspect deterministic rule dossier
-              </p>
-              <p className="text-xs text-muted-foreground">
-                Threshold checks, processing indicators, data quality gaps, and rule versions.
-              </p>
+            {analysisQuery.isError && (
+              <div className="mt-6">
+                <StatusNotice
+                  variant="amber"
+                  title="Analysis rules unavailable"
+                  description="Label details are shown below, while rule-based analysis could not be loaded."
+                  action={
+                    <Button
+                      type="button"
+                      variant="secondary"
+                      onClick={() => analysisQuery.refetch()}
+                    >
+                      Retry analysis
+                    </Button>
+                  }
+                />
+              </div>
+            )}
+
+            <div className="mt-6 grid grid-cols-1 gap-gap-stack desktop:grid-cols-[1.15fr_1fr] desktop:items-start desktop:gap-8">
+              <div className="contents desktop:flex desktop:flex-col desktop:gap-gap-stack">
+                <ReportNutritionCard
+                  nutrition={productData.product?.nutrition}
+                  analysisNutrition={analysisData?.nutrition}
+                  ruleVersion={analysisData?.rule_versions?.nutrition}
+                />
+                <ReportIngredientsCard
+                  ingredients={productData.product?.ingredients}
+                  analysisIngredients={analysisData?.ingredients}
+                  processing={analysisData?.processing}
+                />
+              </div>
+
+              <div className="contents desktop:flex desktop:flex-col desktop:gap-gap-stack">
+                <ReportAllergensCard
+                  allergens={productData.product?.allergens}
+                  analysisAllergens={analysisData?.allergens}
+                />
+                <ReportPersonalCard
+                  isAuthenticated={isAuthenticated}
+                  personalization={analysisData?.personalization}
+                />
+                <ReportDataQualityCard
+                  dataQuality={analysisData?.data_quality || productData.data_quality}
+                  assessment={analysisData?.assessment}
+                  ruleVersions={analysisData?.rule_versions}
+                />
+              </div>
             </div>
-            <div className="flex flex-wrap gap-2">
-              <Button asChild variant="outline" className="min-h-[44px]">
-                <Link to={`/alternatives?barcode=${encodeURIComponent(data.product.barcode)}`}>
-                  Alternatives
-                </Link>
-              </Button>
-              <Button asChild className="min-h-[44px]">
-                <Link to={`/product/${data.product.barcode}/analysis`}>
-                  View Intelligence Analysis
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-              </Button>
-            </div>
+
+            <p className="mt-6 text-caption text-muted">
+              Information from label data. Not medical advice or a safety guarantee. Missing data is
+              not zero.
+            </p>
           </div>
-
-          <AllergensPanel allergens={data.product.allergens} />
-
-          <div className="grid gap-6 lg:grid-cols-2">
-            <NutritionTable nutrition={data.product.nutrition} />
-            <IngredientsPanel ingredients={data.product.ingredients} />
-          </div>
-
-          <LimitationsNotice />
         </>
       )}
     </div>

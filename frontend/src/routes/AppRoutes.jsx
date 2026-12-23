@@ -34,13 +34,13 @@ export function AppRoutes() {
     <Routes>
       <Route element={<AppLayout fullBleed />}>
         <Route path="/" element={<HomePage />} />
+        <Route path="/product/:barcode" element={<ProductDetailsPage />} />
       </Route>
 
       <Route element={<AppLayout />}>
         <Route path="/search" element={<SearchPage />} />
         <Route path="/scan" element={<ScannerPage />} />
         <Route path="/scanner" element={<Navigate to="/scan" replace />} />
-        <Route path="/product/:barcode" element={<ProductDetailsPage />} />
         <Route path="/product/:barcode/analysis" element={<ProductAnalysisRedirect />} />
         <Route path="/compare" element={<ComparePage />} />
         <Route path="/alternatives" element={<AlternativesPage />} />

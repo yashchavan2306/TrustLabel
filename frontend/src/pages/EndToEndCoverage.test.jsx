@@ -80,9 +80,9 @@ describe('Task F8 Comprehensive Scenario & Accessibility Coverage', () => {
       1,
     )
     expect(screen.getAllByText('Not available').length).toBeGreaterThanOrEqual(5)
-    expect(screen.getAllByText('525.8 kcal').length).toBeGreaterThanOrEqual(2)
-    expect(screen.getByRole('region', { name: /Key nutrient snapshot/i })).toBeInTheDocument()
-    expect(screen.getByText(/Matched Additives & Functional Roles/i)).toBeInTheDocument()
+    expect(screen.getByText('525.8 kcal')).toBeInTheDocument()
+    expect(screen.getByRole('region', { name: 'Label snapshot' })).toBeInTheDocument()
+    expect(screen.getByText(/Parsed terms/i)).toBeInTheDocument()
   })
 
   it('renders stale product freshness warning and poor quality details cleanly', async () => {
@@ -91,9 +91,9 @@ describe('Task F8 Comprehensive Scenario & Accessibility Coverage', () => {
     expect(
       await screen.findByRole('heading', { name: 'Plain Heritage Crackers' }),
     ).toBeInTheDocument()
-    expect(screen.getByText('Stale cached record')).toBeInTheDocument()
+    expect(screen.getByText('Stale cached data')).toBeInTheDocument()
     expect(screen.getByText(/Showing cached product data/i)).toBeInTheDocument()
-    expect(screen.getAllByText('Measurement basis not available').length).toBeGreaterThanOrEqual(1)
+    expect(screen.getAllByText(/Measurement basis not available/i).length).toBeGreaterThanOrEqual(1)
   })
 
   it('handles API down gracefully on HomePage, ProductDetailsPage, and optional explanation failure', async () => {
