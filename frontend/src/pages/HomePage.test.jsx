@@ -107,19 +107,29 @@ describe('HomePage (DESIGN.md Desktop, Tablet & Mobile)', () => {
     expect(recentSection.querySelectorAll('.border-t.border-divider')).toHaveLength(2)
   })
 
-  it('navigates to /scan from Open scanner, validates barcode lookup, and routes search queries', async () => {
+  it('validates barcode input with ARIA wiring, submits on Enter, opens /scan, and keeps search visual', async () => {
     const user = userEvent.setup()
     const { container, unmount } = renderHome()
 
     const desktopView = container.querySelector('[data-viewport="desktop"]')
+    const desktopInput = within(desktopView).getByLabelText('Barcode number')
+
+    await user.click(within(desktopView).getByRole('button', { name: 'Look up' }))
+    const emptyAlert = within(desktopView).getByRole('alert')
+    expect(emptyAlert).toHaveTextContent('Please enter a barcode number.')
+    expect(desktopInput).toHaveAttribute('aria-invalid', 'true')
+    expect(desktopInput).toHaveAttribute('aria-describedby', emptyAlert.id)
+
+    await user.type(desktopInput, '890abc')
+    expect(within(desktopView).queryByRole('alert')).not.toBeInTheDocument()
     await user.click(within(desktopView).getByRole('button', { name: 'Look up' }))
     expect(within(desktopView).getByRole('alert')).toHaveTextContent(
-      'Please enter a barcode number.',
+      'Barcode must contain digits only (0-9).',
     )
 
-    await user.type(within(desktopView).getByLabelText('Barcode number'), '8901234567890')
-    await user.click(within(desktopView).getByRole('button', { name: 'Look up' }))
-    expect(screen.getByTestId('location-spy')).toHaveTextContent('/product/8901234567890')
+    await user.clear(desktopInput)
+    await user.type(desktopInput, '12345678{enter}')
+    expect(screen.getByTestId('location-spy')).toHaveTextContent('/product/12345678')
     unmount()
 
     const second = renderHome()
@@ -132,10 +142,10 @@ describe('HomePage (DESIGN.md Desktop, Tablet & Mobile)', () => {
     const thirdMobile = third.container.querySelector('[data-viewport="mobile"]')
     await user.click(within(thirdMobile).getByRole('button', { name: 'Enter barcode instead' }))
     expect(within(thirdMobile).getByLabelText('Barcode number')).toBeInTheDocument()
-    await user.type(
-      within(thirdMobile).getByPlaceholderText('Search a product or brand'),
-      'oats{enter}',
-    )
-    expect(third.getByTestId('location-spy')).toHaveTextContent('/search?q=oats')
+
+    const mobileSearch = within(thirdMobile).getByLabelText('Search a product or brand')
+    await user.type(mobileSearch, 'oats{enter}')
+    expect(mobileSearch).toHaveValue('oats')
+    expect(third.getByTestId('location-spy')).toHaveTextContent('/')
   })
 })

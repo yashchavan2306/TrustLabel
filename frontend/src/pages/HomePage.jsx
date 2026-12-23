@@ -7,7 +7,7 @@ import { Chip } from '@/components/ui/chip'
 import { Field } from '@/components/ui/field'
 import { IconBox } from '@/components/ui/icon-box'
 import { MOCK_RECENT_SCANS } from '@/mocks/homeFixtures'
-import { validateBarcodeClient } from '@/utils/barcode'
+import { validateBarcode } from '@/utils/barcode'
 
 const HOW_IT_WORKS_STEPS = [
   {
@@ -41,15 +41,9 @@ export function HomePage() {
   const [barcodeError, setBarcodeError] = useState(null)
   const [mobileManualOpen, setMobileManualOpen] = useState(false)
 
-  const handleSearchSubmit = (event) => {
-    event.preventDefault()
-    const trimmed = searchQuery.trim()
-    navigate(trimmed ? `/search?q=${encodeURIComponent(trimmed)}` : '/search')
-  }
-
   const handleBarcodeLookup = (event) => {
     event.preventDefault()
-    const result = validateBarcodeClient(barcodeInput)
+    const result = validateBarcode(barcodeInput)
     if (!result.valid) {
       setBarcodeError(result.error)
       return
@@ -94,7 +88,7 @@ export function HomePage() {
                 data source and what is missing.
               </p>
 
-              <form role="search" onSubmit={handleSearchSubmit} className="mt-6 max-w-[520px]">
+              <div role="search" className="mt-6 max-w-[520px]">
                 <label htmlFor="desktop-home-search" className="sr-only">
                   Search a product or brand
                 </label>
@@ -113,7 +107,7 @@ export function HomePage() {
                     className="min-h-[52px] w-full rounded-input border border-hero-border bg-card pl-11 pr-4 text-body text-ink placeholder:text-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo"
                   />
                 </div>
-              </form>
+              </div>
             </div>
 
             <div className="rounded-scan-card bg-ink p-8 text-card">
@@ -235,7 +229,7 @@ export function HomePage() {
           <p className="text-[13px] font-medium text-on-dark-muted">Welcome back</p>
           <h1 className="mt-1 font-heading text-home-mobile text-card">Check a label</h1>
 
-          <form role="search" onSubmit={handleSearchSubmit} className="mt-5">
+          <div role="search" className="mt-5">
             <label htmlFor="mobile-home-search" className="sr-only">
               Search a product or brand
             </label>
@@ -254,7 +248,7 @@ export function HomePage() {
                 className="min-h-[50px] w-full rounded-input border border-hero-border bg-card pl-11 pr-4 text-body text-ink placeholder:text-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo"
               />
             </div>
-          </form>
+          </div>
         </section>
 
         <div className="px-container-x-tablet">

@@ -15,14 +15,13 @@ export function computeGs1CheckDigit(payloadDigits) {
 }
 
 /**
- * Validate barcode digits, length (EAN-8, UPC-A, EAN-13, GTIN-14), and check digit.
- * Backend remains the final authority.
+ * Validate barcode format (non-empty, digits only, 8, 12, 13, or 14 digits).
  *
- * @param {string} raw
+ * @param {string | null | undefined} raw
  * @returns {{ valid: boolean, barcode: string, error: string | null }}
  */
-export function validateBarcodeClient(raw) {
-  const barcode = (raw ?? '').trim()
+export function validateBarcode(raw) {
+  const barcode = String(raw ?? '').trim()
   if (!barcode) {
     return { valid: false, barcode, error: 'Please enter a barcode number.' }
   }
@@ -33,9 +32,25 @@ export function validateBarcodeClient(raw) {
     return {
       valid: false,
       barcode,
-      error: 'Barcode must be 8 (EAN-8), 12 (UPC-A), 13 (EAN-13), or 14 (GTIN-14) digits.',
+      error: 'Barcode must be 8, 12, 13, or 14 digits.',
     }
   }
+  return { valid: true, barcode, error: null }
+}
+
+/**
+ * Validate barcode digits, length (EAN-8, UPC-A, EAN-13, GTIN-14), and GS1 check digit.
+ * Backend remains the final authority.
+ *
+ * @param {string} raw
+ * @returns {{ valid: boolean, barcode: string, error: string | null }}
+ */
+export function validateBarcodeClient(raw) {
+  const baseCheck = validateBarcode(raw)
+  if (!baseCheck.valid) {
+    return baseCheck
+  }
+  const { barcode } = baseCheck
   const expected = computeGs1CheckDigit(barcode.slice(0, -1))
   const actual = Number(barcode.slice(-1))
   if (actual !== expected) {
