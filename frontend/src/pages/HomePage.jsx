@@ -6,6 +6,7 @@ import { Card } from '@/components/ui/card'
 import { Chip } from '@/components/ui/chip'
 import { Field } from '@/components/ui/field'
 import { IconBox } from '@/components/ui/icon-box'
+import { Skeleton } from '@/components/ui/skeleton'
 import { MOCK_RECENT_SCANS } from '@/mocks/homeFixtures'
 import { validateBarcode } from '@/utils/barcode'
 
@@ -34,7 +35,7 @@ const HOW_IT_WORKS_STEPS = [
  * Approved Home page matching DESIGN.md across desktop (>=861px), tablet (641-860px),
  * and mobile (<=640px) breakpoints.
  */
-export function HomePage() {
+export function HomePage({ recentScans = MOCK_RECENT_SCANS, recentScansLoading = false } = {}) {
   const navigate = useNavigate()
   const [searchQuery, setSearchQuery] = useState('')
   const [barcodeInput, setBarcodeInput] = useState('')
@@ -173,31 +174,49 @@ export function HomePage() {
             >
               Recent scans
             </h2>
-            <div className="mt-4 grid grid-cols-1 gap-gap-tile tablet:grid-cols-2 desktop:grid-cols-3">
-              {MOCK_RECENT_SCANS.map((scan) => (
-                <Link
-                  key={scan.barcode}
-                  to={`/product/${scan.barcode}`}
-                  className="group block rounded-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo"
-                >
-                  <Card className="h-full flex-row items-center gap-3.5 transition-colors group-hover:border-indigo">
-                    <span
-                      className={`inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-thumb ${scan.thumbClass}`}
-                      aria-hidden="true"
-                    >
-                      <Package className="h-5 w-5 text-ink" strokeWidth={2} />
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <p className="truncate font-medium text-ink">{scan.name}</p>
-                      <p className="truncate text-caption text-muted">
-                        {scan.brand ?? 'Not available'}
-                      </p>
+            {recentScansLoading ? (
+              <div
+                aria-label="Loading recent scans"
+                className="mt-4 grid grid-cols-1 gap-gap-tile tablet:grid-cols-2 desktop:grid-cols-3"
+              >
+                {[1, 2, 3].map((item) => (
+                  <Card key={item} className="flex-row items-center gap-3.5">
+                    <Skeleton variant="text" className="h-14 w-14 shrink-0 rounded-thumb" />
+                    <div className="min-w-0 flex-1 space-y-2">
+                      <Skeleton variant="text" className="h-4 w-3/4" />
+                      <Skeleton variant="text" className="h-3.5 w-1/2" />
                     </div>
-                    <Chip variant={scan.statusVariant}>{scan.statusLabel}</Chip>
+                    <Skeleton variant="text" className="h-6 w-20 rounded-chip" />
                   </Card>
-                </Link>
-              ))}
-            </div>
+                ))}
+              </div>
+            ) : (
+              <div className="mt-4 grid grid-cols-1 gap-gap-tile tablet:grid-cols-2 desktop:grid-cols-3">
+                {recentScans.map((scan) => (
+                  <Link
+                    key={scan.barcode}
+                    to={`/product/${scan.barcode}`}
+                    className="group block min-w-0 rounded-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo"
+                  >
+                    <Card className="h-full flex-row items-center gap-3.5 transition-colors group-hover:border-indigo">
+                      <span
+                        className={`inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-thumb ${scan.thumbClass}`}
+                        aria-hidden="true"
+                      >
+                        <Package className="h-5 w-5 text-ink" strokeWidth={2} />
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate font-medium text-ink">{scan.name}</p>
+                        <p className="truncate text-caption text-muted">
+                          {scan.brand ?? 'Not available'}
+                        </p>
+                      </div>
+                      <Chip variant={scan.statusVariant}>{scan.statusLabel}</Chip>
+                    </Card>
+                  </Link>
+                ))}
+              </div>
+            )}
           </section>
 
           <section aria-labelledby="how-it-works-heading" className="mt-10">
@@ -316,33 +335,55 @@ export function HomePage() {
           >
             Recent scans
           </h2>
-          <Card className="gap-0">
-            {MOCK_RECENT_SCANS.map((scan, index) => (
-              <Link
-                key={scan.barcode}
-                to={`/product/${scan.barcode}`}
-                className={`flex min-h-touch-min items-center justify-between gap-3 py-row-y focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo ${
-                  index > 0 ? 'border-t border-divider' : ''
-                }`}
-              >
-                <div className="flex min-w-0 flex-1 items-center gap-3">
-                  <span
-                    className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-thumb ${scan.thumbClass}`}
-                    aria-hidden="true"
-                  >
-                    <Package className="h-[18px] w-[18px] text-ink" strokeWidth={2} />
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate font-medium text-ink">{scan.name}</p>
-                    <p className="truncate text-caption text-muted">
-                      {scan.brand ?? 'Not available'}
-                    </p>
+          {recentScansLoading ? (
+            <Card className="gap-0" aria-label="Loading recent scans">
+              {[1, 2, 3].map((item, index) => (
+                <div
+                  key={item}
+                  className={`flex items-center justify-between gap-3 py-row-y ${
+                    index > 0 ? 'border-t border-divider' : ''
+                  }`}
+                >
+                  <div className="flex min-w-0 flex-1 items-center gap-3">
+                    <Skeleton variant="text" className="h-11 w-11 shrink-0 rounded-thumb" />
+                    <div className="min-w-0 flex-1 space-y-1.5">
+                      <Skeleton variant="text" className="h-4 w-3/4" />
+                      <Skeleton variant="text" className="h-3.5 w-1/2" />
+                    </div>
                   </div>
+                  <Skeleton variant="text" className="h-6 w-20 rounded-chip" />
                 </div>
-                <Chip variant={scan.statusVariant}>{scan.statusLabel}</Chip>
-              </Link>
-            ))}
-          </Card>
+              ))}
+            </Card>
+          ) : (
+            <Card className="gap-0">
+              {recentScans.map((scan, index) => (
+                <Link
+                  key={scan.barcode}
+                  to={`/product/${scan.barcode}`}
+                  className={`flex min-h-touch-min min-w-0 items-center justify-between gap-3 py-row-y focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo ${
+                    index > 0 ? 'border-t border-divider' : ''
+                  }`}
+                >
+                  <div className="flex min-w-0 flex-1 items-center gap-3">
+                    <span
+                      className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-thumb ${scan.thumbClass}`}
+                      aria-hidden="true"
+                    >
+                      <Package className="h-[18px] w-[18px] text-ink" strokeWidth={2} />
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate font-medium text-ink">{scan.name}</p>
+                      <p className="truncate text-caption text-muted">
+                        {scan.brand ?? 'Not available'}
+                      </p>
+                    </div>
+                  </div>
+                  <Chip variant={scan.statusVariant}>{scan.statusLabel}</Chip>
+                </Link>
+              ))}
+            </Card>
+          )}
         </section>
       </div>
     </div>

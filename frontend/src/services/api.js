@@ -73,6 +73,16 @@ export function normalizeApiError(err) {
     }
 
     if (!err.response) {
+      if (err.code === 'ECONNABORTED' || /timeout/i.test(err.message || '')) {
+        return {
+          error: {
+            code: 'timeout',
+            message: 'The request timed out. Check your connection and try again.',
+            details: null,
+          },
+          status: null,
+        }
+      }
       return {
         error: {
           code: 'network_error',
