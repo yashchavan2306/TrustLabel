@@ -32,8 +32,11 @@ function ProductAnalysisRedirect() {
 export function AppRoutes() {
   return (
     <Routes>
-      <Route element={<AppLayout />}>
+      <Route element={<AppLayout fullBleed />}>
         <Route path="/" element={<HomePage />} />
+      </Route>
+
+      <Route element={<AppLayout />}>
         <Route path="/search" element={<SearchPage />} />
         <Route path="/scan" element={<ScannerPage />} />
         <Route path="/scanner" element={<Navigate to="/scan" replace />} />

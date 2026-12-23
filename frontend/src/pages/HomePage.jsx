@@ -1,267 +1,356 @@
-import { Link } from 'react-router-dom'
-import {
-  Activity,
-  AlertTriangle,
-  CheckCircle2,
-  Database,
-  FlaskConical,
-  ListChecks,
-  RefreshCw,
-  Scale,
-  ScanBarcode,
-  Search,
-  ShieldAlert,
-  UserCheck,
-} from 'lucide-react'
-import { LimitationsNotice } from '@/components/common/LimitationsNotice'
-import { ManualBarcodeForm } from '@/components/scanner/ManualBarcodeForm'
-import { Badge } from '@/components/ui/badge'
+import { useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import { Package, ScanLine, Search } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { useHealth } from '@/hooks/useHealth'
+import { Card } from '@/components/ui/card'
+import { Chip } from '@/components/ui/chip'
+import { Field } from '@/components/ui/field'
+import { IconBox } from '@/components/ui/icon-box'
+import { MOCK_RECENT_SCANS } from '@/mocks/homeFixtures'
+import { validateBarcodeClient } from '@/utils/barcode'
 
-function DatabaseStatusRow({ name, status }) {
-  const isOk = status === 'ok'
-  return (
-    <div className="flex items-center justify-between rounded-lg border border-border bg-background/70 px-3 py-2 text-sm">
-      <span className="flex items-center gap-2 font-medium text-foreground">
-        <Database className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
-        {name}
-      </span>
-      <Badge variant={isOk ? 'default' : 'secondary'}>
-        {isOk ? 'Connected (ok)' : 'Unavailable'}
-      </Badge>
-    </div>
-  )
-}
-
-const DOSSIER_PILLARS = [
+const HOW_IT_WORKS_STEPS = [
   {
-    icon: Scale,
-    title: 'Basis-Aware Nutrition',
-    detail:
-      'Thresholds checked on explicit 100 g / 100 ml basis; missing numbers always read Not available.',
+    number: '1',
+    title: 'Scan',
+    description: 'Scan the barcode or type the number.',
+    badgeClass: 'bg-chip-amber-bg text-chip-amber-text',
   },
   {
-    icon: ShieldAlert,
-    title: '5-State Allergen Matrix',
-    detail:
-      'Contains, may contain, not declared, unknown, and conflicting kept visually unmistakable.',
+    number: '2',
+    title: 'Read the label',
+    description: 'See ingredients, nutrition and allergens.',
+    badgeClass: 'bg-indigo-tint text-step-indigo-text',
   },
   {
-    icon: ListChecks,
-    title: 'Ingredient & INS Spotlight',
-    detail:
-      'Highlights functional additives (INS codes) while preserving every unmatched label term.',
-  },
-  {
-    icon: UserCheck,
-    title: 'Separate Personal Check',
-    detail: 'Signed-in allergy compatibility stays clearly separated from general label findings.',
+    number: '3',
+    title: 'Check yours',
+    description: 'Add your allergies for a personal check.',
+    badgeClass: 'bg-chip-teal-bg text-chip-teal-text',
   },
 ]
 
+/**
+ * Approved Home page matching DESIGN.md across desktop (>=861px), tablet (641-860px),
+ * and mobile (<=640px) breakpoints.
+ */
 export function HomePage() {
-  const { data, isLoading, isError, error, refetch, isFetching } = useHealth()
+  const navigate = useNavigate()
+  const [searchQuery, setSearchQuery] = useState('')
+  const [barcodeInput, setBarcodeInput] = useState('')
+  const [barcodeError, setBarcodeError] = useState(null)
+  const [mobileManualOpen, setMobileManualOpen] = useState(false)
+
+  const handleSearchSubmit = (event) => {
+    event.preventDefault()
+    const trimmed = searchQuery.trim()
+    navigate(trimmed ? `/search?q=${encodeURIComponent(trimmed)}` : '/search')
+  }
+
+  const handleBarcodeLookup = (event) => {
+    event.preventDefault()
+    const result = validateBarcodeClient(barcodeInput)
+    if (!result.valid) {
+      setBarcodeError(result.error)
+      return
+    }
+    setBarcodeError(null)
+    navigate(`/product/${result.barcode}`)
+  }
+
+  const handleBarcodeChange = (event) => {
+    setBarcodeInput(event.target.value)
+    if (barcodeError) {
+      setBarcodeError(null)
+    }
+  }
+
+  const handleOpenScanner = () => {
+    navigate('/scan')
+  }
+
+  const handleToggleMobileManual = () => {
+    setMobileManualOpen((prev) => {
+      const next = !prev
+      if (next) {
+        setTimeout(() => document.getElementById('mobile-barcode-input')?.focus?.(), 0)
+      }
+      return next
+    })
+  }
 
   return (
-    <div className="space-y-8">
-      {/* Editorial scan-first split hero */}
-      <section className="overflow-hidden rounded-2xl border border-border bg-card shadow-xs">
-        <div className="grid lg:grid-cols-12">
-          <div className="space-y-6 p-6 sm:p-10 lg:col-span-7">
-            <div className="flex flex-wrap items-center gap-2">
-              <Badge variant="secondary" className="font-mono text-[11px] uppercase tracking-wider">
-                Label Dossier · Open Food Facts
-              </Badge>
-              <Badge variant="outline" className="text-[11px]">
-                No fabricated scores
-              </Badge>
-            </div>
-
-            <div className="space-y-3">
-              <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-                Decode packaged food labels by barcode with verifiable evidence.
+    <div className="w-full">
+      {/* Desktop (>=861px) & Tablet (641-860px) view */}
+      <div data-viewport="desktop" className="hidden tablet:block">
+        <section className="w-full bg-indigo-tint py-[56px]">
+          <div className="mx-auto grid max-w-container grid-cols-1 items-center gap-8 px-container-x-tablet desktop:grid-cols-[1.15fr_1fr] desktop:px-container-x">
+            <div className="min-w-0">
+              <h1 className="font-heading text-report-desktop text-ink desktop:text-home-desktop">
+                Know what is on the label
               </h1>
-              <p className="max-w-xl text-base leading-relaxed text-muted-foreground">
-                Inspect nutrient thresholds per 100 g or 100 ml, functional additives, parsed
-                ingredients, 5-state allergen declarations, and data freshness in one structured
-                report.
+              <p className="mt-4 max-w-[520px] text-[18px] leading-relaxed text-text-2">
+                Scan a barcode to see the ingredients, nutrition and declared allergens, with the
+                data source and what is missing.
               </p>
+
+              <form role="search" onSubmit={handleSearchSubmit} className="mt-6 max-w-[520px]">
+                <label htmlFor="desktop-home-search" className="sr-only">
+                  Search a product or brand
+                </label>
+                <div className="relative flex items-center">
+                  <Search
+                    className="pointer-events-none absolute left-4 h-[18px] w-[18px] text-muted"
+                    strokeWidth={2}
+                    aria-hidden="true"
+                  />
+                  <input
+                    id="desktop-home-search"
+                    type="search"
+                    value={searchQuery}
+                    onChange={(event) => setSearchQuery(event.target.value)}
+                    placeholder="Search a product or brand"
+                    className="min-h-[52px] w-full rounded-input border border-hero-border bg-card pl-11 pr-4 text-body text-ink placeholder:text-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo"
+                  />
+                </div>
+              </form>
             </div>
 
-            <div className="rounded-xl border border-border bg-background/80 p-4">
-              <ManualBarcodeForm />
-            </div>
+            <div className="rounded-scan-card bg-ink p-8 text-card">
+              <h2 className="font-heading text-[22px] font-semibold text-card">Scan a barcode</h2>
+              <p className="mt-2 text-body text-on-dark-soft">
+                Use your camera, or type the number printed under the bars.
+              </p>
 
-            <div className="flex flex-wrap gap-3">
-              <Button asChild size="lg" className="min-h-[44px]">
-                <Link to="/scanner">
-                  <ScanBarcode className="h-4 w-4" aria-hidden="true" />
-                  Open Camera Scanner
-                </Link>
-              </Button>
-              <Button asChild variant="outline" size="lg" className="min-h-[44px]">
-                <Link to="/search">
-                  <Search className="h-4 w-4" aria-hidden="true" />
-                  Search Catalog
-                </Link>
-              </Button>
-              <Button asChild variant="outline" size="lg" className="min-h-[44px]">
-                <Link to="/compare">
-                  <Scale className="h-4 w-4" aria-hidden="true" />
-                  Compare Products
-                </Link>
-              </Button>
+              <form onSubmit={handleBarcodeLookup} noValidate className="mt-5 space-y-4">
+                <div className="space-y-1.5">
+                  <label
+                    htmlFor="desktop-barcode-input"
+                    className="block text-caption font-medium text-on-dark-soft"
+                  >
+                    Barcode number
+                  </label>
+                  <input
+                    id="desktop-barcode-input"
+                    type="text"
+                    inputMode="numeric"
+                    value={barcodeInput}
+                    onChange={handleBarcodeChange}
+                    placeholder="8901234567890"
+                    aria-invalid={barcodeError ? 'true' : undefined}
+                    aria-describedby={barcodeError ? 'desktop-barcode-error' : undefined}
+                    className="min-h-[52px] w-full rounded-input border border-hero-border bg-card px-4 text-body text-ink placeholder:text-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo"
+                  />
+                  {barcodeError && (
+                    <p
+                      id="desktop-barcode-error"
+                      role="alert"
+                      className="rounded-button bg-chip-coral-bg px-3 py-2 text-caption font-medium text-chip-coral-text"
+                    >
+                      {barcodeError}
+                    </p>
+                  )}
+                </div>
+
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <Button
+                    type="button"
+                    variant="primary"
+                    size="lg"
+                    className="w-full"
+                    onClick={handleOpenScanner}
+                  >
+                    Open scanner
+                  </Button>
+                  <Button type="submit" variant="onDark" size="lg" className="w-full">
+                    Look up
+                  </Button>
+                </div>
+              </form>
             </div>
           </div>
+        </section>
 
-          <aside
-            aria-label="What each product dossier checks"
-            className="flex flex-col justify-between gap-4 border-t border-border bg-secondary/50 p-6 sm:p-8 lg:col-span-5 lg:border-t-0 lg:border-l"
-          >
-            <div className="space-y-1">
-              <p className="flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-primary">
-                <FlaskConical className="h-3.5 w-3.5" aria-hidden="true" />
-                Deterministic Inspection Structure
-              </p>
-              <p className="text-sm text-muted-foreground">
-                Every scanned label opens a transparent multi-part dossier:
-              </p>
-            </div>
-
-            <div className="space-y-2.5">
-              {DOSSIER_PILLARS.map((pillar) => {
-                const Icon = pillar.icon
-                return (
-                  <div
-                    key={pillar.title}
-                    className="flex items-start gap-3 rounded-xl border border-border/80 bg-card p-3.5"
-                  >
-                    <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-secondary text-primary">
-                      <Icon className="h-4 w-4" aria-hidden="true" />
+        <div className="mx-auto max-w-container px-container-x-tablet py-8 desktop:px-container-x">
+          <section aria-labelledby="desktop-recent-scans-heading">
+            <h2
+              id="desktop-recent-scans-heading"
+              className="font-heading text-section-desktop text-ink"
+            >
+              Recent scans
+            </h2>
+            <div className="mt-4 grid grid-cols-1 gap-gap-tile tablet:grid-cols-2 desktop:grid-cols-3">
+              {MOCK_RECENT_SCANS.map((scan) => (
+                <Link
+                  key={scan.barcode}
+                  to={`/product/${scan.barcode}`}
+                  className="group block rounded-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo"
+                >
+                  <Card className="h-full flex-row items-center gap-3.5 transition-colors group-hover:border-indigo">
+                    <span
+                      className={`inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-thumb ${scan.thumbClass}`}
+                      aria-hidden="true"
+                    >
+                      <Package className="h-5 w-5 text-ink" strokeWidth={2} />
                     </span>
-                    <div className="space-y-0.5">
-                      <h2 className="text-sm font-semibold text-foreground">{pillar.title}</h2>
-                      <p className="text-xs leading-relaxed text-muted-foreground">
-                        {pillar.detail}
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate font-medium text-ink">{scan.name}</p>
+                      <p className="truncate text-caption text-muted">
+                        {scan.brand ?? 'Not available'}
                       </p>
                     </div>
-                  </div>
-                )
-              })}
+                    <Chip variant={scan.statusVariant}>{scan.statusLabel}</Chip>
+                  </Card>
+                </Link>
+              ))}
             </div>
-          </aside>
-        </div>
-      </section>
+          </section>
 
-      {/* Live Backend Status + Honest Limitations */}
-      <section className="grid gap-6 lg:grid-cols-3">
-        <div className="lg:col-span-2">
-          <Card className="h-full">
-            <CardHeader>
-              <CardTitle>Transparent Label Rules</CardTitle>
-              <CardDescription>
-                What stays deliberately distinct from consumer marketing claims.
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="grid gap-3 sm:grid-cols-2">
-                <div className="rounded-xl border border-border bg-background/70 p-4">
-                  <p className="font-mono text-[11px] uppercase tracking-wider text-primary">
-                    Null discipline
-                  </p>
-                  <p className="mt-1 text-sm text-muted-foreground">
-                    Missing nutrients render as &ldquo;Not available&rdquo; and are never coerced to
-                    zero or silently averaged.
-                  </p>
-                </div>
-                <div className="rounded-xl border border-border bg-background/70 p-4">
-                  <p className="font-mono text-[11px] uppercase tracking-wider text-primary">
-                    No black-box scores
-                  </p>
-                  <p className="mt-1 text-sm text-muted-foreground">
-                    Findings report exact thresholds, rule versions, and label evidence rather than
-                    star ratings or health verdicts.
-                  </p>
-                </div>
+          <section aria-labelledby="how-it-works-heading" className="mt-10">
+            <h2 id="how-it-works-heading" className="font-heading text-section-desktop text-ink">
+              How it works
+            </h2>
+            <div className="mt-4 grid grid-cols-1 gap-gap-tile tablet:grid-cols-3">
+              {HOW_IT_WORKS_STEPS.map((step) => (
+                <Card key={step.number} className="gap-3">
+                  <span
+                    className={`inline-flex h-9 w-9 items-center justify-center rounded-iconbox font-semibold ${step.badgeClass}`}
+                  >
+                    {step.number}
+                  </span>
+                  <div className="space-y-1">
+                    <h3 className="font-heading text-body font-semibold text-ink">{step.title}</h3>
+                    <p className="text-caption text-muted">{step.description}</p>
+                  </div>
+                </Card>
+              ))}
+            </div>
+          </section>
+        </div>
+      </div>
+
+      {/* Mobile (<=640px) view */}
+      <div data-viewport="mobile" className="tablet:hidden">
+        <section className="w-full rounded-b-band bg-ink px-container-x-tablet pt-8 pb-[60px]">
+          <p className="text-[13px] font-medium text-on-dark-muted">Welcome back</p>
+          <h1 className="mt-1 font-heading text-home-mobile text-card">Check a label</h1>
+
+          <form role="search" onSubmit={handleSearchSubmit} className="mt-5">
+            <label htmlFor="mobile-home-search" className="sr-only">
+              Search a product or brand
+            </label>
+            <div className="relative flex items-center">
+              <Search
+                className="pointer-events-none absolute left-4 h-[18px] w-[18px] text-muted"
+                strokeWidth={2}
+                aria-hidden="true"
+              />
+              <input
+                id="mobile-home-search"
+                type="search"
+                value={searchQuery}
+                onChange={(event) => setSearchQuery(event.target.value)}
+                placeholder="Search a product or brand"
+                className="min-h-[50px] w-full rounded-input border border-hero-border bg-card pl-11 pr-4 text-body text-ink placeholder:text-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo"
+              />
+            </div>
+          </form>
+        </section>
+
+        <div className="px-container-x-tablet">
+          <Card className="-mt-[36px] shadow-scan-card">
+            <div className="flex items-center gap-3.5">
+              <IconBox variant="scan" size="md" icon={ScanLine} />
+              <div>
+                <h2 className="font-heading text-[18px] font-semibold text-ink">Scan a barcode</h2>
+                <p className="text-caption text-muted">Camera or manual entry</p>
               </div>
-              <LimitationsNotice />
-            </CardContent>
+            </div>
+
+            <Button
+              type="button"
+              variant="primary"
+              size="lg"
+              className="w-full"
+              onClick={handleOpenScanner}
+            >
+              Open scanner
+            </Button>
+
+            <div className="flex justify-center">
+              <Button
+                type="button"
+                variant="link"
+                aria-expanded={mobileManualOpen}
+                onClick={handleToggleMobileManual}
+              >
+                Enter barcode instead
+              </Button>
+            </div>
+
+            {mobileManualOpen && (
+              <form
+                onSubmit={handleBarcodeLookup}
+                noValidate
+                className="space-y-3 border-t border-divider pt-3"
+              >
+                <Field
+                  id="mobile-barcode-input"
+                  label="Barcode number"
+                  type="text"
+                  inputMode="numeric"
+                  value={barcodeInput}
+                  onChange={handleBarcodeChange}
+                  placeholder="8901234567890"
+                  error={barcodeError}
+                />
+                <Button type="submit" variant="secondary" className="w-full">
+                  Look up
+                </Button>
+              </form>
+            )}
           </Card>
         </div>
 
-        {/* Live Backend Health Status */}
-        <Card aria-live="polite">
-          <CardHeader>
-            <div className="flex items-center justify-between gap-2">
-              <CardTitle className="flex items-center gap-2 text-base">
-                <Activity className="h-4 w-4 text-primary" aria-hidden="true" />
-                Backend Status
-              </CardTitle>
-              <Button
-                type="button"
-                variant="ghost"
-                size="sm"
-                onClick={() => refetch()}
-                disabled={isFetching}
-                aria-label="Refresh backend health status"
-                className="min-h-[44px] min-w-[44px]"
+        <section
+          aria-labelledby="mobile-recent-scans-heading"
+          className="px-container-x-tablet pt-6 pb-8"
+        >
+          <h2
+            id="mobile-recent-scans-heading"
+            className="mb-3 font-heading text-section-mobile text-ink"
+          >
+            Recent scans
+          </h2>
+          <Card className="gap-0">
+            {MOCK_RECENT_SCANS.map((scan, index) => (
+              <Link
+                key={scan.barcode}
+                to={`/product/${scan.barcode}`}
+                className={`flex min-h-touch-min items-center justify-between gap-3 py-row-y focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo ${
+                  index > 0 ? 'border-t border-divider' : ''
+                }`}
               >
-                <RefreshCw
-                  className={`h-4 w-4 ${isFetching ? 'animate-spin' : ''}`}
-                  aria-hidden="true"
-                />
-              </Button>
-            </div>
-            <CardDescription>Live status from GET /api/v1/health</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-3">
-            {isLoading && (
-              <div className="space-y-2" aria-label="Loading backend status">
-                <div className="h-9 animate-pulse rounded-md bg-muted" />
-                <div className="h-9 animate-pulse rounded-md bg-muted" />
-                <div className="h-9 animate-pulse rounded-md bg-muted" />
-              </div>
-            )}
-
-            {!isLoading && isError && (
-              <div
-                role="alert"
-                className="space-y-2 rounded-lg border border-red-300 bg-red-50 p-3 text-sm text-red-900"
-              >
-                <p className="flex items-center gap-1.5 font-semibold">
-                  <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  Backend unreachable
-                </p>
-                <p className="text-xs leading-relaxed">
-                  {error?.error?.message ||
-                    'Could not connect to the FastAPI backend. Start the backend server or use mock product mode.'}
-                </p>
-              </div>
-            )}
-
-            {!isLoading && !isError && data && (
-              <div className="space-y-2.5">
-                <div className="flex items-center justify-between rounded-lg border border-indigo-200 bg-indigo-50/70 px-3 py-2 text-sm text-indigo-950">
-                  <span className="flex items-center gap-2 font-medium">
-                    <CheckCircle2 className="h-4 w-4 text-primary" aria-hidden="true" />
-                    API Status
+                <div className="flex min-w-0 flex-1 items-center gap-3">
+                  <span
+                    className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-thumb ${scan.thumbClass}`}
+                    aria-hidden="true"
+                  >
+                    <Package className="h-[18px] w-[18px] text-ink" strokeWidth={2} />
                   </span>
-                  <span className="font-mono text-xs font-semibold uppercase">
-                    {data.status} (v{data.version})
-                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate font-medium text-ink">{scan.name}</p>
+                    <p className="truncate text-caption text-muted">
+                      {scan.brand ?? 'Not available'}
+                    </p>
+                  </div>
                 </div>
-                <DatabaseStatusRow name="MongoDB" status={data.databases?.mongodb} />
-                <DatabaseStatusRow name="PostgreSQL" status={data.databases?.postgres} />
-                <p className="text-xs text-muted-foreground">
-                  Environment: <span className="font-mono">{data.app_env}</span>
-                </p>
-              </div>
-            )}
-          </CardContent>
-        </Card>
-      </section>
+                <Chip variant={scan.statusVariant}>{scan.statusLabel}</Chip>
+              </Link>
+            ))}
+          </Card>
+        </section>
+      </div>
     </div>
   )
 }

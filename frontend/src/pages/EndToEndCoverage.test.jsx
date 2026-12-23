@@ -103,10 +103,8 @@ describe('Task F8 Comprehensive Scenario & Accessibility Coverage', () => {
     })
 
     const homeRender = renderFullApp('/')
-    expect(await screen.findByText(/Backend unreachable/i)).toBeInTheDocument()
-    expect(
-      screen.getByRole('button', { name: /Refresh backend health status/i }),
-    ).toBeInTheDocument()
+    expect(await screen.findByText('Service: unreachable')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Know what is on the label' })).toBeInTheDocument()
     homeRender.unmount()
 
     const detailsErrorRender = renderFullApp('/product/10012345678902')
