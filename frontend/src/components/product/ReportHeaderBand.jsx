@@ -4,7 +4,7 @@ import { ChevronLeft, Package } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Chip } from '@/components/ui/chip'
 import { NOT_AVAILABLE_TEXT } from '@/utils/formatters'
-import { formatSourceName, formatUpdatedAgo } from '@/utils/reportMappers'
+import { formatSourceName, formatUpdatedAgo } from '@/utils/statusMap'
 
 function ProductThumbnail({ imageUrl, altText }) {
   const [imgFailed, setImgFailed] = useState(false)
@@ -62,7 +62,10 @@ export function ReportHeaderBand({ product, source }) {
           <span>Product</span>
         </Link>
 
-        <nav aria-label="Breadcrumb" className="hidden text-caption text-on-dark-muted tablet:block">
+        <nav
+          aria-label="Breadcrumb"
+          className="hidden text-caption text-on-dark-muted tablet:block"
+        >
           <Link
             to="/"
             className="rounded-sm hover:text-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo"
@@ -88,7 +91,10 @@ export function ReportHeaderBand({ product, source }) {
               <p className="text-[13px] text-on-dark-muted tablet:text-body">
                 <span>{brand}</span>
                 {categories.length > 0 && (
-                  <span className="hidden tablet:inline"> · {categories.slice(0, 2).join(', ')}</span>
+                  <span className="hidden tablet:inline">
+                    {' '}
+                    · {categories.slice(0, 2).join(', ')}
+                  </span>
                 )}
               </p>
               <div className="flex flex-wrap items-center gap-2 pt-0.5">
