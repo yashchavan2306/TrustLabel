@@ -1,4 +1,13 @@
-import { Droplet } from 'lucide-react'
+import { Droplet, Info, List, ScanLine, Search, TriangleAlert } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Chip } from '@/components/ui/chip'
+import { Field } from '@/components/ui/field'
+import { IconBox } from '@/components/ui/icon-box'
+import { Row } from '@/components/ui/row'
+import { Skeleton } from '@/components/ui/skeleton'
+import { StatusNotice } from '@/components/ui/status-notice'
+import { Tile } from '@/components/ui/tile'
 import {
   CHIP_TOKEN_PAIRS,
   CORE_COLOR_TOKENS,
@@ -17,9 +26,16 @@ function readCssTokenValue(cssVar) {
   return value || cssVar
 }
 
+const TILE_SHOWCASE_ICONS = {
+  amber: Droplet,
+  coral: TriangleAlert,
+  indigo: List,
+  teal: Info,
+}
+
 /**
  * Development-only reference route (/dev/tokens) inspecting all DESIGN.md tokens
- * solely via CSS custom properties and Tailwind tokens (zero hard-coded hex values).
+ * and UI primitives solely via CSS custom properties and Tailwind tokens.
  */
 export function TokenSheet() {
   return (
@@ -33,8 +49,9 @@ export function TokenSheet() {
         </h1>
         <p className="text-body text-text-2">
           Mirrors every token from <span className="font-mono">frontend/DESIGN.md</span> across{' '}
-          <span className="font-mono">tailwind.config.js</span> and{' '}
-          <span className="font-mono">src/styles/tokens.css</span>.
+          <span className="font-mono">tailwind.config.js</span>,{' '}
+          <span className="font-mono">src/styles/tokens.css</span>, and{' '}
+          <span className="font-mono">src/components/ui</span>.
         </p>
       </header>
 
@@ -59,6 +76,168 @@ export function TokenSheet() {
         </div>
       </section>
 
+      <section aria-label="UI component variants" className="space-y-6">
+        <h2 className="text-section-mobile desktop:text-section-desktop text-ink">
+          UI Components (src/components/ui)
+        </h2>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Button Variants & States</CardTitle>
+            <CardDescription>
+              Primary (48px / lg 52px), secondary (44px), onDark, link, disabled, and loading.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="flex flex-wrap items-center gap-3">
+              <Button variant="primary">Primary 48px</Button>
+              <Button variant="primary" size="lg">
+                Scan lg 52px
+              </Button>
+              <Button variant="secondary">Secondary 44px</Button>
+              <Button variant="link">Link button</Button>
+              <Button variant="primary" disabled>
+                Disabled
+              </Button>
+              <Button variant="primary" loading>
+                Loading
+              </Button>
+            </div>
+            <div className="flex flex-wrap items-center gap-3 rounded-card bg-ink p-4">
+              <Button variant="primary">On dark primary</Button>
+              <Button variant="onDark">On dark outline</Button>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Chip Variants</CardTitle>
+            <CardDescription>
+              All 7 status chip variants (12px, radius 99, optional leading icon).
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="flex flex-wrap gap-2">
+            {CHIP_TOKEN_PAIRS.map((chip) => (
+              <Chip
+                key={chip.name}
+                variant={chip.name}
+                icon={chip.name === 'coral' ? TriangleAlert : Info}
+              >
+                {chip.name}: {chip.sample}
+              </Chip>
+            ))}
+          </CardContent>
+        </Card>
+
+        <div className="grid gap-4 desktop:grid-cols-2">
+          <Card variant="default">
+            <CardHeader>
+              <CardTitle>Default Card</CardTitle>
+              <CardDescription>White surface, 1px border, radius 18px.</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <Row
+                label="Total sugars"
+                chipLabel="Above threshold"
+                chipVariant="amber"
+                showDivider={false}
+              />
+              <Row label="Sodium" chipLabel="Within threshold" chipVariant="teal" />
+              <Row label="Gluten" chipLabel="Contains" chipVariant="coral" />
+            </CardContent>
+          </Card>
+
+          <Card variant="personal">
+            <CardHeader>
+              <CardTitle>Personal Compatibility Card</CardTitle>
+              <CardDescription>Dashed indigo border with indigo-wash background.</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-3">
+              <Chip variant="dashed" icon={TriangleAlert}>
+                Cannot confirm
+              </Chip>
+              <p className="text-caption text-text-2">
+                Incomplete allergen declarations prevent confirming personal compatibility.
+              </p>
+              <Button variant="secondary">Update my allergies</Button>
+            </CardContent>
+          </Card>
+        </div>
+
+        <div className="grid grid-cols-2 gap-4 desktop:grid-cols-4">
+          {TILE_TOKEN_GROUPS.map((tile) => (
+            <Tile
+              key={tile.name}
+              variant={tile.name}
+              icon={TILE_SHOWCASE_ICONS[tile.name]}
+              label={tile.label}
+              value={`Tile · ${tile.name}`}
+            />
+          ))}
+        </div>
+
+        <div className="grid gap-4 desktop:grid-cols-2">
+          <Card>
+            <CardHeader>
+              <CardTitle>Field, IconBox & Skeleton</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <Field
+                label="Search a product or brand"
+                leadingIcon={Search}
+                placeholder="8901234567890"
+                hint="Enter 8, 12, 13, or 14 barcode digits."
+              />
+              <Field
+                label="Invalid barcode field"
+                defaultValue="123"
+                error="Barcode must be 8, 12, 13, or 14 digits."
+              />
+              <div className="flex flex-wrap items-center gap-3">
+                <IconBox variant="scan" size="md" icon={ScanLine} />
+                <IconBox variant="amber" size="sm" icon={Droplet} />
+                <IconBox variant="coral" size="sm" icon={TriangleAlert} />
+                <IconBox variant="indigo" size="sm" icon={List} />
+                <IconBox variant="teal" size="sm" icon={Info} />
+              </div>
+              <div className="space-y-2">
+                <Skeleton variant="text" />
+                <Skeleton variant="tile" />
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle>StatusNotice Variants</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-3">
+              <StatusNotice
+                variant="amber"
+                title="Stale cached record"
+                description="Fetched earlier because upstream source was unreachable."
+              />
+              <StatusNotice
+                variant="coral"
+                title="Contains declared allergen"
+                description="Verify physical packaging before consuming."
+              />
+              <StatusNotice
+                variant="indigo"
+                title="Personal check notice"
+                description="Dashed indigo wash highlights personal compatibility limits."
+              />
+              <StatusNotice
+                variant="teal"
+                title="Complete record"
+                description="All expected label fields are populated."
+              />
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
       <section aria-label="Status chip pairs" className="space-y-4">
         <h2 className="text-section-mobile desktop:text-section-desktop text-ink">
           Status Chips (Background / Text)
@@ -76,16 +255,7 @@ export function TokenSheet() {
                   {readCssTokenValue(chip.bgVar)} / {readCssTokenValue(chip.textVar)}
                 </p>
               </div>
-              <span
-                className="inline-flex items-center rounded-chip px-2.5 py-0.5 text-chip"
-                style={{
-                  backgroundColor: `var(${chip.bgVar})`,
-                  color: `var(${chip.textVar})`,
-                  border: chip.borderVar ? `1px dashed var(${chip.borderVar})` : undefined,
-                }}
-              >
-                {chip.sample}
-              </span>
+              <Chip variant={chip.name}>{chip.sample}</Chip>
             </div>
           ))}
         </div>
@@ -104,7 +274,7 @@ export function TokenSheet() {
               style={{ backgroundColor: `var(${tile.bgVar})` }}
             >
               <span
-                className="inline-flex h-10 w-10 items-center justify-center rounded-iconbox"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-iconbox"
                 style={{
                   backgroundColor: `var(${tile.iconBoxVar})`,
                   color: `var(${tile.iconVar})`,

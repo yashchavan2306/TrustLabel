@@ -40,10 +40,10 @@ export default {
         },
 
         tile: {
-          amber: { bg: '#FFF0D1', iconBox: '#FCA311', icon: '#14213D' },
-          coral: { bg: '#FFE3DB', iconBox: '#E4572E', icon: '#FFFFFF' },
-          indigo: { bg: '#E4E9FE', iconBox: '#3D4FE0', icon: '#FFFFFF' },
-          teal: { bg: '#D9F3EE', iconBox: '#0F9D8A', icon: '#FFFFFF' },
+          amber: { bg: '#FFF0D1', 'icon-box': '#FCA311', icon: '#14213D' },
+          coral: { bg: '#FFE3DB', 'icon-box': '#E4572E', icon: '#FFFFFF' },
+          indigo: { bg: '#E4E9FE', 'icon-box': '#3D4FE0', icon: '#FFFFFF' },
+          teal: { bg: '#D9F3EE', 'icon-box': '#0F9D8A', icon: '#FFFFFF' },
         },
 
         'thumb-amber': '#FFD99A',

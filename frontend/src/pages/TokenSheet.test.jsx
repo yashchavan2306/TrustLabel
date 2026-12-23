@@ -38,5 +38,11 @@ describe('TokenSheet (/dev/tokens)', () => {
     for (const radiusToken of RADIUS_TOKENS) {
       expect(container.querySelector(`[data-radius-token="${radiusToken.name}"]`)).not.toBeNull()
     }
+
+    expect(screen.getByRole('button', { name: 'Primary 48px' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Secondary 44px' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'On dark outline' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Loading' })).toHaveAttribute('aria-busy', 'true')
+    expect(screen.getByLabelText('Search a product or brand')).toBeInTheDocument()
   })
 })
