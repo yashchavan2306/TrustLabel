@@ -21,7 +21,7 @@ import {
   mapDataQualityStatus,
   mapNutritionFindingStatus,
   mapPersonalResult,
-} from '@/utils/reportMappers'
+} from '@/utils/statusMap'
 
 const NUTRIENT_FIELDS = [
   { key: 'energy_kcal', label: 'Energy', unit: 'kcal' },
@@ -66,7 +66,7 @@ export function ReportNutritionCard({ nutrition, analysisNutrition, ruleVersion 
   const panelId = useId()
   const basisHeading = nutrition?.basis
     ? `Nutrition, ${formatNutritionBasis(nutrition.basis)}`
-    : 'Nutrition, measurement basis not available'
+    : 'Nutrition, Basis not available'
 
   const findings = analysisNutrition?.findings || []
   const findingsByField = Object.fromEntries(findings.map((f) => [f.field, f]))
@@ -78,9 +78,7 @@ export function ReportNutritionCard({ nutrition, analysisNutrition, ruleVersion 
           {basisHeading}
         </h2>
         <span className="text-caption text-muted">
-          {nutrition?.basis
-            ? formatNutritionBasis(nutrition.basis)
-            : 'Measurement basis not available'}
+          {nutrition?.basis ? formatNutritionBasis(nutrition.basis) : 'Basis not available'}
         </span>
       </div>
 
@@ -348,9 +346,9 @@ export function ReportIngredientsCard({ ingredients, analysisIngredients, proces
         )}
       </div>
 
-      {normalized.length > 0 && (
-        <div className="space-y-2 border-t border-divider pt-3">
-          <p className="text-caption font-medium text-muted">Parsed terms</p>
+      <div className="space-y-2 border-t border-divider pt-3">
+        <p className="text-caption font-medium text-muted">Parsed terms</p>
+        {normalized.length > 0 ? (
           <div className="flex flex-wrap gap-2">
             {normalized.map((item, idx) => (
               <Chip
@@ -362,8 +360,10 @@ export function ReportIngredientsCard({ ingredients, analysisIngredients, proces
               </Chip>
             ))}
           </div>
-        </div>
-      )}
+        ) : (
+          <p className="text-caption text-text-2">{NOT_AVAILABLE_TEXT}</p>
+        )}
+      </div>
 
       <div className="flex flex-wrap items-center justify-between gap-2 border-t border-divider pt-3 text-caption">
         <span className="text-muted">Processing indication</span>
@@ -408,7 +408,7 @@ export function ReportDataQualityCard({ dataQuality, assessment, ruleVersions })
 
       <div className="space-y-1 border-t border-divider pt-3 text-caption text-muted">
         <div className="flex items-center justify-between gap-2">
-          <span>Assessment score</span>
+          <span>Assessment</span>
           <Chip variant="slate">
             {assessment?.status === 'not_scored' ? 'Not scored' : NOT_AVAILABLE_TEXT}
           </Chip>
