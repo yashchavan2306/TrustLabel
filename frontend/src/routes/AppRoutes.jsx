@@ -1,4 +1,4 @@
-import { Route, Routes } from 'react-router-dom'
+import { Navigate, Route, Routes, useParams } from 'react-router-dom'
 import { AppLayout } from '@/components/layout/AppLayout'
 import { AdminReviewPage } from '@/pages/AdminReviewPage'
 import { AlternativesPage } from '@/pages/AlternativesPage'
@@ -8,7 +8,6 @@ import { HistoryPage } from '@/pages/HistoryPage'
 import { HomePage } from '@/pages/HomePage'
 import { LoginPage } from '@/pages/LoginPage'
 import { NotFoundPage } from '@/pages/NotFoundPage'
-import { ProductAnalysisPage } from '@/pages/ProductAnalysisPage'
 import { ProductDetailsPage } from '@/pages/ProductDetailsPage'
 import { ProfilePage } from '@/pages/ProfilePage'
 import { ResetPasswordPage } from '@/pages/ResetPasswordPage'
@@ -19,15 +18,27 @@ import { SubmitProductPage } from '@/pages/SubmitProductPage'
 import { TokenSheet } from '@/pages/TokenSheet'
 import { ProtectedRoute } from '@/routes/ProtectedRoute'
 
+/**
+ * Redirect legacy `/product/:barcode/analysis` URLs to the unified `/product/:barcode` report route.
+ */
+function ProductAnalysisRedirect() {
+  const { barcode } = useParams()
+  return <Navigate to={`/product/${barcode}`} replace />
+}
+
+/**
+ * Application route table wrapped by the responsive AppLayout shell.
+ */
 export function AppRoutes() {
   return (
     <Routes>
       <Route element={<AppLayout />}>
         <Route path="/" element={<HomePage />} />
         <Route path="/search" element={<SearchPage />} />
-        <Route path="/scanner" element={<ScannerPage />} />
+        <Route path="/scan" element={<ScannerPage />} />
+        <Route path="/scanner" element={<Navigate to="/scan" replace />} />
         <Route path="/product/:barcode" element={<ProductDetailsPage />} />
-        <Route path="/product/:barcode/analysis" element={<ProductAnalysisPage />} />
+        <Route path="/product/:barcode/analysis" element={<ProductAnalysisRedirect />} />
         <Route path="/compare" element={<ComparePage />} />
         <Route path="/alternatives" element={<AlternativesPage />} />
         <Route path="/login" element={<LoginPage />} />

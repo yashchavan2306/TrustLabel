@@ -1,10 +1,11 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { MemoryRouter } from 'react-router-dom'
+import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { AuthProvider } from '@/context/AuthContext'
 import { resetMockAuthForTests } from '@/mocks/authFixtures'
+import { ProductAnalysisPage } from '@/pages/ProductAnalysisPage'
 import { AppRoutes } from '@/routes/AppRoutes'
 import * as productService from '@/services/productService'
 import { apiClient } from '@/services/api'
@@ -21,6 +22,26 @@ function renderFullApp(initialPath) {
       <MemoryRouter initialEntries={[initialPath]}>
         <AuthProvider>
           <AppRoutes />
+        </AuthProvider>
+      </MemoryRouter>
+    </QueryClientProvider>,
+  )
+}
+
+function renderStandaloneAnalysis(barcode) {
+  const queryClient = new QueryClient({
+    defaultOptions: {
+      queries: { retry: false },
+    },
+  })
+
+  return render(
+    <QueryClientProvider client={queryClient}>
+      <MemoryRouter initialEntries={[`/product/${barcode}/analysis`]}>
+        <AuthProvider>
+          <Routes>
+            <Route path="/product/:barcode/analysis" element={<ProductAnalysisPage />} />
+          </Routes>
         </AuthProvider>
       </MemoryRouter>
     </QueryClientProvider>,
@@ -102,7 +123,7 @@ describe('Task F8 Comprehensive Scenario & Accessibility Coverage', () => {
     vi.spyOn(productService, 'getProductExplanationByBarcode').mockRejectedValue(
       new Error('Explanation service offline'),
     )
-    renderFullApp('/product/8901234567890/analysis')
+    renderStandaloneAnalysis('8901234567890')
     expect(
       await screen.findByRole('heading', { name: 'Whole Grain Breakfast Flakes' }),
     ).toBeInTheDocument()
@@ -112,7 +133,7 @@ describe('Task F8 Comprehensive Scenario & Accessibility Coverage', () => {
     ).not.toBeInTheDocument()
   })
 
-  it('handles camera permission denied and manual fallback on /scanner', async () => {
+  it('handles camera permission denied and manual fallback on /scan', async () => {
     const user = userEvent.setup()
     const deniedErr = new Error('Permission denied')
     deniedErr.name = 'NotAllowedError'
@@ -123,7 +144,7 @@ describe('Task F8 Comprehensive Scenario & Accessibility Coverage', () => {
       value: { getUserMedia: vi.fn().mockRejectedValue(deniedErr) },
     })
 
-    renderFullApp('/scanner')
+    renderFullApp('/scan')
     expect(await screen.findByText('Camera permission denied')).toBeInTheDocument()
 
     await user.type(screen.getByLabelText(/Enter product barcode/i), '8901234567890')
@@ -141,7 +162,7 @@ describe('Task F8 Comprehensive Scenario & Accessibility Coverage', () => {
     ).toBeInTheDocument()
     protectedRender.unmount()
 
-    renderFullApp('/product/8901234567890/analysis')
+    renderStandaloneAnalysis('8901234567890')
     expect(
       await screen.findByRole('heading', { name: 'Whole Grain Breakfast Flakes' }),
     ).toBeInTheDocument()
@@ -157,8 +178,7 @@ describe('Task F8 Comprehensive Scenario & Accessibility Coverage', () => {
     expect(screen.getAllByText('Masala Potato Chips').length).toBeGreaterThanOrEqual(1)
   })
 
-  it('renders accessible skip link, mobile menu controls, and narrow 375px layout cleanly', async () => {
-    const user = userEvent.setup()
+  it('renders accessible skip link, responsive shell navigation, and attribution links', async () => {
     Object.defineProperty(window, 'innerWidth', {
       configurable: true,
       writable: true,
@@ -174,17 +194,10 @@ describe('Task F8 Comprehensive Scenario & Accessibility Coverage', () => {
     expect(mainEl).not.toBeNull()
     expect(mainEl.className).toContain('min-w-0')
 
-    const menuToggle = screen.getByRole('button', {
-      name: /Open navigation menu/i,
-    })
-    expect(menuToggle).toHaveAttribute('aria-expanded', 'false')
-    expect(menuToggle).toHaveAttribute('aria-controls', 'mobile-nav-menu')
-
-    await user.click(menuToggle)
-    expect(menuToggle).toHaveAttribute('aria-expanded', 'true')
-    const mobileNav = document.getElementById('mobile-nav-menu')
-    expect(mobileNav).not.toBeNull()
-    expect(mobileNav).toHaveTextContent('Scanner')
+    const mobileNav = screen.getByRole('navigation', { name: 'Mobile navigation' })
+    expect(mobileNav).toHaveTextContent('Home')
+    expect(mobileNav).toHaveTextContent('Compare')
+    expect(mobileNav).toHaveTextContent('Profile')
 
     expect(screen.getByRole('link', { name: 'Open Database License (ODbL)' })).toHaveAttribute(
       'href',

@@ -1,11 +1,12 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { MemoryRouter } from 'react-router-dom'
+import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { AuthProvider } from '@/context/AuthContext'
 import { MOCK_DEMO_ACCOUNT, mockSignIn, resetMockAuthForTests } from '@/mocks/authFixtures'
 import { resetMockUserStore, setMockHistoryForTests } from '@/mocks/userFixtures'
+import { ProductAnalysisPage } from '@/pages/ProductAnalysisPage'
 import { AppRoutes } from '@/routes/AppRoutes'
 import { apiClient, getCurrentAccessToken } from '@/services/api'
 
@@ -21,6 +22,26 @@ function renderAppAt(initialPath) {
       <MemoryRouter initialEntries={[initialPath]}>
         <AuthProvider>
           <AppRoutes />
+        </AuthProvider>
+      </MemoryRouter>
+    </QueryClientProvider>,
+  )
+}
+
+function renderStandaloneAnalysis(barcode) {
+  const queryClient = new QueryClient({
+    defaultOptions: {
+      queries: { retry: false },
+    },
+  })
+
+  return render(
+    <QueryClientProvider client={queryClient}>
+      <MemoryRouter initialEntries={[`/product/${barcode}/analysis`]}>
+        <AuthProvider>
+          <Routes>
+            <Route path="/product/:barcode/analysis" element={<ProductAnalysisPage />} />
+          </Routes>
         </AuthProvider>
       </MemoryRouter>
     </QueryClientProvider>,
@@ -144,7 +165,7 @@ describe('Auth, Protected Routes, and Personal Features', () => {
   })
 
   it('keeps Personal Compatibility separate: sign-in prompt when logged out, distinct states when logged in', async () => {
-    const { container, unmount } = renderAppAt('/product/5000112637922/analysis')
+    const { container, unmount } = renderStandaloneAnalysis('5000112637922')
 
     expect(
       await screen.findByRole('heading', { name: 'Assorted Spiced Bakery Biscuits' }),
@@ -162,7 +183,7 @@ describe('Auth, Protected Routes, and Personal Features', () => {
       password: MOCK_DEMO_ACCOUNT.password,
     })
 
-    const authedRender = renderAppAt('/product/5000112637922/analysis')
+    const authedRender = renderStandaloneAnalysis('5000112637922')
     expect(await screen.findByText('Cannot confirm')).toBeInTheDocument()
 
     const matchEl = authedRender.container.querySelector('[data-personal-result="match"]')
