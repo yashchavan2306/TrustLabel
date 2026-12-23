@@ -327,7 +327,9 @@ export function ReportIngredientsCard({ ingredients, analysisIngredients, proces
         Ingredients
       </h2>
 
-      <p className="text-body leading-relaxed text-text-2">{sourceText || NOT_AVAILABLE_TEXT}</p>
+      <p className="break-words text-body leading-relaxed text-text-2">
+        {sourceText || NOT_AVAILABLE_TEXT}
+      </p>
 
       <div className="space-y-2 border-t border-divider pt-3">
         <p className="text-caption font-medium text-muted">Unmatched terms</p>

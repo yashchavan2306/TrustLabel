@@ -211,6 +211,16 @@ describe('Responsive App Shell, Router, Footer Status & API Client', () => {
       },
     })
 
+    const timeoutError = new axios.AxiosError('timeout of 10000ms exceeded', 'ECONNABORTED')
+    expect(normalizeApiError(timeoutError)).toEqual({
+      status: null,
+      error: {
+        code: 'timeout',
+        message: 'The request timed out. Check your connection and try again.',
+        details: null,
+      },
+    })
+
     const responseInterceptor = apiClient.interceptors.response.handlers.find(
       (h) => typeof h?.rejected === 'function',
     )

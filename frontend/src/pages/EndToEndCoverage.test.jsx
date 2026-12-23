@@ -91,7 +91,7 @@ describe('Task F8 Comprehensive Scenario & Accessibility Coverage', () => {
     expect(
       await screen.findByRole('heading', { name: 'Plain Heritage Crackers' }),
     ).toBeInTheDocument()
-    expect(screen.getByText('Stale cached data')).toBeInTheDocument()
+    expect(screen.getByText('Stale product data')).toBeInTheDocument()
     expect(screen.getByText(/Showing cached product data/i)).toBeInTheDocument()
     expect(screen.getAllByText(/Basis not available/i).length).toBeGreaterThanOrEqual(1)
   })
@@ -109,11 +109,7 @@ describe('Task F8 Comprehensive Scenario & Accessibility Coverage', () => {
 
     const detailsErrorRender = renderFullApp('/product/10012345678902')
     expect(
-      await screen.findByText(
-        /Unable to Retrieve Product \(source_unavailable\)/i,
-        {},
-        { timeout: 3000 },
-      ),
+      await screen.findByText(/Product source temporarily unavailable/i, {}, { timeout: 3000 }),
     ).toBeInTheDocument()
     expect(screen.getByRole('button', { name: /Retry lookup/i })).toBeInTheDocument()
     detailsErrorRender.unmount()

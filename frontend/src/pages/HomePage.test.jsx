@@ -9,12 +9,12 @@ function LocationSpy() {
   return <div data-testid="location-spy">{`${location.pathname}${location.search}`}</div>
 }
 
-function renderHome() {
+function renderHome(props = {}) {
   return render(
     <MemoryRouter initialEntries={['/']}>
       <LocationSpy />
       <Routes>
-        <Route path="/" element={<HomePage />} />
+        <Route path="/" element={<HomePage {...props} />} />
         <Route path="*" element={<div>Target Route</div>} />
       </Routes>
     </MemoryRouter>,
@@ -147,5 +147,23 @@ describe('HomePage (DESIGN.md Desktop, Tablet & Mobile)', () => {
     await user.type(mobileSearch, 'oats{enter}')
     expect(mobileSearch).toHaveValue('oats')
     expect(third.getByTestId('location-spy')).toHaveTextContent('/')
+  })
+
+  it('renders layout-shaped skeletons for recent scans when recentScansLoading is true', () => {
+    const { container } = renderHome({ recentScansLoading: true })
+
+    const desktopView = container.querySelector('[data-viewport="desktop"]')
+    const mobileView = container.querySelector('[data-viewport="mobile"]')
+
+    const desktopSkeleton = within(desktopView).getByLabelText('Loading recent scans')
+    expect(desktopSkeleton.className).toContain('desktop:grid-cols-3')
+    expect(
+      desktopSkeleton.querySelectorAll('[data-slot="skeleton"]').length,
+    ).toBeGreaterThanOrEqual(9)
+
+    const mobileSkeleton = within(mobileView).getByLabelText('Loading recent scans')
+    expect(mobileSkeleton.querySelectorAll('[data-slot="skeleton"]').length).toBeGreaterThanOrEqual(
+      9,
+    )
   })
 })

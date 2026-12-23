@@ -1,13 +1,14 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { render, screen, within } from '@testing-library/react'
+import { act, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { AuthProvider } from '@/context/AuthContext'
 import { MOCK_DEMO_ACCOUNT, mockSignIn, resetMockAuthForTests } from '@/mocks/authFixtures'
 import { ProductDetailsPage } from '@/pages/ProductDetailsPage'
+import * as productService from '@/services/productService'
 
-function renderReport(barcode) {
+function renderReport(barcode, props = {}) {
   const queryClient = new QueryClient({
     defaultOptions: {
       queries: { retry: false },
@@ -19,7 +20,7 @@ function renderReport(barcode) {
       <AuthProvider>
         <MemoryRouter initialEntries={[`/product/${barcode}`]}>
           <Routes>
-            <Route path="/product/:barcode" element={<ProductDetailsPage />} />
+            <Route path="/product/:barcode" element={<ProductDetailsPage {...props} />} />
             <Route path="*" element={<div>Other Route</div>} />
           </Routes>
         </MemoryRouter>
@@ -28,14 +29,40 @@ function renderReport(barcode) {
   )
 }
 
-describe('ProductDetailsPage (DESIGN.md Unified Report)', () => {
+describe('ProductDetailsPage (DESIGN.md Unified Report & States)', () => {
   beforeEach(() => {
     resetMockAuthForTests()
+    vi.restoreAllMocks()
     vi.stubEnv('VITE_USE_MOCKS', 'true')
   })
 
   afterEach(() => {
+    vi.useRealTimers()
     vi.unstubAllEnvs()
+  })
+
+  it('renders loading skeletons matching header band, 4 tiles, and cards plus slow lookup retry banner', async () => {
+    vi.useFakeTimers()
+    vi.spyOn(productService, 'getProductByBarcode').mockImplementation(() => new Promise(() => { }))
+
+    const { container } = renderReport('8901234567890', { slowThresholdMs: 500 })
+
+    const loadingRegion = screen.getByLabelText('Loading product report')
+    expect(loadingRegion).toBeInTheDocument()
+    expect(container.querySelectorAll('[data-slot="skeleton"][data-variant="tile"]')).toHaveLength(
+      4,
+    )
+    expect(container.querySelectorAll('[data-slot="skeleton"][data-variant="card"]')).toHaveLength(
+      5,
+    )
+    expect(screen.queryByText('Taking longer than usual')).not.toBeInTheDocument()
+
+    await act(async () => {
+      vi.advanceTimersByTime(600)
+    })
+
+    expect(screen.getByText('Taking longer than usual')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /Retry lookup/i })).toBeInTheDocument()
   })
 
   it('renders full product header, 4 snapshot tiles, nutrition rows with expandable evidence, and Complete quality', async () => {
@@ -89,18 +116,56 @@ describe('ProductDetailsPage (DESIGN.md Unified Report)', () => {
     )
   })
 
-  it('handles partial-data nulls, dashed unmatched ingredient chips, and missing allergens cleanly', async () => {
+  it('handles partial-data nulls cleanly (never renders null as 0) and preserves genuine 0 values', async () => {
+    vi.spyOn(productService, 'getProductByBarcode').mockResolvedValueOnce({
+      status: 'found',
+      freshness_warning: null,
+      product: {
+        barcode: '8901491101837',
+        name: 'Masala Potato Chips',
+        brand: null,
+        categories: ['Snacks'],
+        image_url: null,
+        ingredients: {
+          source_text: 'Potatoes, Spices & Condiments (Chili, Turmeric)',
+          normalized: [
+            { name: 'Potatoes', match_status: 'unmatched' },
+            { name: 'Spices & Condiments (Chili, Turmeric)', match_status: 'unmatched' },
+          ],
+        },
+        nutrition: {
+          basis: '100g',
+          energy_kcal: 525.8,
+          carbohydrates_g: null,
+          sugars_g: 0,
+          fat_g: 34.0,
+          saturated_fat_g: null,
+          protein_g: null,
+          fibre_g: null,
+          sodium_mg: null,
+          salt_g: 1.6,
+        },
+        allergens: { declared: [], traces: [], unknown: true },
+      },
+      source: { name: 'open_food_facts', fetched_at: '2026-12-01T10:00:00Z', last_modified: null },
+      data_quality: {
+        status: 'partial',
+        missing_fields: ['brand', 'nutrition.protein_g', 'allergens'],
+      },
+    })
+
     renderReport('8901491101837')
 
     expect(await screen.findByRole('heading', { name: 'Masala Potato Chips' })).toBeInTheDocument()
 
     const snapshot = screen.getByRole('region', { name: 'Label snapshot' })
-    expect(within(snapshot).getByText('2 above threshold')).toBeInTheDocument()
+    expect(await within(snapshot).findByText('2 above threshold')).toBeInTheDocument()
     expect(within(snapshot).getByText('Allergens unknown')).toBeInTheDocument()
     expect(within(snapshot).getByText('2 unmatched terms')).toBeInTheDocument()
     expect(within(snapshot).getByText('Partial, 8 missing')).toBeInTheDocument()
 
     expect(screen.getByText('Allergen information not available')).toBeInTheDocument()
+    expect(screen.getByText('0 g')).toBeInTheDocument()
     expect(screen.getAllByText('Not available').length).toBeGreaterThanOrEqual(5)
     expect(screen.getAllByText('Potatoes').length).toBeGreaterThanOrEqual(1)
     expect(
@@ -116,9 +181,9 @@ describe('ProductDetailsPage (DESIGN.md Unified Report)', () => {
       await screen.findByRole('heading', { name: 'Plain Heritage Crackers' }),
     ).toBeInTheDocument()
 
-    expect(screen.getByText('Stale cached data')).toBeInTheDocument()
+    expect(screen.getByText('Stale product data')).toBeInTheDocument()
     expect(screen.getByText(/Showing cached product data/i)).toBeInTheDocument()
-    expect(screen.getByText(/Last fetched:/i)).toBeInTheDocument()
+    expect(screen.getByText(/Fetched date:/i)).toBeInTheDocument()
     expect(
       screen.getByRole('heading', { name: 'Nutrition, Basis not available' }),
     ).toBeInTheDocument()
@@ -127,20 +192,26 @@ describe('ProductDetailsPage (DESIGN.md Unified Report)', () => {
     expect(screen.getByText('Insufficient evidence')).toBeInTheDocument()
   })
 
-  it('renders all five allergen states distinctly and keeps Personal compatibility separate across auth states', async () => {
+  it('keeps unknown/conflicting allergens distinct from not_declared and cannot_confirm distinct from no_match_found', async () => {
     const first = renderReport('5000112637922')
     expect(
       await screen.findByRole('heading', { name: 'Assorted Spiced Bakery Biscuits' }),
     ).toBeInTheDocument()
 
     expect(await screen.findByText('Contains')).toBeInTheDocument()
-    expect(screen.getByText('May contain')).toBeInTheDocument()
-    expect(screen.getByText('Not declared')).toBeInTheDocument()
-    expect(screen.getByText('Unknown')).toBeInTheDocument()
-    expect(screen.getByText('Conflicting')).toBeInTheDocument()
-    for (const state of ['contains', 'may_contain', 'not_declared', 'unknown', 'conflicting']) {
-      expect(first.container.querySelector(`[data-allergen-state="${state}"]`)).not.toBeNull()
-    }
+    const unknownRow = first.container.querySelector('[data-allergen-state="unknown"]')
+    const conflictingRow = first.container.querySelector('[data-allergen-state="conflicting"]')
+    const notDeclaredRow = first.container.querySelector('[data-allergen-state="not_declared"]')
+
+    expect(unknownRow.querySelector('[data-slot="chip"]').getAttribute('data-variant')).toBe(
+      'dashed',
+    )
+    expect(conflictingRow.querySelector('[data-slot="chip"]').getAttribute('data-variant')).toBe(
+      'violet',
+    )
+    expect(notDeclaredRow.querySelector('[data-slot="chip"]').getAttribute('data-variant')).toBe(
+      'slate',
+    )
 
     const personalGuest = screen.getByRole('region', { name: 'Personal compatibility' })
     expect(within(personalGuest).getByText('Sign in to check yours')).toBeInTheDocument()
@@ -162,12 +233,14 @@ describe('ProductDetailsPage (DESIGN.md Unified Report)', () => {
 
     const personalAuthed = screen.getByRole('region', { name: 'Personal compatibility' })
     expect(within(personalAuthed).getByText('Match found')).toBeInTheDocument()
-    expect(authed.container.querySelector('[data-personal-result="match"]')).not.toBeNull()
-    expect(authed.container.querySelector('[data-personal-result="cannot_confirm"]')).not.toBeNull()
-    expect(authed.container.querySelector('[data-personal-result="no_match_found"]')).not.toBeNull()
-    expect(
-      within(personalAuthed).getByRole('link', { name: 'Update my allergies' }),
-    ).toHaveAttribute('href', '/profile')
+    const cannotConfirmChip = authed.container
+      .querySelector('[data-personal-result="cannot_confirm"]')
+      .querySelector('[data-slot="chip"]')
+    const noMatchChip = authed.container
+      .querySelector('[data-personal-result="no_match_found"]')
+      .querySelector('[data-slot="chip"]')
+    expect(cannotConfirmChip.getAttribute('data-variant')).toBe('dashed')
+    expect(noMatchChip.getAttribute('data-variant')).toBe('slate')
     authed.unmount()
 
     renderReport('8901491101837')
@@ -177,31 +250,46 @@ describe('ProductDetailsPage (DESIGN.md Unified Report)', () => {
       await within(cannotConfirmSection).findByRole('heading', { name: 'Cannot confirm' }),
     ).toBeInTheDocument()
     expect(
+      within(cannotConfirmSection)
+        .getByText('Cannot confirm', { selector: 'h3' })
+        .closest('[data-slot="card"]')
+        .getAttribute('data-variant'),
+    ).toBe('personal')
+    expect(
       within(cannotConfirmSection).getByRole('link', { name: 'Update my allergies' }),
     ).toHaveAttribute('href', '/profile')
   })
 
-  it('renders invalid_barcode, product_not_found, and source_unavailable error states explicitly', async () => {
+  it('renders invalid_barcode, product_not_found, source_unavailable, network_error, and timeout explicitly with retry', async () => {
     const invalid = renderReport('abc123')
     expect(await screen.findByText('Invalid Barcode')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Scan another' })).toHaveAttribute('href', '/scan')
     invalid.unmount()
 
     const notFound = renderReport('036000291452')
     expect(await screen.findByRole('heading', { name: 'Product Not Found' })).toBeInTheDocument()
+    expect(screen.getAllByText('036000291452').length).toBeGreaterThanOrEqual(1)
     expect(screen.getByRole('link', { name: /Submit Missing Product/i })).toHaveAttribute(
       'href',
       '/submit?barcode=036000291452',
     )
+    expect(screen.getByRole('link', { name: 'Scan another' })).toHaveAttribute('href', '/scan')
     notFound.unmount()
 
-    renderReport('10012345678902')
+    const unavailable = renderReport('10012345678902')
     expect(
-      await screen.findByText(
-        /Unable to Retrieve Product \(source_unavailable\)/i,
-        {},
-        { timeout: 3000 },
-      ),
+      await screen.findByText(/Product source temporarily unavailable/i, {}, { timeout: 3000 }),
     ).toBeInTheDocument()
     expect(screen.getByRole('button', { name: /Retry lookup/i })).toBeInTheDocument()
+    unavailable.unmount()
+
+    vi.spyOn(productService, 'getProductByBarcode').mockRejectedValue({
+      status: null,
+      error: { code: 'timeout', message: 'The request timed out.' },
+    })
+    const timedOut = renderReport('8901234567890')
+    expect(await screen.findByText('Request timed out', {}, { timeout: 3000 })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /Retry lookup/i })).toBeInTheDocument()
+    timedOut.unmount()
   })
 })
