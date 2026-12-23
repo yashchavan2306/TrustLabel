@@ -16,6 +16,7 @@ import { ScannerPage } from '@/pages/ScannerPage'
 import { SearchPage } from '@/pages/SearchPage'
 import { SignupPage } from '@/pages/SignupPage'
 import { SubmitProductPage } from '@/pages/SubmitProductPage'
+import { TokenSheet } from '@/pages/TokenSheet'
 import { ProtectedRoute } from '@/routes/ProtectedRoute'
 
 export function AppRoutes() {
@@ -43,6 +44,8 @@ export function AppRoutes() {
         <Route element={<ProtectedRoute requireAdmin />}>
           <Route path="/admin" element={<AdminReviewPage />} />
         </Route>
+
+        {import.meta.env.DEV && <Route path="/dev/tokens" element={<TokenSheet />} />}
 
         <Route path="*" element={<NotFoundPage />} />
       </Route>

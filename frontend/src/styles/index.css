@@ -1,28 +1,14 @@
-@import "tailwindcss";
-
-:root {
-  --background: oklch(0.984 0.006 82);
-  --foreground: oklch(0.2 0.025 262);
-  --card: oklch(0.998 0.002 82);
-  --card-foreground: oklch(0.2 0.025 262);
-  --primary: oklch(0.42 0.145 256);
-  --primary-foreground: oklch(0.99 0 0);
-  --secondary: oklch(0.95 0.014 252);
-  --secondary-foreground: oklch(0.24 0.05 256);
-  --muted: oklch(0.948 0.009 80);
-  --muted-foreground: oklch(0.45 0.02 258);
-  --accent: oklch(0.94 0.022 252);
-  --accent-foreground: oklch(0.22 0.05 256);
-  --destructive: oklch(0.54 0.215 26);
-  --border: oklch(0.885 0.012 80);
-  --input: oklch(0.87 0.014 82);
-  --ring: oklch(0.42 0.145 256);
-  --radius: 0.75rem;
-}
+@import 'tailwindcss';
+@import './tokens.css';
+@config '../../tailwind.config.js';
 
 @theme inline {
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-sans: var(--font-body);
+  --font-heading: var(--font-heading);
+  --font-body: var(--font-body);
+  --breakpoint-tablet: 641px;
+  --breakpoint-desktop: 861px;
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -40,15 +26,48 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
+  --radius-md: var(--radius-button);
+  --radius-lg: var(--radius-card);
 }
 
 @layer base {
   * {
     @apply border-border;
   }
+
   body {
-    @apply bg-background font-sans text-foreground antialiased min-h-screen;
+    background-color: var(--color-page);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    line-height: 1.5;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-indigo);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
