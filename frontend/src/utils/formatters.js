@@ -52,7 +52,10 @@ export function formatTimestamp(isoString) {
  */
 export function formatTagLabel(tag) {
   if (!tag) return NOT_AVAILABLE_TEXT
-  const stripped = String(tag).replace(/^[a-z]{2}:/i, '').replace(/-/g, ' ').trim()
+  const stripped = String(tag)
+    .replace(/^[a-z]{2}:/i, '')
+    .replace(/-/g, ' ')
+    .trim()
   if (!stripped) return NOT_AVAILABLE_TEXT
   return stripped.charAt(0).toUpperCase() + stripped.slice(1)
 }

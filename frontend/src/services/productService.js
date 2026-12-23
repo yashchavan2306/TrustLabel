@@ -51,9 +51,7 @@ export async function getProductExplanationByBarcode(barcode) {
   if (isAnalysisMocked()) {
     return mockFetchProductExplanationByBarcode(barcode)
   }
-  const { data } = await apiClient.get(
-    `/products/${encodeURIComponent(barcode)}/explanation`,
-  )
+  const { data } = await apiClient.get(`/products/${encodeURIComponent(barcode)}/explanation`)
   return data
 }
 
@@ -90,8 +88,6 @@ export async function getProductAlternatives(barcode) {
   if (isAlternativesMocked()) {
     return mockGetProductAlternatives(barcode)
   }
-  const { data } = await apiClient.get(
-    `/products/${encodeURIComponent(barcode)}/alternatives`,
-  )
+  const { data } = await apiClient.get(`/products/${encodeURIComponent(barcode)}/alternatives`)
   return data
 }

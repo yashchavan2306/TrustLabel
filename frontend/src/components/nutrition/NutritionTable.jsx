@@ -1,17 +1,7 @@
 import { AlertCircle } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card'
-import {
-  NOT_AVAILABLE_TEXT,
-  formatNullableValue,
-  formatNutritionBasis,
-} from '@/utils/formatters'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { NOT_AVAILABLE_TEXT, formatNullableValue, formatNutritionBasis } from '@/utils/formatters'
 
 const NUTRITION_ROWS = [
   { key: 'energy_kcal', label: 'Energy', unit: 'kcal' },
@@ -47,8 +37,8 @@ export function NutritionTable({ nutrition }) {
           <div className="flex items-start gap-2 rounded-md border border-border bg-muted/50 p-3 text-xs text-muted-foreground">
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
             <span>
-              Nutrition measurement basis is not available for this record. Missing nutrients
-              are displayed as &ldquo;Not available&rdquo; and are never treated as zero.
+              Nutrition measurement basis is not available for this record. Missing nutrients are
+              displayed as &ldquo;Not available&rdquo; and are never treated as zero.
             </span>
           </div>
         )}

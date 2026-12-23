@@ -9,13 +9,7 @@ import {
   Search as SearchIcon,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { useDebouncedValue } from '@/hooks/useDebouncedValue'
 import { useProductSearch } from '@/hooks/useProductDiscovery'
 import { isUsingSearchMocks } from '@/services/productService'
@@ -62,9 +56,7 @@ export function SearchPage() {
       <Card>
         <CardHeader>
           <CardTitle className="text-base">Search catalog</CardTitle>
-          <CardDescription>
-            Results update automatically after you pause typing.
-          </CardDescription>
+          <CardDescription>Results update automatically after you pause typing.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-3">
           <form

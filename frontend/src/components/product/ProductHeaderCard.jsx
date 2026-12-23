@@ -35,15 +35,12 @@ export function ProductHeaderCard({ product }) {
 
         <div className="flex-1 space-y-3">
           <div>
-            <p className="font-mono text-xs text-muted-foreground">
-              Barcode: {product.barcode}
-            </p>
+            <p className="font-mono text-xs text-muted-foreground">Barcode: {product.barcode}</p>
             <h1 className="mt-1 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
               {displayName}
             </h1>
             <p className="mt-1 text-sm text-muted-foreground">
-              Brand:{' '}
-              <span className="font-medium text-foreground">{displayBrand}</span>
+              Brand: <span className="font-medium text-foreground">{displayBrand}</span>
             </p>
           </div>
 

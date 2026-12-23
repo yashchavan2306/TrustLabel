@@ -12,13 +12,7 @@ function displayField(val) {
 /**
  * Expandable transparency disclosure required on every analysis finding.
  */
-export function WhyThisAppeared({
-  value,
-  threshold,
-  source,
-  ruleVersion,
-  evidence = [],
-}) {
+export function WhyThisAppeared({ value, threshold, source, ruleVersion, evidence = [] }) {
   const [open, setOpen] = useState(false)
   const panelId = useId()
   const evidenceItems = Array.isArray(evidence)

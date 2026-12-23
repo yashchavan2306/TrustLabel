@@ -2,12 +2,7 @@ import { AlertTriangle, FileText } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { formatNutritionBasis } from '@/utils/formatters'
 
-const DECIMAL_UNIT_PRONE_FIELDS = new Set([
-  'sugars_g',
-  'saturated_fat_g',
-  'salt_g',
-  'sodium_mg',
-])
+const DECIMAL_UNIT_PRONE_FIELDS = new Set(['sugars_g', 'saturated_fat_g', 'salt_g', 'sodium_mg'])
 
 const EDITABLE_NUTRITION_FIELDS = [
   { key: 'energy_kcal', label: 'Energy', unit: 'kcal' },
@@ -54,9 +49,9 @@ export function OcrReviewPanel({
       </div>
 
       <p className="text-xs leading-relaxed text-amber-950">
-        OCR output is only a suggestion and is never stored as verified data without review.
-        Compare each highlighted field beside the packaging photo and fix decimals, units, or
-        spelling before submitting.
+        OCR output is only a suggestion and is never stored as verified data without review. Compare
+        each highlighted field beside the packaging photo and fix decimals, units, or spelling
+        before submitting.
       </p>
 
       <div className="grid gap-4 lg:grid-cols-2">
@@ -105,7 +100,10 @@ export function OcrReviewPanel({
                 Ingredients text
               </label>
               {ingredientsLowConfidence && (
-                <Badge variant="outline" className="border-amber-500 bg-amber-100 text-[11px] text-amber-950">
+                <Badge
+                  variant="outline"
+                  className="border-amber-500 bg-amber-100 text-[11px] text-amber-950"
+                >
                   Low confidence ({Math.round((fieldConfidences.ingredients_text ?? 0) * 100)}%)
                 </Badge>
               )}

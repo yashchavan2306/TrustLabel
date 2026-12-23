@@ -81,9 +81,7 @@ describe('SubmitProductPage OCR flow and AdminReviewPage', () => {
     fireEvent.change(fileInput, { target: { files: [validImage] } })
     expect(await screen.findByText('ingredients.jpg')).toBeInTheDocument()
 
-    await user.click(
-      screen.getByRole('button', { name: /Extract OCR suggestion/i }),
-    )
+    await user.click(screen.getByRole('button', { name: /Extract OCR suggestion/i }))
 
     const ocrRegion = await screen.findByRole('region', {
       name: /OCR suggestion review/i,
@@ -101,13 +99,9 @@ describe('SubmitProductPage OCR flow and AdminReviewPage', () => {
     await user.type(screen.getByLabelText(/Product name \*/i), 'Stoneground Oat Crackers')
     await user.type(screen.getByLabelText(/^Brand$/i), 'North Mill')
 
-    await user.click(
-      screen.getByRole('button', { name: /Submit Product for Review/i }),
-    )
+    await user.click(screen.getByRole('button', { name: /Submit Product for Review/i }))
 
-    expect(
-      await screen.findByText(/Submission Received — Pending Review/i),
-    ).toBeInTheDocument()
+    expect(await screen.findByText(/Submission Received — Pending Review/i)).toBeInTheDocument()
     expect(screen.getByText('Pending review')).toBeInTheDocument()
     expect(screen.getByRole('status')).toHaveTextContent(/currently unverified/i)
     unmount()
@@ -131,9 +125,7 @@ describe('SubmitProductPage OCR flow and AdminReviewPage', () => {
     })
 
     const nonAdminRender = renderAppAt('/admin')
-    expect(
-      await screen.findByText('Administrator Access Required'),
-    ).toBeInTheDocument()
+    expect(await screen.findByText('Administrator Access Required')).toBeInTheDocument()
     expect(
       screen.queryByRole('heading', { name: /Admin Submission Review Queue/i }),
     ).not.toBeInTheDocument()
@@ -156,9 +148,7 @@ describe('SubmitProductPage OCR flow and AdminReviewPage', () => {
     expect(screen.getByText(/OCR Extracted Text \(Suggestion\)/i)).toBeInTheDocument()
 
     await user.click(screen.getByRole('button', { name: /^Reject$/i }))
-    expect(await screen.findByRole('alert')).toHaveTextContent(
-      /Review notes are required/i,
-    )
+    expect(await screen.findByRole('alert')).toHaveTextContent(/Review notes are required/i)
 
     await user.type(
       screen.getByLabelText(/Review decision notes/i),
@@ -166,8 +156,6 @@ describe('SubmitProductPage OCR flow and AdminReviewPage', () => {
     )
     await user.click(screen.getByRole('button', { name: /^Approve$/i }))
 
-    expect(await screen.findByRole('status')).toHaveTextContent(
-      /marked as "approved"/i,
-    )
+    expect(await screen.findByRole('status')).toHaveTextContent(/marked as "approved"/i)
   })
 })

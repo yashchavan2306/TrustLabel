@@ -24,7 +24,8 @@ const INITIAL_SUBMISSIONS = [
     reviewed_at: null,
     review_notes: null,
     ocr_result: {
-      extracted_text: 'INGREDIENTS: Whole wheat flour, water, yeast, salt, malt extract. Sugars 3.2g, Salt 1.1g per 100g.',
+      extracted_text:
+        'INGREDIENTS: Whole wheat flour, water, yeast, salt, malt extract. Sugars 3.2g, Salt 1.1g per 100g.',
       confidence: 0.89,
       field_confidences: {
         ingredients_text: 0.75,
@@ -182,7 +183,10 @@ export async function mockUploadSubmissionImage(submissionId, { file, imageType,
   return structuredClone(img)
 }
 
-export async function mockRunSubmissionOcr({ submissionId = 'draft', imageName = 'label.jpg' } = {}) {
+export async function mockRunSubmissionOcr({
+  submissionId = 'draft',
+  imageName = 'label.jpg',
+} = {}) {
   requireMockBearer()
   return {
     submission_id: submissionId,
@@ -224,9 +228,7 @@ export async function mockListMySubmissions({ page = 1, pageSize = 10 } = {}) {
 
 export async function mockListAdminSubmissions({ status = '', page = 1, pageSize = 20 } = {}) {
   requireMockAdmin()
-  const filtered = status
-    ? mockSubmissions.filter((s) => s.status === status)
-    : mockSubmissions
+  const filtered = status ? mockSubmissions.filter((s) => s.status === status) : mockSubmissions
   const start = (Math.max(1, page) - 1) * pageSize
   return {
     items: structuredClone(filtered.slice(start, start + pageSize)),
@@ -236,7 +238,10 @@ export async function mockListAdminSubmissions({ status = '', page = 1, pageSize
   }
 }
 
-export async function mockDecideAdminSubmission(submissionId, { decision, notes, normalizedProductData = null }) {
+export async function mockDecideAdminSubmission(
+  submissionId,
+  { decision, notes, normalizedProductData = null },
+) {
   requireMockAdmin()
   const target = mockSubmissions.find((s) => s.id === submissionId)
   if (!target) {
@@ -252,7 +257,10 @@ export async function mockDecideAdminSubmission(submissionId, { decision, notes,
       error: { code: 'validation_error', message: 'Invalid review decision.', details: null },
     }
   }
-  if ((decision === 'rejected' || decision === 'correction_requested') && !String(notes || '').trim()) {
+  if (
+    (decision === 'rejected' || decision === 'correction_requested') &&
+    !String(notes || '').trim()
+  ) {
     throw {
       status: 422,
       error: {

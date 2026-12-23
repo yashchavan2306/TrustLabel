@@ -10,13 +10,7 @@ import {
   ScanBarcode,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { useScanHistory } from '@/hooks/useUserAccount'
 import { formatNullableValue, formatTimestamp } from '@/utils/formatters'
 
@@ -24,10 +18,7 @@ const PAGE_SIZE = 5
 
 export function HistoryPage() {
   const [page, setPage] = useState(1)
-  const { data, isLoading, isError, error, refetch, isFetching } = useScanHistory(
-    page,
-    PAGE_SIZE,
-  )
+  const { data, isLoading, isError, error, refetch, isFetching } = useScanHistory(page, PAGE_SIZE)
 
   const items = data?.items || []
   const total = data?.total ?? 0

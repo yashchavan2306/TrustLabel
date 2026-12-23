@@ -3,13 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { Camera, Keyboard } from 'lucide-react'
 import { CameraBarcodeScanner } from '@/components/scanner/CameraBarcodeScanner'
 import { ManualBarcodeForm } from '@/components/scanner/ManualBarcodeForm'
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 
 export function ScannerPage() {
   const navigate = useNavigate()
@@ -35,8 +29,8 @@ export function ScannerPage() {
       <div className="space-y-1">
         <h1 className="text-2xl font-bold tracking-tight">Barcode Scanner</h1>
         <p className="text-sm text-muted-foreground">
-          Scan a packaged food barcode with your camera (requires HTTPS or
-          localhost) or enter the digits manually below.
+          Scan a packaged food barcode with your camera (requires HTTPS or localhost) or enter the
+          digits manually below.
         </p>
       </div>
 
@@ -47,8 +41,7 @@ export function ScannerPage() {
             Camera Scanner
           </CardTitle>
           <CardDescription>
-            Supports EAN-8, EAN-13, UPC-A, and UPC-E barcodes directly in your
-            browser.
+            Supports EAN-8, EAN-13, UPC-A, and UPC-E barcodes directly in your browser.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -66,8 +59,8 @@ export function ScannerPage() {
             Manual Barcode Entry
           </CardTitle>
           <CardDescription>
-            Prefer typing, or camera access is unavailable? Enter an 8, 12, 13,
-            or 14-digit barcode to inspect its label details.
+            Prefer typing, or camera access is unavailable? Enter an 8, 12, 13, or 14-digit barcode
+            to inspect its label details.
           </CardDescription>
         </CardHeader>
         <CardContent>

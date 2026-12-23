@@ -1,30 +1,13 @@
 import { useEffect, useId, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import {
-  AlertTriangle,
-  Clock,
-  FilePlus2,
-  Loader2,
-  ScanText,
-  Trash2,
-  Upload,
-} from 'lucide-react'
+import { AlertTriangle, Clock, FilePlus2, Loader2, ScanText, Trash2, Upload } from 'lucide-react'
 import { LimitationsNotice } from '@/components/common/LimitationsNotice'
 import { OcrReviewPanel } from '@/components/submissions/OcrReviewPanel'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { useCreateSubmission, useMySubmissions } from '@/hooks/useSubmissions'
-import {
-  runSubmissionOcr,
-  uploadSubmissionImage,
-} from '@/services/submissionService'
+import { runSubmissionOcr, uploadSubmissionImage } from '@/services/submissionService'
 import { validateBarcodeClient } from '@/utils/barcode'
 import { NOT_AVAILABLE_TEXT, formatTimestamp } from '@/utils/formatters'
 
@@ -121,8 +104,7 @@ export function SubmitProductPage() {
       return
     }
 
-    const previewUrl =
-      typeof URL.createObjectURL === 'function' ? URL.createObjectURL(file) : ''
+    const previewUrl = typeof URL.createObjectURL === 'function' ? URL.createObjectURL(file) : ''
 
     setAttachedImages((prev) => [
       ...prev,

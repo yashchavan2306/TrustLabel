@@ -38,8 +38,7 @@ export function useAdminSubmissions({ status = '', page = 1, pageSize = 20 } = {
 export function useAdminSubmissionDecision() {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: ({ submissionId, ...payload }) =>
-      decideAdminSubmission(submissionId, payload),
+    mutationFn: ({ submissionId, ...payload }) => decideAdminSubmission(submissionId, payload),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['submissions'] })
     },

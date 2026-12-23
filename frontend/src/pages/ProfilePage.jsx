@@ -12,13 +12,7 @@ import {
 import { LimitationsNotice } from '@/components/common/LimitationsNotice'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import {
   useAddAllergy,
   useCurrentUserProfile,
@@ -272,9 +266,9 @@ export function ProfilePage() {
             Why this data is collected & how to remove it
           </p>
           <p>
-            Your declared allergies and dietary preferences are stored only to compare product
-            label findings against your profile while you are signed in. To remove this data at
-            any time, click <strong>Remove</strong> next to any allergy, choose{' '}
+            Your declared allergies and dietary preferences are stored only to compare product label
+            findings against your profile while you are signed in. To remove this data at any time,
+            click <strong>Remove</strong> next to any allergy, choose{' '}
             <strong>Clear all preferences</strong>, or set your dietary goal to{' '}
             <strong>None specified</strong>.
           </p>
@@ -295,10 +289,7 @@ export function ProfilePage() {
           {profileLoading ? (
             <div className="h-24 animate-pulse rounded-lg bg-muted" />
           ) : (
-            <ProfileDetailsForm
-              key={`${profile?.updated_at || 'init'}`}
-              profile={profile}
-            />
+            <ProfileDetailsForm key={`${profile?.updated_at || 'init'}`} profile={profile} />
           )}
         </CardContent>
       </Card>
@@ -310,8 +301,8 @@ export function ProfilePage() {
             Declared Allergies ({allergies.length})
           </CardTitle>
           <CardDescription>
-            Declared allergies trigger Match, Cannot confirm, or No match found indicators in
-            your personal compatibility section.
+            Declared allergies trigger Match, Cannot confirm, or No match found indicators in your
+            personal compatibility section.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">

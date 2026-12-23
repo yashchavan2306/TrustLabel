@@ -5,13 +5,12 @@ import { validateBarcodeClient } from '@/utils/barcode'
  * mock GET /products/search, POST /products/compare, and GET /products/{barcode}/alternatives.
  */
 export const MOCK_DISCOVERY_PRODUCTS = {
-  '8901234567890': {
+  8901234567890: {
     barcode: '8901234567890',
     name: 'Whole Grain Breakfast Flakes',
     brand: 'Morning Harvest',
     categories: ['Breakfast cereals', 'Flakes'],
-    image_url:
-      'https://images.openfoodfacts.org/images/products/890/123/456/7890/front_en.jpg',
+    image_url: 'https://images.openfoodfacts.org/images/products/890/123/456/7890/front_en.jpg',
     basis: '100g',
     nutrition: {
       energy_kcal: 365.0,
@@ -44,7 +43,7 @@ export const MOCK_DISCOVERY_PRODUCTS = {
     },
   },
 
-  '8901234567814': {
+  8901234567814: {
     barcode: '8901234567814',
     name: 'Organic Oat Flakes',
     brand: 'Pure Organics',
@@ -77,7 +76,7 @@ export const MOCK_DISCOVERY_PRODUCTS = {
     },
   },
 
-  '8901234567821': {
+  8901234567821: {
     barcode: '8901234567821',
     name: 'Crunchy Multigrain Flakes',
     brand: 'Harvest Kitchen',
@@ -110,7 +109,7 @@ export const MOCK_DISCOVERY_PRODUCTS = {
     },
   },
 
-  '8901234567838': {
+  8901234567838: {
     barcode: '8901234567838',
     name: 'Crisp Millet Flakes',
     brand: 'Simple Grains',
@@ -143,7 +142,7 @@ export const MOCK_DISCOVERY_PRODUCTS = {
     },
   },
 
-  '8901234567845': {
+  8901234567845: {
     barcode: '8901234567845',
     name: 'Classic Bran Flakes',
     brand: 'Morning Harvest',
@@ -176,7 +175,7 @@ export const MOCK_DISCOVERY_PRODUCTS = {
     },
   },
 
-  '8901234567852': {
+  8901234567852: {
     barcode: '8901234567852',
     name: 'Citrus Spark Hydration Drink',
     brand: 'Clear Springs',
@@ -203,7 +202,7 @@ export const MOCK_DISCOVERY_PRODUCTS = {
     },
   },
 
-  '8901491101837': {
+  8901491101837: {
     barcode: '8901491101837',
     name: 'Masala Potato Chips',
     brand: null,
@@ -236,7 +235,7 @@ export const MOCK_DISCOVERY_PRODUCTS = {
     },
   },
 
-  '96385074': {
+  96385074: {
     barcode: '96385074',
     name: 'Plain Heritage Crackers',
     brand: 'Village Bakery',
@@ -273,7 +272,7 @@ export const COMPARE_METRICS = [
 ]
 
 export const MOCK_ALTERNATIVES_MAP = {
-  '8901234567890': [
+  8901234567890: [
     {
       product: {
         barcode: '8901234567814',
@@ -308,7 +307,7 @@ export const MOCK_ALTERNATIVES_MAP = {
         'Higher dietary fibre (14.5 g vs 10.0 g per 100 g) and lower sugars (9.0 g vs 14.0 g per 100 g).',
     },
   ],
-  '8901234567821': [
+  8901234567821: [
     {
       product: {
         barcode: '8901234567814',
@@ -317,15 +316,16 @@ export const MOCK_ALTERNATIVES_MAP = {
         categories: ['Breakfast cereals', 'Flakes'],
         image_url: null,
       },
-      reason:
-        'Lower sugars (4.5 g vs 8.0 g per 100 g) and complete allergen & fibre fields.',
+      reason: 'Lower sugars (4.5 g vs 8.0 g per 100 g) and complete allergen & fibre fields.',
     },
   ],
 }
 
 export async function mockSearchProducts({ q, page = 1, pageSize = 4 } = {}) {
   await new Promise((resolve) => setTimeout(resolve, 120))
-  const term = String(q || '').trim().toLowerCase()
+  const term = String(q || '')
+    .trim()
+    .toLowerCase()
 
   if (!term) {
     return {

@@ -7,9 +7,7 @@ export function RouteStubPage({ title, description, routeLabel }) {
       <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
         {routeLabel}
       </p>
-      <h1 className="mt-1 text-2xl font-semibold tracking-tight text-card-foreground">
-        {title}
-      </h1>
+      <h1 className="mt-1 text-2xl font-semibold tracking-tight text-card-foreground">{title}</h1>
       <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{description}</p>
     </section>
   )

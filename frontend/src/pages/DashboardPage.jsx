@@ -1,22 +1,9 @@
 import { Link } from 'react-router-dom'
-import {
-  ArrowRight,
-  History,
-  ListChecks,
-  ScanBarcode,
-  ShieldAlert,
-  User,
-} from 'lucide-react'
+import { ArrowRight, History, ListChecks, ScanBarcode, ShieldAlert, User } from 'lucide-react'
 import { LimitationsNotice } from '@/components/common/LimitationsNotice'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { useAuth } from '@/hooks/useAuth'
 import {
   useCurrentUserProfile,
@@ -41,9 +28,7 @@ export function DashboardPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-foreground">
-            Personal Dashboard
-          </h1>
+          <h1 className="text-2xl font-bold tracking-tight text-foreground">Personal Dashboard</h1>
           <p className="text-sm text-muted-foreground">
             Signed in as{' '}
             <span className="font-medium text-foreground">

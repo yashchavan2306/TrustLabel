@@ -1,13 +1,7 @@
 import { Factory } from 'lucide-react'
 import { WhyThisAppeared } from '@/components/analysis/WhyThisAppeared'
 import { Badge } from '@/components/ui/badge'
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { NOT_AVAILABLE_TEXT } from '@/utils/formatters'
 
 const CLASSIFICATION_LABELS = {
@@ -48,9 +42,7 @@ export function ProcessingClassificationCard({ processing, ruleVersion }) {
       <CardContent className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-muted/30 px-4 py-3">
           <span className="text-sm font-medium text-foreground">Classification</span>
-          <Badge variant={isInsufficient ? 'outline' : 'secondary'}>
-            {classificationLabel}
-          </Badge>
+          <Badge variant={isInsufficient ? 'outline' : 'secondary'}>{classificationLabel}</Badge>
         </div>
 
         {evidence.length > 0 ? (

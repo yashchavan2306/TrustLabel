@@ -1,10 +1,6 @@
 import { Flame, Scale } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
-import {
-  NOT_AVAILABLE_TEXT,
-  formatNullableValue,
-  formatNutritionBasis,
-} from '@/utils/formatters'
+import { NOT_AVAILABLE_TEXT, formatNullableValue, formatNutritionBasis } from '@/utils/formatters'
 
 const SNAPSHOT_METRICS = [
   { key: 'energy_kcal', label: 'Energy', unit: 'kcal' },

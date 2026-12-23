@@ -54,10 +54,10 @@ describe('Task F8 Comprehensive Scenario & Accessibility Coverage', () => {
   it('handles partial data safely on ProductDetailsPage without converting nulls to 0', async () => {
     renderFullApp('/product/8901491101837')
 
-    expect(
-      await screen.findByRole('heading', { name: 'Masala Potato Chips' }),
-    ).toBeInTheDocument()
-    expect(screen.getAllByText('Allergen information not available').length).toBeGreaterThanOrEqual(1)
+    expect(await screen.findByRole('heading', { name: 'Masala Potato Chips' })).toBeInTheDocument()
+    expect(screen.getAllByText('Allergen information not available').length).toBeGreaterThanOrEqual(
+      1,
+    )
     expect(screen.getAllByText('Not available').length).toBeGreaterThanOrEqual(5)
     expect(screen.getAllByText('525.8 kcal').length).toBeGreaterThanOrEqual(2)
     expect(screen.getByRole('region', { name: /Key nutrient snapshot/i })).toBeInTheDocument()
@@ -124,14 +124,9 @@ describe('Task F8 Comprehensive Scenario & Accessibility Coverage', () => {
     })
 
     renderFullApp('/scanner')
-    expect(
-      await screen.findByText('Camera permission denied'),
-    ).toBeInTheDocument()
+    expect(await screen.findByText('Camera permission denied')).toBeInTheDocument()
 
-    await user.type(
-      screen.getByLabelText(/Enter product barcode/i),
-      '8901234567890',
-    )
+    await user.type(screen.getByLabelText(/Enter product barcode/i), '8901234567890')
     await user.click(screen.getByRole('button', { name: /Look up product/i }))
 
     expect(
@@ -150,9 +145,7 @@ describe('Task F8 Comprehensive Scenario & Accessibility Coverage', () => {
     expect(
       await screen.findByRole('heading', { name: 'Whole Grain Breakfast Flakes' }),
     ).toBeInTheDocument()
-    expect(
-      screen.getByText(/Sign in to view personal compatibility/i),
-    ).toBeInTheDocument()
+    expect(screen.getByText(/Sign in to view personal compatibility/i)).toBeInTheDocument()
   })
 
   it('compares products with missing nutrient/allergen fields rendering Not available cells safely', async () => {
@@ -193,17 +186,21 @@ describe('Task F8 Comprehensive Scenario & Accessibility Coverage', () => {
     expect(mobileNav).not.toBeNull()
     expect(mobileNav).toHaveTextContent('Scanner')
 
-    expect(
-      screen.getByRole('link', { name: 'Open Database License (ODbL)' }),
-    ).toHaveAttribute('href', 'https://opendatacommons.org/licenses/odbl/1-0/')
-    expect(
-      screen.getByRole('link', { name: 'Database Contents License (DbCL)' }),
-    ).toHaveAttribute('href', 'https://opendatacommons.org/licenses/dbcl/1-0/')
-    expect(
-      screen.getByRole('link', { name: 'CC BY-SA 3.0' }),
-    ).toHaveAttribute('href', 'https://creativecommons.org/licenses/by-sa/3.0/')
-    expect(
-      screen.getByRole('link', { name: 'Open Food Facts Terms of Use' }),
-    ).toHaveAttribute('href', 'https://world.openfoodfacts.org/terms-of-use')
+    expect(screen.getByRole('link', { name: 'Open Database License (ODbL)' })).toHaveAttribute(
+      'href',
+      'https://opendatacommons.org/licenses/odbl/1-0/',
+    )
+    expect(screen.getByRole('link', { name: 'Database Contents License (DbCL)' })).toHaveAttribute(
+      'href',
+      'https://opendatacommons.org/licenses/dbcl/1-0/',
+    )
+    expect(screen.getByRole('link', { name: 'CC BY-SA 3.0' })).toHaveAttribute(
+      'href',
+      'https://creativecommons.org/licenses/by-sa/3.0/',
+    )
+    expect(screen.getByRole('link', { name: 'Open Food Facts Terms of Use' })).toHaveAttribute(
+      'href',
+      'https://world.openfoodfacts.org/terms-of-use',
+    )
   })
 })

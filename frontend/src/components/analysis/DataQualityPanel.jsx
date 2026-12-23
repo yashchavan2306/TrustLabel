@@ -1,16 +1,7 @@
 import { AlertCircle, CheckCircle2, Database } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card'
-import {
-  NOT_AVAILABLE_TEXT,
-  formatMissingFieldPlainLanguage,
-} from '@/utils/formatters'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { NOT_AVAILABLE_TEXT, formatMissingFieldPlainLanguage } from '@/utils/formatters'
 
 const QUALITY_STATUS_META = {
   complete: {

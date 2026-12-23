@@ -76,8 +76,7 @@ const INITIAL_HISTORY = [
     barcode: '8901234567890',
     product_name: 'Whole Grain Breakfast Flakes',
     brand: 'Morning Harvest',
-    image_url:
-      'https://images.openfoodfacts.org/images/products/890/123/456/7890/front_en.jpg',
+    image_url: 'https://images.openfoodfacts.org/images/products/890/123/456/7890/front_en.jpg',
     scanned_at: '2026-12-04T09:30:00Z',
   },
   {
@@ -109,8 +108,7 @@ const INITIAL_HISTORY = [
     barcode: '8901234567890',
     product_name: 'Whole Grain Breakfast Flakes',
     brand: 'Morning Harvest',
-    image_url:
-      'https://images.openfoodfacts.org/images/products/890/123/456/7890/front_en.jpg',
+    image_url: 'https://images.openfoodfacts.org/images/products/890/123/456/7890/front_en.jpg',
     scanned_at: '2026-11-29T08:45:00Z',
   },
   {
@@ -162,13 +160,9 @@ export async function mockUpdateUserProfile(payload) {
   mockUserProfile = {
     ...mockUserProfile,
     display_name:
-      payload?.display_name !== undefined
-        ? payload.display_name
-        : mockUserProfile.display_name,
+      payload?.display_name !== undefined ? payload.display_name : mockUserProfile.display_name,
     dietary_goal:
-      payload?.dietary_goal !== undefined
-        ? payload.dietary_goal
-        : mockUserProfile.dietary_goal,
+      payload?.dietary_goal !== undefined ? payload.dietary_goal : mockUserProfile.dietary_goal,
     updated_at: new Date().toISOString(),
   }
   return structuredClone(mockUserProfile)
@@ -181,7 +175,9 @@ export async function mockGetUserAllergies() {
 
 export async function mockAddUserAllergy(allergenId) {
   requireMockAuth()
-  const normalized = String(allergenId || '').trim().toLowerCase()
+  const normalized = String(allergenId || '')
+    .trim()
+    .toLowerCase()
   if (!normalized) {
     throw {
       status: 422,
@@ -208,8 +204,7 @@ export async function mockAddUserAllergy(allergenId) {
   const created = {
     id: `allergy-${Date.now()}`,
     allergen_id: normalized,
-    canonical_name:
-      matched?.label || normalized.charAt(0).toUpperCase() + normalized.slice(1),
+    canonical_name: matched?.label || normalized.charAt(0).toUpperCase() + normalized.slice(1),
     created_at: new Date().toISOString(),
   }
   mockAllergies = [...mockAllergies, created]
@@ -272,9 +267,7 @@ export function buildMockPersonalization(analysis) {
   }
 
   const findings = analysis?.allergens?.findings || []
-  const missingAllergens = (analysis?.data_quality?.missing_fields || []).includes(
-    'allergens',
-  )
+  const missingAllergens = (analysis?.data_quality?.missing_fields || []).includes('allergens')
 
   const items = mockAllergies.map((declared) => {
     const matchFinding = findings.find(

@@ -1,12 +1,6 @@
 import { AlertCircle, Sparkles } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { formatMissingFieldPlainLanguage } from '@/utils/formatters'
 
 /**
@@ -35,9 +29,7 @@ export function AiExplanationPanel({ explanation }) {
                 <Sparkles className="h-5 w-5 text-primary" aria-hidden="true" />
                 Plain-Language Explanation
               </CardTitle>
-              <CardDescription>
-                Summary generated from deterministic rule findings.
-              </CardDescription>
+              <CardDescription>Summary generated from deterministic rule findings.</CardDescription>
             </div>
             <div className="flex flex-wrap gap-1.5">
               <Badge variant="outline">
@@ -52,10 +44,7 @@ export function AiExplanationPanel({ explanation }) {
             role="note"
             className="flex items-start gap-2 rounded-lg border border-amber-300 bg-amber-50/70 px-3 py-2.5 text-xs text-amber-950"
           >
-            <AlertCircle
-              className="mt-0.5 h-4 w-4 shrink-0 text-amber-700"
-              aria-hidden="true"
-            />
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" aria-hidden="true" />
             <p className="leading-relaxed">
               This summary explains the deterministic rule results below and{' '}
               <strong>may be imperfect</strong>. Rely on the structured findings and physical

@@ -1,13 +1,7 @@
 import { HelpCircle, ListChecks } from 'lucide-react'
 import { WhyThisAppeared } from '@/components/analysis/WhyThisAppeared'
 import { Badge } from '@/components/ui/badge'
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { NOT_AVAILABLE_TEXT } from '@/utils/formatters'
 
 function formatConfidence(confidence) {

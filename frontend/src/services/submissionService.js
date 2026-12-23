@@ -43,10 +43,9 @@ export async function runSubmissionOcr({ submissionId, imageId, imageName }) {
   if (isUsingMocks()) {
     return mockRunSubmissionOcr({ submissionId, imageName })
   }
-  const { data } = await apiClient.post(
-    `/submissions/${encodeURIComponent(submissionId)}/ocr`,
-    { image_id: imageId },
-  )
+  const { data } = await apiClient.post(`/submissions/${encodeURIComponent(submissionId)}/ocr`, {
+    image_id: imageId,
+  })
   return data
 }
 

@@ -65,7 +65,9 @@ export async function mockGetSession() {
 }
 
 export async function mockSignIn({ email, password }) {
-  const normalizedEmail = String(email || '').trim().toLowerCase()
+  const normalizedEmail = String(email || '')
+    .trim()
+    .toLowerCase()
   const account = registeredMockAccounts.get(normalizedEmail)
   if (!account || account.password !== password) {
     throw new Error('Invalid email or password.')
@@ -76,7 +78,9 @@ export async function mockSignIn({ email, password }) {
 }
 
 export async function mockSignUp({ email, password, displayName = '' }) {
-  const normalizedEmail = String(email || '').trim().toLowerCase()
+  const normalizedEmail = String(email || '')
+    .trim()
+    .toLowerCase()
   if (!normalizedEmail || !normalizedEmail.includes('@')) {
     throw new Error('Please enter a valid email address.')
   }
@@ -104,7 +108,9 @@ export async function mockSignOut() {
 }
 
 export async function mockResetPassword({ email }) {
-  const normalizedEmail = String(email || '').trim().toLowerCase()
+  const normalizedEmail = String(email || '')
+    .trim()
+    .toLowerCase()
   if (!normalizedEmail || !normalizedEmail.includes('@')) {
     throw new Error('Please enter a valid email address.')
   }

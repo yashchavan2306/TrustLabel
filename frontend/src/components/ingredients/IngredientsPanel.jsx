@@ -1,12 +1,6 @@
 import { CheckCircle2, FlaskConical, HelpCircle } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { NOT_AVAILABLE_TEXT, formatNullableValue } from '@/utils/formatters'
 
 export function IngredientsPanel({ ingredients }) {
@@ -33,9 +27,7 @@ export function IngredientsPanel({ ingredients }) {
           </p>
           <p
             className={`mt-1.5 text-sm leading-relaxed ${
-              sourceText === NOT_AVAILABLE_TEXT
-                ? 'italic text-muted-foreground'
-                : 'text-foreground'
+              sourceText === NOT_AVAILABLE_TEXT ? 'italic text-muted-foreground' : 'text-foreground'
             }`}
           >
             {sourceText}
@@ -64,9 +56,9 @@ export function IngredientsPanel({ ingredients }) {
           <div className="flex items-start gap-2 rounded-lg border border-amber-300/70 bg-amber-50/80 px-3 py-2.5 text-xs text-amber-950">
             <HelpCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" aria-hidden="true" />
             <span>
-              {unmatchedCount} ingredient term{unmatchedCount === 1 ? '' : 's'} could not be
-              matched to the reference list and {unmatchedCount === 1 ? 'is' : 'are'} preserved
-              below for transparency.
+              {unmatchedCount} ingredient term{unmatchedCount === 1 ? '' : 's'} could not be matched
+              to the reference list and {unmatchedCount === 1 ? 'is' : 'are'} preserved below for
+              transparency.
             </span>
           </div>
         )}

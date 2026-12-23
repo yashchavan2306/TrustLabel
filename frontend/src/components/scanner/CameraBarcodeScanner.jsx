@@ -1,12 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import {
-  AlertTriangle,
-  Camera,
-  CameraOff,
-  Loader2,
-  RefreshCw,
-  ShieldAlert,
-} from 'lucide-react'
+import { AlertTriangle, Camera, CameraOff, Loader2, RefreshCw, ShieldAlert } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { validateBarcodeClient } from '@/utils/barcode'
@@ -42,19 +35,11 @@ function getFallbackTitle(reason) {
   }
 }
 
-export function CameraBarcodeScanner({
-  onDetected,
-  onFallbackToManual,
-  autoStart = true,
-}) {
+export function CameraBarcodeScanner({ onDetected, onFallbackToManual, autoStart = true }) {
   const initialCapability = checkScannerCapabilities()
 
   const [status, setStatus] = useState(() =>
-    initialCapability.supported
-      ? autoStart
-        ? 'starting'
-        : 'idle'
-      : 'fallback',
+    initialCapability.supported ? (autoStart ? 'starting' : 'idle') : 'fallback',
   )
   const [fallbackInfo, setFallbackInfo] = useState(() =>
     initialCapability.supported
@@ -145,8 +130,7 @@ export function CameraBarcodeScanner({
           return
         }
 
-        const { detector, engine: detectedEngine } =
-          await createBarcodeDetector()
+        const { detector, engine: detectedEngine } = await createBarcodeDetector()
 
         if (cancelled) {
           stopMediaStream(stream)
@@ -204,8 +188,7 @@ export function CameraBarcodeScanner({
 
                   const isDuplicateInvalid =
                     lastInvalidRef.current.value === rawValue &&
-                    now - lastInvalidRef.current.timestamp <
-                      DUPLICATE_COOLDOWN_MS
+                    now - lastInvalidRef.current.timestamp < DUPLICATE_COOLDOWN_MS
 
                   if (!isDuplicateInvalid) {
                     lastInvalidRef.current = {
@@ -224,17 +207,11 @@ export function CameraBarcodeScanner({
           }
 
           if (!cancelled && !acceptedRef.current) {
-            timeoutRef.current = window.setTimeout(
-              pollDetection,
-              DETECTION_INTERVAL_MS,
-            )
+            timeoutRef.current = window.setTimeout(pollDetection, DETECTION_INTERVAL_MS)
           }
         }
 
-        timeoutRef.current = window.setTimeout(
-          pollDetection,
-          DETECTION_INTERVAL_MS,
-        )
+        timeoutRef.current = window.setTimeout(pollDetection, DETECTION_INTERVAL_MS)
       } catch (error) {
         if (stream) {
           stopMediaStream(stream)
@@ -258,8 +235,7 @@ export function CameraBarcodeScanner({
   }, [sessionId, cleanupScanner])
 
   const isRetryableFallback =
-    fallbackInfo?.reason !== 'unsupported' &&
-    fallbackInfo?.reason !== 'insecure_context'
+    fallbackInfo?.reason !== 'unsupported' && fallbackInfo?.reason !== 'insecure_context'
 
   return (
     <div className="space-y-4">
@@ -277,9 +253,7 @@ export function CameraBarcodeScanner({
                     : 'Camera Paused'}
           </Badge>
           {engine && (status === 'scanning' || status === 'detected') && (
-            <span className="text-xs text-muted-foreground">
-              {ENGINE_LABELS[engine] || engine}
-            </span>
+            <span className="text-xs text-muted-foreground">{ENGINE_LABELS[engine] || engine}</span>
           )}
         </div>
 
@@ -297,12 +271,7 @@ export function CameraBarcodeScanner({
             </Button>
           )}
           {(status === 'idle' || status === 'detected') && (
-            <Button
-              type="button"
-              size="sm"
-              className="min-h-11"
-              onClick={startCamera}
-            >
+            <Button type="button" size="sm" className="min-h-11" onClick={startCamera}>
               <Camera className="h-4 w-4" aria-hidden="true" />
               {status === 'detected' ? 'Scan Another' : 'Start Camera Scan'}
             </Button>
@@ -323,12 +292,8 @@ export function CameraBarcodeScanner({
             />
             <div className="space-y-3">
               <div>
-                <p className="font-semibold">
-                  {getFallbackTitle(fallbackInfo.reason)}
-                </p>
-                <p className="mt-1 text-amber-900 dark:text-amber-200">
-                  {fallbackInfo.message}
-                </p>
+                <p className="font-semibold">{getFallbackTitle(fallbackInfo.reason)}</p>
+                <p className="mt-1 text-amber-900 dark:text-amber-200">{fallbackInfo.message}</p>
               </div>
               <div className="flex flex-wrap gap-2">
                 {isRetryableFallback && (
@@ -344,12 +309,7 @@ export function CameraBarcodeScanner({
                   </Button>
                 )}
                 {typeof onFallbackToManual === 'function' && (
-                  <Button
-                    type="button"
-                    size="sm"
-                    className="min-h-11"
-                    onClick={onFallbackToManual}
-                  >
+                  <Button type="button" size="sm" className="min-h-11" onClick={onFallbackToManual}>
                     Focus Manual Entry
                   </Button>
                 )}
@@ -385,26 +345,17 @@ export function CameraBarcodeScanner({
                 aria-live="polite"
                 className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-background/80 p-4 text-center"
               >
-                <Loader2
-                  className="h-6 w-6 animate-spin text-primary"
-                  aria-hidden="true"
-                />
-                <p className="text-sm font-medium">
-                  Requesting camera access...
-                </p>
+                <Loader2 className="h-6 w-6 animate-spin text-primary" aria-hidden="true" />
+                <p className="text-sm font-medium">Requesting camera access...</p>
               </div>
             )}
 
             {status === 'idle' && (
               <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-background/85 p-4 text-center">
-                <Camera
-                  className="h-7 w-7 text-muted-foreground"
-                  aria-hidden="true"
-                />
+                <Camera className="h-7 w-7 text-muted-foreground" aria-hidden="true" />
                 <p className="text-sm font-medium">Camera preview paused</p>
                 <p className="max-w-sm text-xs text-muted-foreground">
-                  Start the camera to scan EAN-8, EAN-13, UPC-A, or UPC-E
-                  barcodes on packaging.
+                  Start the camera to scan EAN-8, EAN-13, UPC-A, or UPC-E barcodes on packaging.
                 </p>
               </div>
             )}
@@ -415,17 +366,14 @@ export function CameraBarcodeScanner({
       <div aria-live="polite" className="min-h-5">
         {scanWarning && (
           <p className="flex items-start gap-2 text-xs text-amber-700 dark:text-amber-300">
-            <AlertTriangle
-              className="mt-0.5 h-4 w-4 shrink-0"
-              aria-hidden="true"
-            />
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
             <span>{scanWarning}</span>
           </p>
         )}
         {!scanWarning && status === 'scanning' && (
           <p className="text-xs text-muted-foreground">
-            Point your camera at a packaged food barcode (EAN-8, EAN-13, UPC-A,
-            or UPC-E). Frames are processed locally in your browser.
+            Point your camera at a packaged food barcode (EAN-8, EAN-13, UPC-A, or UPC-E). Frames
+            are processed locally in your browser.
           </p>
         )}
       </div>

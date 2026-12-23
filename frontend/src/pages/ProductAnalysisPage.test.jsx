@@ -42,23 +42,17 @@ describe('ProductAnalysisPage', () => {
   it('renders partial-data fixture with Not available nulls, unmatched terms, and plain-language missing fields', async () => {
     renderAnalysisRoute('8901491101837')
 
-    expect(
-      await screen.findByRole('heading', { name: 'Masala Potato Chips' }),
-    ).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Masala Potato Chips' })).toBeInTheDocument()
 
     expect(screen.getByText('Partial label fields')).toBeInTheDocument()
     expect(screen.getByText('Brand name')).toBeInTheDocument()
     expect(screen.getByText('Product front photo')).toBeInTheDocument()
     expect(screen.getByText('Total sugars amount')).toBeInTheDocument()
-    expect(
-      screen.getByText('Declared allergens and trace statements'),
-    ).toBeInTheDocument()
+    expect(screen.getByText('Declared allergens and trace statements')).toBeInTheDocument()
 
     expect(screen.getByText('67%')).toBeInTheDocument()
     expect(screen.getByText('Potatoes')).toBeInTheDocument()
-    expect(
-      screen.getByText('Spices & Condiments (Chili, Turmeric)'),
-    ).toBeInTheDocument()
+    expect(screen.getByText('Spices & Condiments (Chili, Turmeric)')).toBeInTheDocument()
 
     expect(
       await screen.findByRole('region', { name: /Plain-language explanation/i }),
@@ -78,13 +72,7 @@ describe('ProductAnalysisPage', () => {
       await screen.findByRole('heading', { name: 'Assorted Spiced Bakery Biscuits' }),
     ).toBeInTheDocument()
 
-    const expectedStates = [
-      'contains',
-      'may_contain',
-      'not_declared',
-      'unknown',
-      'conflicting',
-    ]
+    const expectedStates = ['contains', 'may_contain', 'not_declared', 'unknown', 'conflicting']
 
     const renderedStyles = new Set()
     for (const state of expectedStates) {
@@ -126,9 +114,7 @@ describe('ProductAnalysisPage', () => {
     expect(screen.getByText('Numeric score')).toBeInTheDocument()
     expect(screen.getAllByText('Insufficient evidence').length).toBeGreaterThanOrEqual(1)
     expect(screen.getByText('Limited label fields')).toBeInTheDocument()
-    expect(screen.getByRole('note')).toHaveTextContent(
-      /not medical advice/i,
-    )
+    expect(screen.getByRole('note')).toHaveTextContent(/not medical advice/i)
     expect(
       screen.queryByRole('region', { name: /Plain-language explanation/i }),
     ).not.toBeInTheDocument()
@@ -140,9 +126,7 @@ describe('ProductAnalysisPage', () => {
   it('renders product_not_found state with link to /submit', async () => {
     renderAnalysisRoute('036000291452')
 
-    expect(
-      await screen.findByText('Product Analysis Not Found'),
-    ).toBeInTheDocument()
+    expect(await screen.findByText('Product Analysis Not Found')).toBeInTheDocument()
     const submitLink = screen.getByRole('link', { name: /Submit Missing Product/i })
     expect(submitLink).toHaveAttribute('href', '/submit?barcode=036000291452')
   })

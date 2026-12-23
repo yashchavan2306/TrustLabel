@@ -1,11 +1,5 @@
 import { Link, useParams } from 'react-router-dom'
-import {
-  AlertTriangle,
-  ArrowLeft,
-  FilePlus2,
-  RefreshCw,
-  SearchX,
-} from 'lucide-react'
+import { AlertTriangle, ArrowLeft, FilePlus2, RefreshCw, SearchX } from 'lucide-react'
 import { AiExplanationPanel } from '@/components/analysis/AiExplanationPanel'
 import { AllergenFindingsSection } from '@/components/analysis/AllergenFindingsSection'
 import { AssessmentStatusCard } from '@/components/analysis/AssessmentStatusCard'
@@ -18,18 +12,9 @@ import { LimitationsNotice } from '@/components/common/LimitationsNotice'
 import { SourceFreshnessBanner } from '@/components/product/SourceFreshnessBanner'
 import { ManualBarcodeForm } from '@/components/scanner/ManualBarcodeForm'
 import { Button } from '@/components/ui/button'
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { useProduct } from '@/hooks/useProduct'
-import {
-  useProductAnalysis,
-  useProductExplanation,
-} from '@/hooks/useProductAnalysis'
+import { useProductAnalysis, useProductExplanation } from '@/hooks/useProductAnalysis'
 import { NOT_AVAILABLE_TEXT } from '@/utils/formatters'
 
 function AnalysisLoadingSkeleton() {
@@ -56,8 +41,7 @@ export function ProductAnalysisPage() {
     isFetching,
   } = useProductAnalysis(barcode)
   const { data: productRecord } = useProduct(barcode)
-  const { data: explanationData, isError: isExplanationError } =
-    useProductExplanation(barcode)
+  const { data: explanationData, isError: isExplanationError } = useProductExplanation(barcode)
 
   const errorCode = error?.error?.code
   const errorMessage = error?.error?.message

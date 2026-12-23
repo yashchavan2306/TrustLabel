@@ -11,10 +11,9 @@ export function LimitationsNotice({ className = '' }) {
     >
       <Info className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" aria-hidden="true" />
       <p className="leading-relaxed">
-        <strong>Information notice:</strong> Reports summarize packaged-food label data from
-        Open Food Facts and user-declared preferences. They are not medical advice, do not
-        diagnose or prevent disease, and never guarantee that a product is safe or free from
-        allergens.
+        <strong>Information notice:</strong> Reports summarize packaged-food label data from Open
+        Food Facts and user-declared preferences. They are not medical advice, do not diagnose or
+        prevent disease, and never guarantee that a product is safe or free from allergens.
       </p>
     </div>
   )

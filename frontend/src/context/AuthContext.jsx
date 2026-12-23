@@ -154,12 +154,9 @@ export function AuthProvider({ children }) {
       return mockResetPassword({ email })
     }
 
-    const { error } = await supabase.auth.resetPasswordForEmail(
-      String(email || '').trim(),
-      {
-        redirectTo: `${window.location.origin}/login`,
-      },
-    )
+    const { error } = await supabase.auth.resetPasswordForEmail(String(email || '').trim(), {
+      redirectTo: `${window.location.origin}/login`,
+    })
     if (error) {
       throw new Error(error.message || 'Unable to send password reset email.')
     }

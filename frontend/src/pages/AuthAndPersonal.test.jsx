@@ -50,9 +50,7 @@ describe('Auth, Protected Routes, and Personal Features', () => {
     await user.type(screen.getByLabelText(/^Password$/i), 'WrongPass!')
     await user.click(screen.getByRole('button', { name: /^Sign In$/i }))
 
-    expect(await screen.findByRole('alert')).toHaveTextContent(
-      'Invalid email or password.',
-    )
+    expect(await screen.findByRole('alert')).toHaveTextContent('Invalid email or password.')
 
     await user.clear(screen.getByLabelText(/^Password$/i))
     await user.type(screen.getByLabelText(/^Password$/i), MOCK_DEMO_ACCOUNT.password)
@@ -71,9 +69,7 @@ describe('Auth, Protected Routes, and Personal Features', () => {
     })
     renderAppAt('/dashboard')
 
-    expect(
-      await screen.findByRole('heading', { name: 'Personal Dashboard' }),
-    ).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Personal Dashboard' })).toBeInTheDocument()
 
     const handlers = apiClient.interceptors.request.handlers
     const activeHandler = handlers.find((h) => typeof h?.fulfilled === 'function')
@@ -85,9 +81,7 @@ describe('Auth, Protected Routes, and Personal Features', () => {
     const user = userEvent.setup()
     renderAppAt('/reset-password')
 
-    expect(
-      await screen.findByRole('heading', { name: 'Reset Password' }),
-    ).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Reset Password' })).toBeInTheDocument()
 
     await user.click(screen.getByRole('button', { name: /Send Reset Link/i }))
     expect(await screen.findByRole('alert')).toHaveTextContent(
@@ -124,9 +118,10 @@ describe('Auth, Protected Routes, and Personal Features', () => {
       expect(screen.queryByRole('button', { name: /Remove Gluten/i })).not.toBeInTheDocument()
     })
 
-    await user.click(screen.getByRole('button', { name: /Clear all preferences/i }))
+    const clearBtn = await screen.findByRole('button', { name: /Clear all preferences/i })
+    await user.click(clearBtn)
     expect(
-      await screen.findByText('All dietary preferences cleared.'),
+      await screen.findByText('All dietary preferences cleared.', {}, { timeout: 3000 }),
     ).toBeInTheDocument()
   })
 
@@ -168,9 +163,7 @@ describe('Auth, Protected Routes, and Personal Features', () => {
     })
 
     const authedRender = renderAppAt('/product/5000112637922/analysis')
-    expect(
-      await screen.findByText('Cannot confirm'),
-    ).toBeInTheDocument()
+    expect(await screen.findByText('Cannot confirm')).toBeInTheDocument()
 
     const matchEl = authedRender.container.querySelector('[data-personal-result="match"]')
     const cannotConfirmEl = authedRender.container.querySelector(

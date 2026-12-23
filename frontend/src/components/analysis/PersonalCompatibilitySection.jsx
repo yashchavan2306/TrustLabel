@@ -1,20 +1,8 @@
 import { Link, useLocation } from 'react-router-dom'
-import {
-  AlertTriangle,
-  Info,
-  LogIn,
-  ShieldAlert,
-  UserCheck,
-} from 'lucide-react'
+import { AlertTriangle, Info, LogIn, ShieldAlert, UserCheck } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { useAuth } from '@/hooks/useAuth'
 import { formatTagLabel } from '@/utils/formatters'
 
@@ -69,9 +57,7 @@ export function PersonalCompatibilitySection({ personalization }) {
           <UserCheck className="h-5 w-5 text-primary" aria-hidden="true" />
           <h2 className="text-lg font-semibold text-foreground">Personal Compatibility</h2>
         </div>
-        <Badge variant="outline">
-          Separate from general analysis
-        </Badge>
+        <Badge variant="outline">Separate from general analysis</Badge>
       </div>
 
       {!isAuthenticated ? (
@@ -79,8 +65,8 @@ export function PersonalCompatibilitySection({ personalization }) {
           <CardHeader>
             <CardTitle className="text-base">Sign in for personal compatibility</CardTitle>
             <CardDescription>
-              The general label analysis above does not reflect your personal allergies or
-              dietary profile. Sign in to check declared allergies against this product.
+              The general label analysis above does not reflect your personal allergies or dietary
+              profile. Sign in to check declared allergies against this product.
             </CardDescription>
           </CardHeader>
           <CardContent className="flex flex-wrap gap-3">
@@ -100,8 +86,8 @@ export function PersonalCompatibilitySection({ personalization }) {
           <CardHeader>
             <CardTitle className="text-base">No declared allergies in your profile</CardTitle>
             <CardDescription>
-              Signed in as {user?.email}. Add allergies in your profile to compare them against
-              this product&apos;s allergen findings.
+              Signed in as {user?.email}. Add allergies in your profile to compare them against this
+              product&apos;s allergen findings.
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -124,7 +110,10 @@ export function PersonalCompatibilitySection({ personalization }) {
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <ResultIcon className={`h-4 w-4 shrink-0 ${config.iconClass}`} aria-hidden="true" />
+                    <ResultIcon
+                      className={`h-4 w-4 shrink-0 ${config.iconClass}`}
+                      aria-hidden="true"
+                    />
                     <span className="font-semibold text-foreground">
                       {formatTagLabel(item.allergen)}
                     </span>

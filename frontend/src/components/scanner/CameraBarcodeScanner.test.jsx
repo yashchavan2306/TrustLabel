@@ -88,15 +88,9 @@ describe('CameraBarcodeScanner and ScannerPage', () => {
 
     renderScannerRoute()
 
-    expect(
-      await screen.findByText('Camera permission denied'),
-    ).toBeInTheDocument()
-    expect(
-      screen.getByText(/Camera permission was denied/i),
-    ).toBeInTheDocument()
-    expect(
-      screen.getByRole('button', { name: /Retry Camera/i }),
-    ).toBeInTheDocument()
+    expect(await screen.findByText('Camera permission denied')).toBeInTheDocument()
+    expect(screen.getByText(/Camera permission was denied/i)).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /Retry Camera/i })).toBeInTheDocument()
 
     const input = screen.getByLabelText(/Enter product barcode/i)
     await user.type(input, '3017620422003')
@@ -117,15 +111,9 @@ describe('CameraBarcodeScanner and ScannerPage', () => {
 
     renderScannerRoute()
 
-    expect(
-      screen.getByText('Browser camera scanning unsupported'),
-    ).toBeInTheDocument()
-    expect(
-      screen.getByText(/does not support camera barcode scanning/i),
-    ).toBeInTheDocument()
-    expect(
-      screen.queryByRole('button', { name: /Retry Camera/i }),
-    ).not.toBeInTheDocument()
+    expect(screen.getByText('Browser camera scanning unsupported')).toBeInTheDocument()
+    expect(screen.getByText(/does not support camera barcode scanning/i)).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /Retry Camera/i })).not.toBeInTheDocument()
 
     const input = screen.getByLabelText(/Enter product barcode/i)
     await user.type(input, '3017620422003')
@@ -139,9 +127,7 @@ describe('CameraBarcodeScanner and ScannerPage', () => {
   it('shows no camera fallback when no video device is found', async () => {
     const getUserMedia = vi
       .fn()
-      .mockRejectedValue(
-        createDomError('NotFoundError', 'Requested device not found'),
-      )
+      .mockRejectedValue(createDomError('NotFoundError', 'Requested device not found'))
 
     Object.defineProperty(navigator, 'mediaDevices', {
       configurable: true,
@@ -225,9 +211,7 @@ describe('CameraBarcodeScanner and ScannerPage', () => {
     const onDetected = vi.fn()
     render(<CameraBarcodeScanner onDetected={onDetected} />)
 
-    expect(
-      await screen.findByText('ZXing WebAssembly fallback'),
-    ).toBeInTheDocument()
+    expect(await screen.findByText('ZXing WebAssembly fallback')).toBeInTheDocument()
 
     await waitFor(
       () => {

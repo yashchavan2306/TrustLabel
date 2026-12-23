@@ -1,12 +1,6 @@
 import { ClipboardCheck, Scale } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { NOT_AVAILABLE_TEXT, formatNullableValue } from '@/utils/formatters'
 
 const RULE_LABELS = [
@@ -22,7 +16,8 @@ const RULE_LABELS = [
  */
 export function AssessmentStatusCard({ assessment, ruleVersions }) {
   const status = assessment?.status || 'not_scored'
-  const isNotScored = status === 'not_scored' || assessment?.score === null || assessment?.score === undefined
+  const isNotScored =
+    status === 'not_scored' || assessment?.score === null || assessment?.score === undefined
   const formattedScore = formatNullableValue(assessment?.score)
 
   return (
@@ -71,10 +66,7 @@ export function AssessmentStatusCard({ assessment, ruleVersions }) {
           </p>
           <dl className="grid gap-2 sm:grid-cols-2 lg:grid-cols-5">
             {RULE_LABELS.map(({ key, label }) => (
-              <div
-                key={key}
-                className="rounded-md border border-border bg-card px-3 py-2 text-xs"
-              >
+              <div key={key} className="rounded-md border border-border bg-card px-3 py-2 text-xs">
                 <dt className="text-muted-foreground">{label}</dt>
                 <dd className="mt-0.5 font-mono font-medium text-foreground">
                   {ruleVersions?.[key] ? `v${ruleVersions[key]}` : NOT_AVAILABLE_TEXT}

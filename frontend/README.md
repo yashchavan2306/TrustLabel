@@ -22,12 +22,12 @@ npm run dev
 
 Configure in `frontend/.env` locally or in Vercel Project Settings -> Environment Variables. Never expose private keys (`SUPABASE_SERVICE_ROLE_KEY`, database URLs, or LLM secrets) with a `VITE_` prefix.
 
-| Variable | Description | Example / Default |
-| --- | --- | --- |
-| `VITE_API_BASE_URL` | Public base URL of the backend API (`/api/v1`) | `http://localhost:8000/api/v1` |
-| `VITE_USE_MOCKS` | Set `"true"` to serve contract mock fixtures without a backend; `"false"` in production | `true` (dev) / `false` (prod) |
-| `VITE_SUPABASE_URL` | Public Supabase project URL | Your Supabase project URL |
-| `VITE_SUPABASE_ANON_KEY` | Public Supabase anon/publishable key (never a service role key) | Your Supabase anon key |
+| Variable                 | Description                                                                             | Example / Default              |
+| ------------------------ | --------------------------------------------------------------------------------------- | ------------------------------ |
+| `VITE_API_BASE_URL`      | Public base URL of the backend API (`/api/v1`)                                          | `http://localhost:8000/api/v1` |
+| `VITE_USE_MOCKS`         | Set `"true"` to serve contract mock fixtures without a backend; `"false"` in production | `true` (dev) / `false` (prod)  |
+| `VITE_SUPABASE_URL`      | Public Supabase project URL                                                             | Your Supabase project URL      |
+| `VITE_SUPABASE_ANON_KEY` | Public Supabase anon/publishable key (never a service role key)                         | Your Supabase anon key         |
 
 ## Vercel Deployment
 

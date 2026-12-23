@@ -1,12 +1,6 @@
 import { AlertTriangle, HelpCircle, Info, ShieldAlert } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { formatTagLabel } from '@/utils/formatters'
 
 export function AllergensPanel({ allergens }) {

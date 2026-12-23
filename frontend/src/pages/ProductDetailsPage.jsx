@@ -9,13 +9,7 @@ import { ProductHeaderCard } from '@/components/product/ProductHeaderCard'
 import { SourceFreshnessBanner } from '@/components/product/SourceFreshnessBanner'
 import { ManualBarcodeForm } from '@/components/scanner/ManualBarcodeForm'
 import { Button } from '@/components/ui/button'
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { useProduct } from '@/hooks/useProduct'
 
 function ProductLoadingSkeleton() {

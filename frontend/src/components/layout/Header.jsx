@@ -124,11 +124,7 @@ export function Header() {
                 Sign out
               </button>
             ) : (
-              <NavLink
-                to="/login"
-                className={linkClass}
-                onClick={() => setMenuOpen(false)}
-              >
+              <NavLink to="/login" className={linkClass} onClick={() => setMenuOpen(false)}>
                 Sign in
               </NavLink>
             )}

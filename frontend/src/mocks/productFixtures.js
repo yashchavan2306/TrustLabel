@@ -5,7 +5,7 @@ import { validateBarcodeClient } from '@/utils/barcode'
  * Includes nulls, unmatched ingredients, stale warning, and contract error shapes.
  */
 export const MOCK_PRODUCTS_BY_BARCODE = {
-  '8901234567890': {
+  8901234567890: {
     status: 'found',
     freshness_warning: null,
     product: {
@@ -13,8 +13,7 @@ export const MOCK_PRODUCTS_BY_BARCODE = {
       name: 'Whole Grain Breakfast Flakes',
       brand: 'Morning Harvest',
       categories: ['Breakfast cereals', 'Flakes'],
-      image_url:
-        'https://images.openfoodfacts.org/images/products/890/123/456/7890/front_en.jpg',
+      image_url: 'https://images.openfoodfacts.org/images/products/890/123/456/7890/front_en.jpg',
       ingredients: {
         source_text: 'Whole grain wheat (85%), sugar, salt, barley malt extract',
         normalized: [
@@ -73,7 +72,7 @@ export const MOCK_PRODUCTS_BY_BARCODE = {
     },
   },
 
-  '8901491101837': {
+  8901491101837: {
     status: 'found',
     freshness_warning: null,
     product: {
@@ -162,7 +161,7 @@ export const MOCK_PRODUCTS_BY_BARCODE = {
     },
   },
 
-  '96385074': {
+  96385074: {
     status: 'stale',
     freshness_warning:
       'Showing cached product data because Open Food Facts is temporarily unavailable.',
@@ -205,7 +204,7 @@ export const MOCK_PRODUCTS_BY_BARCODE = {
     },
   },
 
-  '5000112637922': {
+  5000112637922: {
     status: 'found',
     freshness_warning: null,
     product: {
@@ -295,7 +294,7 @@ export const MOCK_ERROR_BARCODES = {
       details: null,
     },
   },
-  '10012345678902': {
+  10012345678902: {
     status: 502,
     error: {
       code: 'source_unavailable',

@@ -17,13 +17,7 @@ import { LimitationsNotice } from '@/components/common/LimitationsNotice'
 import { ManualBarcodeForm } from '@/components/scanner/ManualBarcodeForm'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { useHealth } from '@/hooks/useHealth'
 
 function DatabaseStatusRow({ name, status }) {
@@ -45,17 +39,20 @@ const DOSSIER_PILLARS = [
   {
     icon: Scale,
     title: 'Basis-Aware Nutrition',
-    detail: 'Thresholds checked on explicit 100 g / 100 ml basis; missing numbers always read Not available.',
+    detail:
+      'Thresholds checked on explicit 100 g / 100 ml basis; missing numbers always read Not available.',
   },
   {
     icon: ShieldAlert,
     title: '5-State Allergen Matrix',
-    detail: 'Contains, may contain, not declared, unknown, and conflicting kept visually unmistakable.',
+    detail:
+      'Contains, may contain, not declared, unknown, and conflicting kept visually unmistakable.',
   },
   {
     icon: ListChecks,
     title: 'Ingredient & INS Spotlight',
-    detail: 'Highlights functional additives (INS codes) while preserving every unmatched label term.',
+    detail:
+      'Highlights functional additives (INS codes) while preserving every unmatched label term.',
   },
   {
     icon: UserCheck,

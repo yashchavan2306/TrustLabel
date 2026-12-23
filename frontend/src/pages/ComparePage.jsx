@@ -5,13 +5,7 @@ import { LimitationsNotice } from '@/components/common/LimitationsNotice'
 import { ComparisonTable } from '@/components/comparison/ComparisonTable'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { useCompareProducts } from '@/hooks/useProductDiscovery'
 import { MOCK_DISCOVERY_PRODUCTS } from '@/mocks/discoveryFixtures'
 import { isUsingCompareMocks } from '@/services/productService'
@@ -37,9 +31,7 @@ export function ComparePage() {
   const selectId = useId()
   const customInputId = useId()
 
-  const [selectedBarcodes, setSelectedBarcodes] = useState(() =>
-    parseInitialBarcodes(searchParams),
-  )
+  const [selectedBarcodes, setSelectedBarcodes] = useState(() => parseInitialBarcodes(searchParams))
   const [pickerBarcode, setPickerBarcode] = useState('8901234567890')
   const [customBarcode, setCustomBarcode] = useState('')
   const [selectionError, setSelectionError] = useState(null)
@@ -85,7 +77,9 @@ export function ComparePage() {
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Choose 2–4 products ({selectedBarcodes.length}/4)</CardTitle>
+          <CardTitle className="text-base">
+            Choose 2–4 products ({selectedBarcodes.length}/4)
+          </CardTitle>
           <CardDescription>
             Add products from the catalog or enter a barcode manually.
           </CardDescription>

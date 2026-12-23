@@ -8,7 +8,7 @@ import { validateBarcodeClient } from '@/utils/barcode'
  * and all five allergen states (contains, may_contain, not_declared, unknown, conflicting).
  */
 export const MOCK_ANALYSES_BY_BARCODE = {
-  '8901234567890': {
+  8901234567890: {
     rule_versions: {
       nutrition: '1.0',
       ingredients: '1.0',
@@ -103,7 +103,7 @@ export const MOCK_ANALYSES_BY_BARCODE = {
     personalization: null,
   },
 
-  '8901491101837': {
+  8901491101837: {
     rule_versions: {
       nutrition: '1.0',
       ingredients: '1.0',
@@ -137,8 +137,7 @@ export const MOCK_ANALYSES_BY_BARCODE = {
             source: 'WHO / FSSAI Reference',
             version: '1.0',
           },
-          explanation:
-            'Salt (1.6 g per 100g) exceeds the configured 1.5 g reference threshold.',
+          explanation: 'Salt (1.6 g per 100g) exceeds the configured 1.5 g reference threshold.',
         },
         {
           field: 'sugars_g',
@@ -192,7 +191,10 @@ export const MOCK_ANALYSES_BY_BARCODE = {
     },
     processing: {
       classification: 'ultra_processed',
-      evidence: ['Contains industrial emulsifier: Mono- and diglycerides (INS 471)', 'Contains emulsifier: Lecithins (INS 322)'],
+      evidence: [
+        'Contains industrial emulsifier: Mono- and diglycerides (INS 471)',
+        'Contains emulsifier: Lecithins (INS 322)',
+      ],
     },
     data_quality: {
       status: 'partial',
@@ -215,7 +217,7 @@ export const MOCK_ANALYSES_BY_BARCODE = {
     personalization: null,
   },
 
-  '96385074': {
+  96385074: {
     rule_versions: {
       nutrition: '1.0',
       ingredients: '1.0',
@@ -244,12 +246,7 @@ export const MOCK_ANALYSES_BY_BARCODE = {
     },
     data_quality: {
       status: 'poor',
-      missing_fields: [
-        'ingredients_text',
-        'nutrition.basis',
-        'nutrition.sugars_g',
-        'allergens',
-      ],
+      missing_fields: ['ingredients_text', 'nutrition.basis', 'nutrition.sugars_g', 'allergens'],
     },
     assessment: {
       score: null,
@@ -259,7 +256,7 @@ export const MOCK_ANALYSES_BY_BARCODE = {
     personalization: null,
   },
 
-  '5000112637922': {
+  5000112637922: {
     rule_versions: {
       nutrition: '1.0',
       ingredients: '1.0',
@@ -401,7 +398,7 @@ export async function mockFetchProductAnalysisByBarcode(barcode) {
 }
 
 export const MOCK_EXPLANATIONS_BY_BARCODE = {
-  '8901234567890': {
+  8901234567890: {
     barcode: '8901234567890',
     explanation:
       'Whole Grain Breakfast Flakes exceeds configured thresholds for sugars (14.0 g per 100 g). Gluten is declared on the label, with precautionary traces of milk and nuts.',
@@ -417,7 +414,7 @@ export const MOCK_EXPLANATIONS_BY_BARCODE = {
     disclaimer:
       'This summary is derived from available product label data only. It is not medical advice and does not guarantee product safety or absence of allergens.',
   },
-  '8901491101837': {
+  8901491101837: {
     barcode: '8901491101837',
     explanation:
       'Masala Potato Chips exceeds thresholds for total fat (34.0 g per 100 g) and salt (1.6 g per 100 g). Sugars, saturated fat, fibre, sodium, and complete allergen declarations are missing.',
@@ -433,7 +430,7 @@ export const MOCK_EXPLANATIONS_BY_BARCODE = {
     disclaimer:
       'This summary is derived from available product label data only. It is not medical advice and does not guarantee product safety or absence of allergens.',
   },
-  '5000112637922': {
+  5000112637922: {
     barcode: '5000112637922',
     explanation:
       'Assorted Spiced Bakery Biscuits exceeds thresholds for sugars and saturated fat, and reports multiple allergen states including conflicting dairy evidence.',
@@ -449,7 +446,7 @@ export const MOCK_EXPLANATIONS_BY_BARCODE = {
     disclaimer:
       'This summary is derived from available product label data only. It is not medical advice and does not guarantee product safety or absence of allergens.',
   },
-  '96385074': {
+  96385074: {
     barcode: '96385074',
     explanation: null,
     source: 'deterministic',

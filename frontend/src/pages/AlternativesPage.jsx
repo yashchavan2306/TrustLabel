@@ -1,22 +1,10 @@
 import { useId, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import {
-  AlertTriangle,
-  ArrowLeftRight,
-  GitCompare,
-  Package,
-  RefreshCw,
-} from 'lucide-react'
+import { AlertTriangle, ArrowLeftRight, GitCompare, Package, RefreshCw } from 'lucide-react'
 import { LimitationsNotice } from '@/components/common/LimitationsNotice'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { useProductAlternatives } from '@/hooks/useProductDiscovery'
 import { MOCK_DISCOVERY_PRODUCTS } from '@/mocks/discoveryFixtures'
 import { isUsingAlternativesMocks } from '@/services/productService'

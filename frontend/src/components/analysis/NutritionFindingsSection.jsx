@@ -1,18 +1,8 @@
 import { Activity } from 'lucide-react'
 import { WhyThisAppeared } from '@/components/analysis/WhyThisAppeared'
 import { Badge } from '@/components/ui/badge'
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card'
-import {
-  NOT_AVAILABLE_TEXT,
-  formatNullableValue,
-  formatNutritionBasis,
-} from '@/utils/formatters'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { NOT_AVAILABLE_TEXT, formatNullableValue, formatNutritionBasis } from '@/utils/formatters'
 
 const NUTRIENT_LABELS = {
   energy_kcal: 'Energy',
@@ -138,21 +128,24 @@ export function NutritionFindingsSection({ nutrition, ruleVersion }) {
                         <div className="h-2 w-full overflow-hidden rounded-full bg-muted">
                           <div
                             className={`h-full rounded-full ${
-                              finding.status === 'above_threshold'
-                                ? 'bg-destructive'
-                                : 'bg-primary'
+                              finding.status === 'above_threshold' ? 'bg-destructive' : 'bg-primary'
                             }`}
                             style={{
                               width: `${Math.min(
                                 100,
-                                Math.max(6, Math.round((Number(finding.value) / Number(finding.threshold.value)) * 50)),
+                                Math.max(
+                                  6,
+                                  Math.round(
+                                    (Number(finding.value) / Number(finding.threshold.value)) * 50,
+                                  ),
+                                ),
                               )}%`,
                             }}
                           />
                         </div>
                         <p className="text-[11px] text-muted-foreground">
-                          Reference threshold: {formatNullableValue(finding.threshold.value, unit)} (
-                          {basisLabel})
+                          Reference threshold: {formatNullableValue(finding.threshold.value, unit)}{' '}
+                          ({basisLabel})
                         </p>
                       </div>
                     )}

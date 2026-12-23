@@ -44,19 +44,14 @@ export function checkScannerCapabilities() {
  * WebAssembly ponyfill otherwise.
  */
 export async function createBarcodeDetector() {
-  if (
-    typeof window !== 'undefined' &&
-    typeof window.BarcodeDetector === 'function'
-  ) {
+  if (typeof window !== 'undefined' && typeof window.BarcodeDetector === 'function') {
     try {
       const supportedFormats =
         typeof window.BarcodeDetector.getSupportedFormats === 'function'
           ? await window.BarcodeDetector.getSupportedFormats()
           : RETAIL_BARCODE_FORMATS
 
-      const formats = RETAIL_BARCODE_FORMATS.filter((format) =>
-        supportedFormats.includes(format),
-      )
+      const formats = RETAIL_BARCODE_FORMATS.filter((format) => supportedFormats.includes(format))
 
       if (formats.length === RETAIL_BARCODE_FORMATS.length) {
         return {
@@ -69,9 +64,7 @@ export async function createBarcodeDetector() {
     }
   }
 
-  const { BarcodeDetector: PonyfillBarcodeDetector } = await import(
-    'barcode-detector/ponyfill'
-  )
+  const { BarcodeDetector: PonyfillBarcodeDetector } = await import('barcode-detector/ponyfill')
 
   return {
     detector: new PonyfillBarcodeDetector({ formats: RETAIL_BARCODE_FORMATS }),
@@ -100,8 +93,7 @@ export function classifyCameraError(error) {
   ) {
     return {
       reason: 'no_camera',
-      message:
-        'No usable camera was found on this device. Enter the barcode manually below.',
+      message: 'No usable camera was found on this device. Enter the barcode manually below.',
     }
   }
 
@@ -116,15 +108,13 @@ export function classifyCameraError(error) {
   if (name === 'SecurityError') {
     return {
       reason: 'insecure_context',
-      message:
-        'Camera access requires HTTPS or localhost. Enter the barcode manually below.',
+      message: 'Camera access requires HTTPS or localhost. Enter the barcode manually below.',
     }
   }
 
   return {
     reason: 'camera_error',
-    message:
-      'Unable to start the camera scanner right now. Enter the barcode manually below.',
+    message: 'Unable to start the camera scanner right now. Enter the barcode manually below.',
   }
 }
 

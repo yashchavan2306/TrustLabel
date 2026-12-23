@@ -10,17 +10,8 @@ import {
 } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card'
-import {
-  useAdminSubmissionDecision,
-  useAdminSubmissions,
-} from '@/hooks/useSubmissions'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { useAdminSubmissionDecision, useAdminSubmissions } from '@/hooks/useSubmissions'
 import {
   NOT_AVAILABLE_TEXT,
   formatNullableValue,
@@ -52,8 +43,7 @@ export function AdminReviewPage() {
   const decideMutation = useAdminSubmissionDecision()
 
   const items = data?.items || []
-  const activeSubmission =
-    items.find((item) => item.id === selectedId) || items[0] || null
+  const activeSubmission = items.find((item) => item.id === selectedId) || items[0] || null
 
   const handleDecision = async (decision) => {
     if (!activeSubmission) return
@@ -66,9 +56,7 @@ export function AdminReviewPage() {
         decision,
         notes: reviewNotes.trim() || null,
       })
-      setActionSuccess(
-        `Submission ${res.id} marked as "${String(res.status).replace(/_/g, ' ')}".`,
-      )
+      setActionSuccess(`Submission ${res.id} marked as "${String(res.status).replace(/_/g, ' ')}".`)
       setReviewNotes('')
     } catch (err) {
       setActionError(err?.error?.message || 'Unable to save review decision.')
@@ -174,8 +162,8 @@ export function AdminReviewPage() {
                   <div>
                     <CardTitle>{activeSubmission.product_name}</CardTitle>
                     <CardDescription>
-                      Barcode <span className="font-mono">{activeSubmission.barcode}</span> ·
-                      Brand: {formatNullableValue(activeSubmission.brand)}
+                      Barcode <span className="font-mono">{activeSubmission.barcode}</span> · Brand:{' '}
+                      {formatNullableValue(activeSubmission.brand)}
                     </CardDescription>
                   </div>
                   <Badge variant="secondary">
@@ -223,7 +211,9 @@ export function AdminReviewPage() {
                     )}
 
                     <div className="rounded border border-border bg-background p-2.5 text-xs">
-                      <p className="font-semibold text-foreground">OCR Extracted Text (Suggestion)</p>
+                      <p className="font-semibold text-foreground">
+                        OCR Extracted Text (Suggestion)
+                      </p>
                       <p className="mt-1 text-muted-foreground">
                         {activeSubmission.ocr_result?.extracted_text || NOT_AVAILABLE_TEXT}
                       </p>

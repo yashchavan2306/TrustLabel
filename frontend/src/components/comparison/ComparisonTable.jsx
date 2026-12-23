@@ -1,12 +1,6 @@
 import { HelpCircle, ListChecks, Scale, ShieldAlert } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import {
   NOT_AVAILABLE_TEXT,
   formatNullableValue,
@@ -58,7 +52,9 @@ export function ComparisonTable({ comparison, barcodes }) {
                   </th>
                   {barcodes.map((code) => (
                     <th key={code} scope="col" className="py-2.5 pl-4 text-right font-medium">
-                      <div className="text-foreground">{getProductColumnLabel(code, comparison)}</div>
+                      <div className="text-foreground">
+                        {getProductColumnLabel(code, comparison)}
+                      </div>
                       <div className="font-mono text-[11px] font-normal text-muted-foreground">
                         {code}
                       </div>
@@ -145,7 +141,10 @@ export function ComparisonTable({ comparison, barcodes }) {
 
                 {entry.unknown ? (
                   <p className="flex items-center gap-1.5 text-xs font-medium text-amber-900">
-                    <HelpCircle className="h-3.5 w-3.5 shrink-0 text-amber-700" aria-hidden="true" />
+                    <HelpCircle
+                      className="h-3.5 w-3.5 shrink-0 text-amber-700"
+                      aria-hidden="true"
+                    />
                     Allergen information not available
                   </p>
                 ) : null}
@@ -154,7 +153,8 @@ export function ComparisonTable({ comparison, barcodes }) {
                   <div className="flex flex-wrap gap-1.5">
                     {entry.findings.map((finding, idx) => (
                       <Badge key={`${finding.allergen}-${idx}`} variant="outline">
-                        {formatTagLabel(finding.allergen)}: {String(finding.state).replace(/_/g, ' ')}
+                        {formatTagLabel(finding.allergen)}:{' '}
+                        {String(finding.state).replace(/_/g, ' ')}
                       </Badge>
                     ))}
                   </div>
@@ -207,7 +207,8 @@ export function ComparisonTable({ comparison, barcodes }) {
                     </p>
                   ) : (
                     <p className="text-xs text-muted-foreground">
-                      Unmatched terms: {entry.parser_confidence === null ? NOT_AVAILABLE_TEXT : 'None'}
+                      Unmatched terms:{' '}
+                      {entry.parser_confidence === null ? NOT_AVAILABLE_TEXT : 'None'}
                     </p>
                   )}
                 </div>

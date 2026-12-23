@@ -1,19 +1,7 @@
-import {
-  AlertOctagon,
-  AlertTriangle,
-  HelpCircle,
-  Info,
-  ShieldAlert,
-} from 'lucide-react'
+import { AlertOctagon, AlertTriangle, HelpCircle, Info, ShieldAlert } from 'lucide-react'
 import { WhyThisAppeared } from '@/components/analysis/WhyThisAppeared'
 import { Badge } from '@/components/ui/badge'
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { NOT_AVAILABLE_TEXT, formatTagLabel } from '@/utils/formatters'
 
 const ALLERGEN_STATE_CONFIG = {
@@ -115,7 +103,10 @@ export function AllergenFindingsSection({ allergens, ruleVersion }) {
                 >
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div className="flex items-center gap-2">
-                      <StateIcon className={`h-4 w-4 shrink-0 ${config.iconClass}`} aria-hidden="true" />
+                      <StateIcon
+                        className={`h-4 w-4 shrink-0 ${config.iconClass}`}
+                        aria-hidden="true"
+                      />
                       <h3 className="text-sm font-semibold text-foreground">
                         {formatTagLabel(finding.allergen)}
                       </h3>

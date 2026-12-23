@@ -85,9 +85,7 @@ describe('Search, Compare, and Alternatives pages', () => {
     const user = userEvent.setup()
     const { container } = renderWithQuery(<ComparePage />, '/compare')
 
-    await user.click(
-      screen.getByRole('button', { name: /Incompatible basis \(100g vs 100ml\)/i }),
-    )
+    await user.click(screen.getByRole('button', { name: /Incompatible basis \(100g vs 100ml\)/i }))
 
     expect(await screen.findByText('Products Not Comparable')).toBeInTheDocument()
     expect(
@@ -100,21 +98,13 @@ describe('Search, Compare, and Alternatives pages', () => {
     const user = userEvent.setup()
     renderWithQuery(<AlternativesPage />, '/alternatives')
 
-    await user.click(
-      screen.getByRole('button', { name: /Whole Grain Breakfast Flakes/i }),
-    )
+    await user.click(screen.getByRole('button', { name: /Whole Grain Breakfast Flakes/i }))
 
     expect(await screen.findByText('Organic Oat Flakes')).toBeInTheDocument()
-    expect(
-      screen.getByText(/Lower sugars \(4\.5 g vs 14\.0 g per 100 g\)/i),
-    ).toBeInTheDocument()
+    expect(screen.getByText(/Lower sugars \(4\.5 g vs 14\.0 g per 100 g\)/i)).toBeInTheDocument()
     expect(document.body.textContent || '').not.toMatch(/\b(best|winner)\b/i)
 
-    await user.click(
-      screen.getByRole('button', { name: /No alternatives fixture \(96385074\)/i }),
-    )
-    expect(
-      await screen.findByText('No comparable alternatives found'),
-    ).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: /No alternatives fixture \(96385074\)/i }))
+    expect(await screen.findByText('No comparable alternatives found')).toBeInTheDocument()
   })
 })

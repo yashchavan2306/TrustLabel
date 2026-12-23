@@ -1,9 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import {
-  compareProducts,
-  getProductAlternatives,
-  searchProducts,
-} from '@/services/productService'
+import { compareProducts, getProductAlternatives, searchProducts } from '@/services/productService'
 
 export function useProductSearch({ query, page = 1, pageSize = 4 }) {
   const trimmed = String(query || '').trim()
@@ -25,7 +21,11 @@ export function useCompareProducts(barcodes) {
     enabled: normalized.length >= 2 && normalized.length <= 4,
     retry: (failureCount, err) => {
       const code = err?.error?.code
-      if (code === 'invalid_barcode' || code === 'product_not_found' || code === 'validation_error') {
+      if (
+        code === 'invalid_barcode' ||
+        code === 'product_not_found' ||
+        code === 'validation_error'
+      ) {
         return false
       }
       return failureCount < 1
