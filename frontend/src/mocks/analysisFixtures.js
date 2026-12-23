@@ -144,7 +144,7 @@ export const MOCK_ANALYSES_BY_BARCODE = {
           value: null,
           unit: 'g',
           basis: '100g',
-          status: 'insufficient_data',
+          status: 'not_available',
           threshold: {
             value: 10.0,
             source: 'WHO / FSSAI Reference',
@@ -158,7 +158,7 @@ export const MOCK_ANALYSES_BY_BARCODE = {
           value: null,
           unit: 'g',
           basis: '100g',
-          status: 'insufficient_data',
+          status: 'not_available',
           threshold: {
             value: 5.0,
             source: 'WHO / FSSAI Reference',

@@ -37,6 +37,11 @@ const STATUS_META = {
     variant: 'secondary',
     className: '',
   },
+  not_available: {
+    label: 'Not available',
+    variant: 'outline',
+    className: 'border-amber-400 bg-amber-50 text-amber-950',
+  },
   insufficient_data: {
     label: 'Insufficient data',
     variant: 'outline',
