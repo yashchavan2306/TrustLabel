@@ -1,10 +1,11 @@
 import { Link, NavLink } from 'react-router-dom'
 import { ScanLine } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { SITE } from '@/config/site'
 import { useAuth } from '@/hooks/useAuth'
 
 const TOP_BAR_LINKS = [
-  { to: '/', label: 'Home', end: true },
+  { to: '/app', label: 'Home', end: true },
   { to: '/compare', label: 'Compare', end: false },
   { to: '/history', label: 'History', end: false },
   { to: '/profile', label: 'Profile', end: false },
@@ -12,7 +13,7 @@ const TOP_BAR_LINKS = [
 
 /**
  * Top navigation bar displayed at 641px and up (hidden at 640px and below).
- * Shows the Food Intelligence brand mark, primary links, and Sign in / Sign out action.
+ * Shows the brand mark, primary links, and Sign in / Sign out action.
  */
 export function Header() {
   const { isAuthenticated, user, signOut } = useAuth()
@@ -32,7 +33,7 @@ export function Header() {
           <span className="inline-flex h-[30px] w-[30px] shrink-0 items-center justify-center rounded-logo bg-indigo text-card">
             <ScanLine className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
           </span>
-          <span>Food Intelligence</span>
+          <span>{SITE.name}</span>
         </Link>
 
         <nav aria-label="Main navigation" className="flex items-center gap-3 desktop:gap-5">
@@ -55,7 +56,7 @@ export function Header() {
             </Button>
           ) : (
             <Button variant="secondary" asChild>
-              <Link to="/login">Sign in</Link>
+              <Link to="/sign-in">Sign in</Link>
             </Button>
           )}
         </div>

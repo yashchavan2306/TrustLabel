@@ -1,5 +1,6 @@
 import { Chip } from '@/components/ui/chip'
 import { LimitationsNotice } from '@/components/common/LimitationsNotice'
+import { SITE } from '@/config/site'
 import { useHealth } from '@/hooks/useHealth'
 
 function BackendStatusBadge() {
@@ -91,7 +92,7 @@ export function Footer() {
           <div className="flex shrink-0 flex-wrap items-center gap-3">
             <BackendStatusBadge />
             <span className="text-caption text-muted">
-              Food Intelligence — Transparent label insights
+              {SITE.name} — Transparent label insights
             </span>
           </div>
         </div>

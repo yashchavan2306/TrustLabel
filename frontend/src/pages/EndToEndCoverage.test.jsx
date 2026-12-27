@@ -102,7 +102,7 @@ describe('Task F8 Comprehensive Scenario & Accessibility Coverage', () => {
       error: { code: 'network_error', message: 'Unable to reach the backend service.' },
     })
 
-    const homeRender = renderFullApp('/')
+    const homeRender = renderFullApp('/app')
     expect(await screen.findByText('Service: unreachable')).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Know what is on the label' })).toBeInTheDocument()
     homeRender.unmount()
@@ -179,9 +179,9 @@ describe('Task F8 Comprehensive Scenario & Accessibility Coverage', () => {
       value: 375,
     })
 
-    renderFullApp('/')
+    renderFullApp('/app')
 
-    const skipLink = screen.getByRole('link', { name: /Skip to main content/i })
+    const skipLink = screen.getByRole('link', { name: /Skip to content/i })
     expect(skipLink).toHaveAttribute('href', '#main-content')
 
     const mainEl = document.getElementById('main-content')

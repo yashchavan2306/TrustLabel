@@ -1,11 +1,14 @@
 import { Link } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
+import { usePageMeta } from '@/hooks/usePageMeta'
 
 /**
- * Catch-all 404 page rendered for unknown routes.
+ * Catch-all 404 page rendered inside SiteLayout for unknown routes.
  */
 export function NotFoundPage() {
+  usePageMeta('Page not found')
+
   return (
     <Card className="mx-auto max-w-lg text-center">
       <p className="text-chip font-semibold uppercase tracking-widest text-muted">404</p>

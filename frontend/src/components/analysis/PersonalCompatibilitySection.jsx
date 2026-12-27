@@ -71,7 +71,7 @@ export function PersonalCompatibilitySection({ personalization }) {
           </CardHeader>
           <CardContent className="flex flex-wrap gap-3">
             <Button asChild className="min-h-[44px]">
-              <Link to="/login" state={{ from: location }}>
+              <Link to="/sign-in" state={{ from: location }}>
                 <LogIn className="h-4 w-4" aria-hidden="true" />
                 Sign in to view personal compatibility
               </Link>

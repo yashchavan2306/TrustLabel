@@ -303,7 +303,7 @@ export function ReportPersonalCard({ isAuthenticated, personalization }) {
             </Button>
           ) : (
             <Button variant="secondary" asChild>
-              <Link to="/login">Sign in</Link>
+              <Link to="/sign-in">Sign in</Link>
             </Button>
           )}
         </div>

@@ -100,7 +100,7 @@ export function ResetPasswordPage() {
           <p className="text-center text-sm text-muted-foreground">
             Remembered your password?{' '}
             <Link
-              to="/login"
+              to="/sign-in"
               className="font-medium text-primary underline-offset-4 hover:underline"
             >
               Back to sign in

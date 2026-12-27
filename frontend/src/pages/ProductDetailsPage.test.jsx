@@ -43,7 +43,7 @@ describe('ProductDetailsPage (DESIGN.md Unified Report & States)', () => {
 
   it('renders loading skeletons matching header band, 4 tiles, and cards plus slow lookup retry banner', async () => {
     vi.useFakeTimers()
-    vi.spyOn(productService, 'getProductByBarcode').mockImplementation(() => new Promise(() => { }))
+    vi.spyOn(productService, 'getProductByBarcode').mockImplementation(() => new Promise(() => {}))
 
     const { container } = renderReport('8901234567890', { slowThresholdMs: 500 })
 
@@ -217,7 +217,7 @@ describe('ProductDetailsPage (DESIGN.md Unified Report & States)', () => {
     expect(within(personalGuest).getByText('Sign in to check yours')).toBeInTheDocument()
     expect(within(personalGuest).getByRole('link', { name: 'Sign in' })).toHaveAttribute(
       'href',
-      '/login',
+      '/sign-in',
     )
     first.unmount()
 

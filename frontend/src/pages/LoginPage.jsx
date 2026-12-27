@@ -4,9 +4,11 @@ import { AlertTriangle, Loader2, LogIn } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { useAuth } from '@/hooks/useAuth'
+import { usePageMeta } from '@/hooks/usePageMeta'
 import { MOCK_ADMIN_ACCOUNT, MOCK_DEMO_ACCOUNT } from '@/mocks/authFixtures'
 
 export function LoginPage() {
+  usePageMeta('Sign in')
   const { isAuthenticated, isMockAuth, signIn } = useAuth()
   const navigate = useNavigate()
   const location = useLocation()

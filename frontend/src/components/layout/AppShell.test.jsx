@@ -61,7 +61,7 @@ describe('Responsive App Shell, Router, Footer Status & API Client', () => {
     expect(header.className).toContain('tablet:block')
 
     const topNav = screen.getByRole('navigation', { name: 'Main navigation' })
-    expect(within(topNav).getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/')
+    expect(within(topNav).getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/app')
     const compareTopLink = within(topNav).getByRole('link', { name: 'Compare' })
     expect(compareTopLink).toHaveAttribute('href', '/compare')
     expect(compareTopLink.className).toContain('text-indigo')
@@ -78,7 +78,10 @@ describe('Responsive App Shell, Router, Footer Status & API Client', () => {
       'href',
       '/',
     )
-    expect(within(header).getByRole('link', { name: 'Sign in' })).toHaveAttribute('href', '/login')
+    expect(within(header).getByRole('link', { name: 'Sign in' })).toHaveAttribute(
+      'href',
+      '/sign-in',
+    )
 
     const mobileNav = screen.getByRole('navigation', { name: 'Mobile navigation' })
     expect(mobileNav.className).toContain('tablet:hidden')
@@ -88,7 +91,7 @@ describe('Responsive App Shell, Router, Footer Status & API Client', () => {
     expect(mobileCompareTab.className).toContain('text-indigo')
     expect(mobileCompareTab.querySelector('.bg-indigo-tint')).not.toBeNull()
 
-    expect(within(mobileNav).getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/')
+    expect(within(mobileNav).getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/app')
     expect(within(mobileNav).getByRole('link', { name: 'Profile' })).toHaveAttribute(
       'href',
       '/profile',

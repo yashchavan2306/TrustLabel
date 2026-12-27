@@ -16,7 +16,7 @@ export function AppLayout({ fullBleed = false }) {
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-button focus:bg-indigo focus:px-4 focus:py-2 focus:text-caption focus:font-semibold focus:text-card"
       >
-        Skip to main content
+        Skip to content
       </a>
       <Header />
       <main

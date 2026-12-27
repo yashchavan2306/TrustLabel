@@ -26,7 +26,7 @@ export function ProtectedRoute({ children, requireAdmin = false }) {
   }
 
   if (!isAuthenticated) {
-    return <Navigate to="/login" replace state={{ from: location }} />
+    return <Navigate to="/sign-in" replace state={{ from: location }} />
   }
 
   if (requireAdmin && !isAdmin) {

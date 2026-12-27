@@ -55,7 +55,7 @@ export function ReportHeaderBand({ product, source }) {
     >
       <div className="tablet:mx-auto tablet:max-w-container tablet:px-container-x-tablet desktop:px-container-x">
         <Link
-          to="/"
+          to="/app"
           className="inline-flex min-h-touch-min items-center gap-1 rounded-button text-caption font-medium text-on-dark-muted hover:text-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo tablet:hidden"
         >
           <ChevronLeft className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
@@ -67,7 +67,7 @@ export function ReportHeaderBand({ product, source }) {
           className="hidden text-caption text-on-dark-muted tablet:block"
         >
           <Link
-            to="/"
+            to="/app"
             className="rounded-sm hover:text-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo"
           >
             Home

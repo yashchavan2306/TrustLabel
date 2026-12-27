@@ -7,6 +7,7 @@ import { Chip } from '@/components/ui/chip'
 import { Field } from '@/components/ui/field'
 import { IconBox } from '@/components/ui/icon-box'
 import { Skeleton } from '@/components/ui/skeleton'
+import { usePageMeta } from '@/hooks/usePageMeta'
 import { MOCK_RECENT_SCANS } from '@/mocks/homeFixtures'
 import { validateBarcode } from '@/utils/barcode'
 
@@ -36,6 +37,7 @@ const HOW_IT_WORKS_STEPS = [
  * and mobile (<=640px) breakpoints.
  */
 export function HomePage({ recentScans = MOCK_RECENT_SCANS, recentScansLoading = false } = {}) {
+  usePageMeta('App')
   const navigate = useNavigate()
   const [searchQuery, setSearchQuery] = useState('')
   const [barcodeInput, setBarcodeInput] = useState('')

@@ -11,10 +11,10 @@ function LocationSpy() {
 
 function renderHome(props = {}) {
   return render(
-    <MemoryRouter initialEntries={['/']}>
+    <MemoryRouter initialEntries={['/app']}>
       <LocationSpy />
       <Routes>
-        <Route path="/" element={<HomePage {...props} />} />
+        <Route path="/app" element={<HomePage {...props} />} />
         <Route path="*" element={<div>Target Route</div>} />
       </Routes>
     </MemoryRouter>,
@@ -146,7 +146,7 @@ describe('HomePage (DESIGN.md Desktop, Tablet & Mobile)', () => {
     const mobileSearch = within(thirdMobile).getByLabelText('Search a product or brand')
     await user.type(mobileSearch, 'oats{enter}')
     expect(mobileSearch).toHaveValue('oats')
-    expect(third.getByTestId('location-spy')).toHaveTextContent('/')
+    expect(third.getByTestId('location-spy')).toHaveTextContent('/app')
   })
 
   it('renders layout-shaped skeletons for recent scans when recentScansLoading is true', () => {

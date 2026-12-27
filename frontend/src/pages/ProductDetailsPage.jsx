@@ -17,6 +17,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { StatusNotice } from '@/components/ui/status-notice'
 import { useAnalysis } from '@/hooks/useAnalysis'
 import { useAuth } from '@/hooks/useAuth'
+import { usePageMeta } from '@/hooks/usePageMeta'
 import { useProduct } from '@/hooks/useProduct'
 import { formatTimestamp } from '@/utils/formatters'
 
@@ -127,6 +128,8 @@ export function ProductDetailsPage({ slowThresholdMs = 4500 } = {}) {
   const productQuery = useProduct(barcode)
   const analysisQuery = useAnalysis(barcode)
   const [slowBarcode, setSlowBarcode] = useState(null)
+
+  usePageMeta(productQuery.data?.product?.name || 'Product report')
 
   const isLoading = productQuery.isLoading
   const slowLookup = Boolean(isLoading && slowBarcode === barcode)

@@ -2,7 +2,7 @@ import { NavLink } from 'react-router-dom'
 import { ArrowLeftRight, House, User } from 'lucide-react'
 
 const MOBILE_TABS = [
-  { to: '/', label: 'Home', icon: House, end: true },
+  { to: '/app', label: 'Home', icon: House, end: true },
   { to: '/compare', label: 'Compare', icon: ArrowLeftRight, end: false },
   { to: '/profile', label: 'Profile', icon: User, end: false },
 ]
