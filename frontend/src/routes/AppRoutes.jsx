@@ -8,6 +8,7 @@ import { ComparePage } from '@/pages/ComparePage'
 import { DashboardPage } from '@/pages/DashboardPage'
 import { HistoryPage } from '@/pages/HistoryPage'
 import { HomePage } from '@/pages/HomePage'
+import { LandingPage } from '@/pages/LandingPage'
 import { LoginPage } from '@/pages/LoginPage'
 import { NotFoundPage } from '@/pages/NotFoundPage'
 import { ProductDetailsPage } from '@/pages/ProductDetailsPage'
@@ -23,7 +24,6 @@ import {
   DataSourcesPage,
   FaqsPage,
   FeedbackPage,
-  LandingPage,
   PrivacyPage,
   RatingPage,
   TermsPage,
@@ -49,8 +49,11 @@ export function AppRoutes() {
       <ScrollToTop />
       <Routes>
         {/* Public website routes */}
-        <Route element={<SiteLayout />}>
+        <Route element={<SiteLayout fullBleed />}>
           <Route path="/" element={<LandingPage />} />
+        </Route>
+
+        <Route element={<SiteLayout />}>
           <Route path="/rating" element={<RatingPage />} />
           <Route path="/faqs" element={<FaqsPage />} />
           <Route path="/blogs" element={<BlogsPage />} />

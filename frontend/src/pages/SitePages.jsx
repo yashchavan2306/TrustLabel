@@ -18,35 +18,6 @@ function SiteStubShell({ pageTitle, metaDescription, heading, lead, children }) 
   )
 }
 
-/**
- * Public landing page stub at `/`.
- */
-export function LandingPage() {
-  usePageMeta('Home', SITE.description)
-
-  return (
-    <section className="mx-auto max-w-3xl space-y-6">
-      <Card className="gap-5 bg-indigo-tint border-hero-border">
-        <p className="text-caption font-semibold uppercase tracking-wider text-indigo">
-          {SITE.name}
-        </p>
-        <h1 className="font-heading text-home-mobile text-ink desktop:text-home-desktop">
-          {SITE.tagline}
-        </h1>
-        <p className="max-w-xl text-body text-text-2">{SITE.description}</p>
-        <div className="flex flex-wrap gap-3">
-          <Button variant="primary" size="lg" asChild>
-            <Link to="/app">Open the app</Link>
-          </Button>
-          <Button variant="secondary" asChild>
-            <Link to="/rating">How labels are checked</Link>
-          </Button>
-        </div>
-      </Card>
-    </section>
-  )
-}
-
 export function RatingPage() {
   return (
     <SiteStubShell
